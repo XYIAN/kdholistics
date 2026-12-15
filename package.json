@@ -10,7 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "framer-motion": "^11.0.5",
+    "framer-motion": "^15.0.2",
     "next": "16.5.1",
     "primeflex": "^3.3.1",
     "primeicons": "^6.0.1",
