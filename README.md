@@ -1,35 +1,82 @@
-# ✨ Holistic Kas - Nurturing Mind, Body, and Spirit ✨
+# Holistic Kas
 
-Welcome to Holistic Kas, a sacred space dedicated to holistic wellness and spiritual growth. Through a blend of traditional wisdom and modern practices, we offer transformative experiences that nurture your complete well-being.
+[![CI](https://github.com/XYIAN/kdholistics/actions/workflows/ci.yml/badge.svg)](https://github.com/XYIAN/kdholistics/actions/workflows/ci.yml)
 
-## 🌟 Services
+Website for Holistic Kas, a holistic health and wellness practice: services, events, credentials, links and a booking page. It is a client site, built and maintained by [XYIAN](https://github.com/XYIAN).
 
-Our comprehensive range of services includes:
+Live: <https://kd-holistics.netlify.app>
 
-- **Moon Circles**: Sacred gatherings aligned with lunar cycles
+## Services presented on the site
+
+- **Moon Circles**: gatherings aligned with lunar cycles
 - **Energy Work**: Reiki and chakra balancing sessions
-- **Holistic Healing**: Integrative wellness approaches
-- **Wellness Coaching**: Personalized guidance for optimal health
+- **Holistic Healing**: integrative wellness approaches
+- **Wellness Coaching**: personalised guidance
 
-## 🌿 Features
+## Stack
 
-- Modern, responsive design
-- Seamless booking integration
-- Interactive service descriptions
-- Engaging blog content
-- Newsletter subscription
-- Social media integration
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router), built as a static export (`output: "export"`) |
+| UI | React 19, PrimeReact 10, PrimeFlex, PrimeIcons |
+| Styling | SCSS partials in `src/styles`, CSS modules for the navigation and home page |
+| Animation | Framer Motion |
+| Booking | Calendly embed on `/contact` |
+| Hosting | Netlify, deployed from `main` |
+| Tooling | TypeScript 6, ESLint 10 (flat config), GitHub Actions, Dependabot |
 
-## 💫 Technical Stack
+There is no server, database or API. Every route is prerendered to HTML at build time.
 
-- **Framework**: Next.js 14
-- **Styling**: SCSS Modules, PrimeReact
-- **Animations**: Framer Motion
-- **State Management**: React Context
-- **Form Handling**: React Hook Form
-- **Deployment**: Vercel
+PrimeReact stays on the 10.x line and PrimeIcons below 8: the next majors are commercially licensed.
 
-## 🔗 Connect with Us
+## Getting started
+
+Requires Node 26 (see `.nvmrc`; `engines` accepts 24 or newer).
+
+```bash
+nvm use
+npm ci
+npm run dev
+```
+
+Then open <http://localhost:3000>.
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Static export to `out/` |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc --noEmit` |
+
+No environment variables are needed.
+
+## Routes
+
+`/`, `/about`, `/services`, `/services/moon-circles`, `/services/energy-work`, `/services/holistic-healing`, `/services/wellness-coaching`, `/events`, `/events/moonCircles`, `/credentials`, `/links`, `/social`, `/contact`.
+
+## Project layout
+
+```text
+src/app          routes (App Router)
+src/features     page sections grouped by feature
+src/components   navigation and shared components
+src/constants    menu, events and social link data
+src/styles       SCSS partials and the theme tokens
+public           images and vectors
+```
+
+## Deployment
+
+Netlify builds `main` with `npm run build`. `netlify.toml` pins the Node version; the build command and publish directory are set in the Netlify UI. Pull requests into `main` get a deploy preview.
+
+CI (`.github/workflows/ci.yml`) runs lint, typecheck and the build on every pull request.
+
+## Known gaps
+
+- The newsletter signup component exists but is switched off; it has no backend yet ([#15](https://github.com/XYIAN/kdholistics/issues/15)).
+- Some large source images are served unoptimised ([#16](https://github.com/XYIAN/kdholistics/issues/16)).
+
+## Connect with Holistic Kas
 
 - **Instagram**: [@holistickas](https://instagram.com/holistickas)
 - **Facebook**: [Holistic Kas](https://facebook.com/holistickas)
@@ -37,38 +84,6 @@ Our comprehensive range of services includes:
 - **Etsy Shop**: [Holistic Kas](https://etsy.com/shop/holistickas)
 - **Email**: contact@holistickas.com
 
-## 🚀 Getting Started
-
-1. Clone the repository
-2. Install dependencies: `npm install`
-3. Run development server: `npm run dev`
-4. Open [http://localhost:3000](http://localhost:3000)
-
-## 📝 Environment Variables
-
-Create a `.env.local` file with:
-
-```env
-NEXT_PUBLIC_API_URL=your_api_url
-NEXT_PUBLIC_CALENDLY_URL=your_calendly_url
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch
-3. Commit changes
-4. Push to branch
-5. Open pull request
-
-## 📄 License
+## License
 
 © 2024 Holistic Kas. All rights reserved.
-
-## 🙏 Author
-
-Created with love by Kas
-
----
-
-<p align="center">Made with 💖 by Holistic Kas</p>
