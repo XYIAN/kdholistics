@@ -17,7 +17,7 @@
     "primereact": "10.9.9",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-hook-form": "^7.51.0"
+    "react-hook-form": "^7.93.0"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
@@ -26,7 +26,7 @@
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.1",
     "postcss": "8.5.35",
-    "sass": "^1.71.0",
+    "sass": "^1.109.0",
     "typescript": "6.0.3"
   },
   "overrides": {
