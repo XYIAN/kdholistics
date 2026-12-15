@@ -46,7 +46,7 @@ Then open <http://localhost:3000>.
 | `npm run dev` | Development server |
 | `npm run build` | Static export to `out/` |
 | `npm run lint` | ESLint |
-| `npm run typecheck` | `tsc --noEmit` |
+| `npm run typecheck` | Generates Next types, then `tsc --noEmit` |
 
 No environment variables are needed.
 
