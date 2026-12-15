@@ -29,23 +29,27 @@
   margin: 0 auto;
 }
 
+// `_servicesPage.scss` (loaded by the services layout) also styles
+// `.service-header` and `.cta-section h2` with the same specificity. On the
+// deployed site its values win. The values below are kept equal to those, so
+// the result no longer depends on the order the two stylesheets load in.
 .service-header {
   text-align: center;
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-xxl);
 
   h1 {
     color: var(--color-primary-text);
     font-size: var(--font-size-xl);
-    margin-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
     font-weight: 600;
   }
 
   p {
-    color: var(--color-primary-text);
-    font-size: var(--font-size-md);
+    color: var(--color-primary-text-dark);
+    font-size: var(--font-size-lg);
     opacity: 0.9;
     max-width: 600px;
-    margin: 0 auto;
+    margin: 0 auto var(--spacing-lg);
   }
 }
 
@@ -150,7 +154,7 @@
   }
 
   h2 {
-    margin-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
   }
 
   p {
@@ -167,16 +171,6 @@
 @media (max-width: 639px) {
   .service-page {
     padding: calc(var(--spacing-xl) + 80px) var(--spacing-sm) var(--spacing-xl);
-  }
-
-  .service-header {
-    h1 {
-      font-size: var(--font-size-lg);
-    }
-
-    p {
-      font-size: var(--font-size-sm);
-    }
   }
 
   .service-content {
