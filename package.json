@@ -21,12 +21,10 @@
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "@types/nodemailer": "^6.4.14",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.1",
-    "nodemailer": "^6.9.12",
     "postcss": "8.5.35",
     "sass": "^1.71.0",
     "typescript": "6.0.3"
