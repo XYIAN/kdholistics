@@ -42,7 +42,7 @@ const Navigation = () => {
     router.push(path);
   };
 
-  const NavLinks = () => (
+  const renderNavLinks = () => (
     <>
       {navItems
         .filter((item) => item.path !== pathname)
@@ -69,7 +69,7 @@ const Navigation = () => {
         </button>
 
         <div className={styles.desktopMenu}>
-          <NavLinks />
+          {renderNavLinks()}
         </div>
 
         <Button
@@ -120,7 +120,7 @@ const Navigation = () => {
 
           <div className={styles.sidebarContent}>
             <div className={styles.sidebarLinks}>
-              <NavLinks />
+              {renderNavLinks()}
             </div>
           </div>
         </Sidebar>
