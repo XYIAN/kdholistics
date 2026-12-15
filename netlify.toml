@@ -1,0 +1,4 @@
+# Build command and publish directory are set in the Netlify UI.
+# This file only pins the Node version used for builds.
+[build.environment]
+  NODE_VERSION = "26"
