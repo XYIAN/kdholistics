@@ -32,7 +32,6 @@
   .about-section {
     background: rgba(255, 255, 255, 0.1) !important;
     backdrop-filter: blur(1.5px) !important;
-    -webkit-backdrop-filter: blur(1.5px) !important;
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
     border-radius: var(--border-radius-lg);
     padding: var(--spacing-xl);
@@ -68,7 +67,6 @@
   .value-card {
     background: rgba(255, 255, 255, 0.1) !important;
     backdrop-filter: blur(1.5px) !important;
-    -webkit-backdrop-filter: blur(1.5px) !important;
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
     border-radius: var(--border-radius-lg);
     padding: var(--spacing-lg);
@@ -97,7 +95,6 @@
   .cta-section {
     background: rgba(255, 255, 255, 0.1) !important;
     backdrop-filter: blur(1.5px) !important;
-    -webkit-backdrop-filter: blur(1.5px) !important;
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
     border-radius: var(--border-radius-lg);
     padding: var(--spacing-xl);
