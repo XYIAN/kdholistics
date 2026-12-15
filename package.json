@@ -6,36 +6,30 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@types/node": "26.6.12",
-    "@types/react": "19.3.4",
-    "@types/react-dom": "19.3.0",
-    "autoprefixer": "10.4.17",
-    "eslint": "8.56.0",
-    "eslint-config-next": "14.2.35",
     "framer-motion": "^11.0.5",
     "next": "16.5.1",
-    "postcss": "8.5.35",
     "primeflex": "^3.3.1",
     "primeicons": "^6.0.1",
     "primereact": "10.9.9",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "sass": "^1.71.0",
-    "tailwindcss": "3.4.1",
-    "typescript": "5.3.3"
+    "react-hook-form": "^7.51.0"
   },
   "devDependencies": {
+    "@types/node": "26.6.12",
     "@types/nodemailer": "^6.4.14",
-    "date-fns": "^3.3.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.1",
     "nodemailer": "^6.9.12",
-    "primefaces": "^14.0.0",
-    "react-hook-form": "^7.51.0",
-    "react-icons": "^5.0.1",
-    "react-transition-group": "^4.4.5"
+    "postcss": "8.5.35",
+    "sass": "^1.71.0",
+    "typescript": "6.0.3"
   },
   "overrides": {
     "next": {
