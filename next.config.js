@@ -3,7 +3,6 @@ const nextConfig = {
   output: "export",
   images: {
     unoptimized: true,
-    domains: ["github.com"],
     remotePatterns: [
       {
         protocol: "https",
