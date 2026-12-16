@@ -18,7 +18,7 @@ const services: ServiceItem[] = [
     description:
       "Join our sacred moon circles for guided ceremonies and holistic healing.",
     icon: <i className="pi pi-moon" />,
-    link: "/events/mooncircles",
+    link: "/events/moonCircles",
   },
   {
     title: "Courses",
