@@ -42,7 +42,7 @@ const MoonCirclesPreview = () => {
               padding: theme.components.button.padding.large,
               fontSize: theme.components.button.fontSize.large,
             }}
-            onClick={() => router.push("/events/mooncircles")}
+            onClick={() => router.push("/events/moonCircles")}
           />
           <Button
             label="Save Your Spot"
