@@ -62,7 +62,7 @@ const AboutPage = () => {
           <Card className="profile-card">
             <div className="profile-image-wrapper">
               <Image
-                src="/images/hk-bg-lg.png"
+                src="/images/hk-bg-lg.webp"
                 alt="Holistic Kas Background"
                 width={300}
                 height={300}
