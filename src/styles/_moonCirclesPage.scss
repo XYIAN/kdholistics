@@ -152,7 +152,7 @@
 
 .moon-icon {
   font-size: 3rem;
-  color: #cfa9ff;
+  color: var(--color-accent);
   animation: pulseMoon 3s ease-in-out infinite;
 }
 
@@ -181,13 +181,13 @@
 .hero-title {
   font-size: 3rem;
   margin-bottom: 1rem;
-  color: #cfa9ff;
+  color: var(--color-accent);
   animation: textPulse 4s ease-in-out infinite;
 }
 
 .hero-subtitle {
   font-size: 1.5rem;
-  color: #e0d0ff;
+  color: var(--color-accent-soft);
 }
 
 /* Fade and pulse animations */
@@ -205,9 +205,9 @@
 @keyframes textPulse {
   0%,
   100% {
-    text-shadow: 0 0 5px #cfa9ff;
+    text-shadow: 0 0 5px var(--color-accent);
   }
   50% {
-    text-shadow: 0 0 15px #cfa9ff;
+    text-shadow: 0 0 15px var(--color-accent);
   }
 }

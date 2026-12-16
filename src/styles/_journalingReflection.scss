@@ -54,24 +54,24 @@
 .section-title {
   font-size: 2.5rem;
   margin-bottom: 1rem;
-  color: #cfa9ff;
+  color: var(--color-accent);
   animation: textPulse 4s ease-in-out infinite;
 }
 
 @keyframes textPulse {
   0%,
   100% {
-    text-shadow: 0 0 5px #cfa9ff;
+    text-shadow: 0 0 5px var(--color-accent);
   }
   50% {
-    text-shadow: 0 0 15px #cfa9ff;
+    text-shadow: 0 0 15px var(--color-accent);
   }
 }
 
 .section-description {
   font-size: 1.2rem;
   margin-bottom: 1rem;
-  color: #e0d0ff;
+  color: var(--color-accent-soft);
 }
 
 .reflection-prompts {
@@ -79,7 +79,7 @@
   margin: 1rem auto;
   padding: 0 1.5rem;
   font-size: 1.1rem;
-  color: #f3ecff;
+  color: var(--color-accent-pale);
   text-align: left;
   max-width: 500px;
 }
@@ -104,7 +104,7 @@
   margin-top: 1.5rem;
   font-size: 1rem;
   font-style: italic;
-  color: #d0b8ff;
+  color: var(--color-accent-mid);
   animation: floatText 3s ease-in-out infinite alternate;
 }
 
