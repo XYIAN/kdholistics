@@ -22,7 +22,7 @@ export const energyWork: ServiceContent = {
   approachesHeading: "Our Approaches",
   approaches: [
     { title: "Reiki Healing", description: "Traditional Japanese energy healing for balance and wellness", icon: "pi pi-heart" },
-    { title: "Chakra Balancing", description: "Aligning and harmonizing your body&apos;s energy centers", icon: "pi pi-circle" },
+    { title: "Chakra Balancing", description: "Aligning and harmonizing your body's energy centers", icon: "pi pi-circle" },
     { title: "Aura Cleansing", description: "Purifying and strengthening your energetic field", icon: "pi pi-star" },
     { title: "Distance Healing", description: "Remote energy work for healing anywhere", icon: "pi pi-globe" },
   ],
