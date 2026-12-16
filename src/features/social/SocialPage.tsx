@@ -1,36 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { socialCopy, socialItems } from "@/content/social";
 import "@/styles/_socialPage.scss";
-
-interface SocialItem {
-  platform: string;
-  icon: string; // using PrimeIcons class string
-  url: string;
-  details?: string;
-  image?: string;
-}
-
-const socialItems: SocialItem[] = [
-  {
-    platform: "Etsy",
-    icon: "pi pi-shopping-bag", // Using a shopping bag icon for Etsy
-    url: "https://kdsholisticgoods.etsy.com",
-    details: "Shop for Holistic Goods",
-  },
-  {
-    platform: "Instagram",
-    icon: "pi pi-instagram",
-    url: "https://instagram.com/holistickas",
-    details: "Follow for Holistic Health & Healing",
-  },
-  {
-    platform: "Email",
-    icon: "pi pi-envelope",
-    url: "mailto:holistickas@gmail.com",
-    details: "Send us an email",
-  },
-];
 
 const SocialPage = () => {
   return (
@@ -41,10 +13,8 @@ const SocialPage = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
-        <h1 className="social-title">Connect with Kas</h1>
-        <p className="social-subtitle">
-          Follow for holistic health insights, healing tips, and more.
-        </p>
+        <h1 className="social-title">{socialCopy.title}</h1>
+        <p className="social-subtitle">{socialCopy.subtitle}</p>
       </motion.div>
       <ul className="social-list">
         {socialItems.map((item, index) => (
