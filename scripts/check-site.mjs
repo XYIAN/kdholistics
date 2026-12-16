@@ -1,0 +1,90 @@
+// Run after `npm run build`: node scripts/check-site.mjs
+// Catches the breakage a content edit can cause that lint, typecheck and build do not:
+//   1. an internal link that goes nowhere
+//   2. an image path in the code that has no file
+//   3. a new oversized image
+//   4. a page that disappeared from the build
+// Known problems that already existed are listed in scripts/known-issues.json so the check
+// passes today but fails on anything new. Remove an entry when the problem is fixed.
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const known = JSON.parse(fs.readFileSync(path.join(root, "scripts/known-issues.json"), "utf8"));
+const MAX_IMAGE_BYTES = 500 * 1024;
+const problems = [];
+
+const walk = (dir) =>
+  fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(dir, e.name);
+    return e.isDirectory() ? walk(p) : [p];
+  });
+const rel = (p) => path.relative(root, p).split(path.sep).join("/");
+
+const sourceFiles = walk(path.join(root, "src")).filter((f) => /\.(tsx?|s?css)$/.test(f));
+// True only if every path segment matches the real directory listing letter for letter, so a wrong-case
+// path fails on a Mac or Windows disk (which ignore case) exactly as it does on Linux hosting.
+const isFileExact = (base, segments) => {
+  let current = base;
+  for (const segment of segments) {
+    let names;
+    try {
+      names = fs.readdirSync(current);
+    } catch {
+      return false;
+    }
+    if (!names.includes(segment)) return false;
+    current = path.join(current, segment);
+  }
+  return fs.existsSync(current) && fs.statSync(current).isFile();
+};
+const exists = (urlPath) => {
+  const parts = urlPath.replace(/[?#].*$/, "").split("/").filter(Boolean);
+  return (
+    isFileExact(path.join(root, "public"), parts) ||
+    isFileExact(path.join(root, "out"), [...parts, "index.html"]) ||
+    (parts.length > 0 && isFileExact(path.join(root, "out"), [...parts.slice(0, -1), parts.at(-1) + ".html"])) ||
+    (parts.length > 0 && isFileExact(path.join(root, "out"), parts))
+  );
+};
+
+const imageRefs = new Map(); // url -> first file
+const linkRefs = new Map();
+for (const file of sourceFiles) {
+  const text = fs.readFileSync(file, "utf8").replace(/^\s*\/\/.*$/gm, ""); // ignore commented-out lines
+  for (const m of text.matchAll(/["'`(](\/(?:images|vectors)\/[^"'`)\s]+)["'`)]/g)) imageRefs.set(m[1], imageRefs.get(m[1]) ?? rel(file));
+  for (const m of text.matchAll(/(?:href|link|url)\s*[=:]\s*\{?["'`](\/[^"'`#?\s$]*)["'`]/g)) if (!/^\/(images|vectors)\//.test(m[1])) linkRefs.set(m[1], linkRefs.get(m[1]) ?? rel(file));
+  for (const m of text.matchAll(/router\.push\(\s*["'`](\/[^"'`#?\s$]*)["'`]/g)) linkRefs.set(m[1], linkRefs.get(m[1]) ?? rel(file));
+}
+// menu entries are written without a leading slash
+const menu = fs.readFileSync(path.join(root, "src/constants/MAIN_MENU.ts"), "utf8");
+for (const m of menu.matchAll(/route:\s*["']([^"']*)["']/g)) linkRefs.set("/" + m[1], "src/constants/MAIN_MENU.ts");
+
+if (!fs.existsSync(path.join(root, "out"))) {
+  console.error("out/ not found: run `npm run build` first.");
+  process.exit(2);
+}
+
+for (const [url, file] of linkRefs) if (!exists(url)) problems.push({ kind: "missing-link", key: url, msg: `link ${url} (in ${file}) has no page` });
+for (const [url, file] of imageRefs) if (!exists(url)) problems.push({ kind: "missing-image", key: url, msg: `image ${url} (in ${file}) has no file in public/` });
+for (const f of walk(path.join(root, "public"))) {
+  if (/\.(png|jpe?g|webp|gif|avif|eps|tiff?)$/i.test(f) && fs.statSync(f).size > MAX_IMAGE_BYTES)
+    problems.push({ kind: "big-image", key: "/" + rel(f).replace(/^public\//, ""), msg: `${rel(f)} is ${(fs.statSync(f).size / 1024).toFixed(0)} KB (limit ${MAX_IMAGE_BYTES / 1024} KB)` });
+}
+for (const route of known.requiredPages)
+  if (!exists(route)) problems.push({ kind: "missing-page", key: route, msg: `page ${route} is not in the build` });
+
+const isKnown = (p) => (known[p.kind] ?? []).includes(p.key);
+const fresh = problems.filter((p) => !isKnown(p));
+const stillKnown = problems.filter(isKnown);
+const stale = Object.entries(known).filter(([k]) => k !== "requiredPages").flatMap(([k, list]) => list.filter((key) => !problems.some((p) => p.kind === k && p.key === key)).map((key) => `${k}: ${key}`));
+
+console.log(`Checked ${linkRefs.size} links, ${imageRefs.size} image references.`);
+for (const p of stillKnown) console.log(`known   ${p.msg}`);
+for (const s of stale) console.log(`fixed?  ${s} is in scripts/known-issues.json but no longer a problem; remove it`);
+for (const p of fresh) console.log(`ERROR   ${p.msg}`);
+if (fresh.length) {
+  console.error(`\n${fresh.length} new problem(s).`);
+  process.exit(1);
+}
+console.log("OK");

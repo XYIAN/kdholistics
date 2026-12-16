@@ -8,6 +8,7 @@ import { Card } from "primereact/card";
 // import EmailSignup from "@/features/home/EmailSignup";
 // import MoonCirclesPreview from "@/features/home/MoonCirclesPreview";
 // import MoonCircleScrollPreview from "@/features/home/MoonCircleScrollPreview";
+import { homeCopy, homeServices } from "@/content/home";
 import "@/styles/_homePage.scss";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -21,33 +22,6 @@ export default function Home() {
     router.push("/contact");
   };
 
-  const services = [
-    {
-      title: "Holistic Healing",
-      description: "Comprehensive wellness approaches for mind-body balance",
-      icon: "pi pi-heart-fill",
-      path: "holistic-healing",
-    },
-    {
-      title: "Energy Work",
-      description: "Reiki and energy healing sessions",
-      icon: "pi pi-sun",
-      path: "energy-work",
-    },
-    {
-      title: "Moon Circles",
-      description: "Sacred gatherings for spiritual growth and connection",
-      icon: "pi pi-moon",
-      path: "moon-circles",
-    },
-    {
-      title: "Wellness Coaching",
-      description: "Personalized guidance for optimal health",
-      icon: "pi pi-users",
-      path: "wellness-coaching",
-    },
-  ];
-
   return (
     <main className={styles.main}>
       <section className={styles.hero}>
@@ -59,7 +33,7 @@ export default function Home() {
         >
           <div className="relative mb-8">
             <Image
-              src="/images/hk-icon.png"
+              src="/images/hk-icon.webp"
               alt="Holistic Kas Icon"
               width={200}
               height={200}
@@ -67,11 +41,11 @@ export default function Home() {
               priority
             />
           </div>
-          <h1>Holistic Kas</h1>
-          <p>Holistic Health & Wellness</p>
-          <p>Nurturing Mind, Body, and Spirit</p>
+          <h1>{homeCopy.title}</h1>
+          <p>{homeCopy.line1}</p>
+          <p>{homeCopy.line2}</p>
           <Button
-            label="Schedule Your Session"
+            label={homeCopy.heroButton}
             icon="pi pi-calendar-plus"
             className="p-button-rounded p-button-lg"
             style={{
@@ -92,9 +66,9 @@ export default function Home() {
           viewport={{ once: true }}
           className={styles.sectionContent}
         >
-          <h2>Our Services</h2>
+          <h2>{homeCopy.servicesHeading}</h2>
           <div className={styles.serviceGrid}>
-            {services.map((service, index) => (
+            {homeServices.map((service, index) => (
               <Card
                 key={index}
                 className={styles.serviceCard}
@@ -109,7 +83,7 @@ export default function Home() {
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
                 <Button
-                  label="Learn More"
+                  label={homeCopy.learnMore}
                   text
                   className="mt-3"
                   onClick={() => router.push(`/services/${service.path}`)}
@@ -132,14 +106,10 @@ export default function Home() {
           viewport={{ once: true }}
           className={styles.sectionContent}
         >
-          <h2>About Us</h2>
-          <p>
-            Dedicated to providing holistic wellness solutions that nurture your
-            complete well-being. Our approach combines traditional wisdom with
-            modern practices.
-          </p>
+          <h2>{homeCopy.aboutHeading}</h2>
+          <p>{homeCopy.aboutText}</p>
           <Button
-            label="Read More"
+            label={homeCopy.aboutButton}
             outlined
             className="mt-4"
             onClick={() => router.push("/about")}
@@ -161,10 +131,10 @@ export default function Home() {
           viewport={{ once: true }}
           className={styles.sectionContent}
         >
-          <h2>Connect with Kas</h2>
-          <p>Begin your wellness journey today</p>
+          <h2>{homeCopy.connectHeading}</h2>
+          <p>{homeCopy.connectText}</p>
           <Button
-            label="Contact Kas"
+            label={homeCopy.connectButton}
             className="mt-4"
             onClick={() => router.push("/contact")}
             style={{

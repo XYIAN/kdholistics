@@ -5,6 +5,7 @@ import { Card } from "primereact/card";
 import { Button } from "primereact/button";
 import { SOCIAL_LINKS } from "@/constants/socialLinks";
 import Image from "next/image";
+import { title, tagline } from "@/content/links";
 import "@/styles/_linksPage.scss";
 
 // Add Google Font
@@ -24,7 +25,7 @@ export default function LinksPage() {
     <main className="links-container">
       <div className="bg-overlay"></div>
       <Image
-        src="/images/hk-bg-lg2.png"
+        src="/images/hk-bg-lg2.webp"
         alt="Background"
         fill
         className="background-image"
@@ -44,7 +45,7 @@ export default function LinksPage() {
             transition={{ duration: 0.5 }}
           >
             <Image
-              src="/images/hk-icon.png"
+              src="/images/hk-icon.webp"
               alt="Holistic Kas"
               width={120}
               height={120}
@@ -52,8 +53,8 @@ export default function LinksPage() {
               priority
             />
           </motion.div>
-          <h1 className={playfair.className}>Holistic Kas</h1>
-          <p>Connect with Kas across all platforms</p>
+          <h1 className={playfair.className}>{title}</h1>
+          <p>{tagline}</p>
         </div>
 
         <div className="links-grid">

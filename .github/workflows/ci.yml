@@ -26,3 +26,34 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - run: npm test
+      - name: Check links, images and page list
+        run: node scripts/check-site.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: out
+          retention-days: 3
+
+  screenshots:
+    # Pictures of every page, so a change can be reviewed without a Netlify deploy preview.
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: out
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/screenshots.mjs screenshots
+      - uses: actions/upload-artifact@v7
+        with:
+          name: page-screenshots
+          path: screenshots
+          retention-days: 14

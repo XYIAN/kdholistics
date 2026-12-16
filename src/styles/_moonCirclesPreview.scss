@@ -34,7 +34,7 @@
 
 .animated-moon {
   font-size: 3.5rem;
-  color: #9b6dff;
+  color: var(--color-accent-strong);
   margin-bottom: 2rem;
   animation: floatGlow 4s ease-in-out infinite alternate;
   display: inline-block;
@@ -50,7 +50,7 @@
   color: #6b4db3;
 
   .pi-moon {
-    color: #9b6dff;
+    color: var(--color-accent-strong);
     font-size: 1.2rem;
   }
 }

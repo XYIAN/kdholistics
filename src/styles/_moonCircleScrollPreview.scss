@@ -58,7 +58,7 @@
   .phase-number {
     width: 2.5rem;
     height: 2.5rem;
-    background: linear-gradient(135deg, #9b6dff 0%, #6b4db3 100%);
+    background: linear-gradient(135deg, var(--color-accent-strong) 0%, #6b4db3 100%);
     color: white;
     border-radius: 50%;
     display: flex;

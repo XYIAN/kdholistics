@@ -3,56 +3,12 @@
 import { motion } from "framer-motion";
 import { Card } from "primereact/card";
 import { Button } from "primereact/button";
+import { contactCopy, contactLinks } from "@/content/contact";
 import "@/styles/_contactPage.scss";
 import { theme } from "@/styles/theme";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { Suspense } from "react";
-
-const contactLinks = [
-  {
-    title: "Instagram",
-    icon: "pi pi-instagram",
-    description: "Follow Kas for daily wellness tips and updates",
-    link: "https://instagram.com/holistickas",
-    color: "#E1306C",
-  },
-  {
-    title: "Etsy Shop",
-    icon: "pi pi-shopping-bag",
-    description: "Browse Kas's collection of holistic wellness products",
-    link: "https://etsy.com/shop/holistickas",
-    color: "#F56400",
-  },
-  {
-    title: "Email",
-    icon: "pi pi-envelope",
-    description: "Get in touch with Kas for inquiries and collaborations",
-    link: "mailto:contact@kdholistics.com",
-    color: "#4CAF50",
-  },
-  {
-    title: "Phone",
-    icon: "pi pi-phone",
-    description: "Call Kas for immediate assistance",
-    link: "tel:+1234567890",
-    color: "#2196F3",
-  },
-  {
-    title: "Facebook",
-    icon: "pi pi-facebook",
-    description: "Join Kas's wellness community",
-    link: "https://facebook.com/holistickas",
-    color: "#1877F2",
-  },
-  {
-    title: "YouTube",
-    icon: "pi pi-youtube",
-    description: "Watch Kas's wellness and meditation videos",
-    link: "https://youtube.com/@holistickas",
-    color: "#FF0000",
-  },
-];
 
 const ContactContent = () => {
   const router = useRouter();
@@ -71,13 +27,10 @@ const ContactContent = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1>Schedule with Kas</h1>
-        <p>
-          Book your transformative wellness journey with Kas or connect through
-          various channels.
-        </p>
+        <h1>{contactCopy.title}</h1>
+        <p>{contactCopy.intro}</p>
         <Button
-          label="View All Social Links"
+          label={contactCopy.socialLinksButton}
           icon="pi pi-share-alt"
           className="p-button-text"
           onClick={() => router.push("/links")}
@@ -97,7 +50,7 @@ const ContactContent = () => {
         <Card className="calendly-card">
           <div
             className="calendly-inline-widget"
-            data-url="https://calendly.com/holistickas?hide_landing_page_details=1&hide_gdpr_banner=1"
+            data-url={contactCopy.calendlyUrl}
             style={{ minWidth: "320px", height: "700px" }}
           />
           <Script
