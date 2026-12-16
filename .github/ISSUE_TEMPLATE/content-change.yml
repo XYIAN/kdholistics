@@ -1,7 +1,6 @@
 name: Change to the website
 description: Ask for a text, image, link or colour change. No technical knowledge needed.
 title: "Site change: "
-labels: ["content"]
 body:
   - type: input
     id: page
