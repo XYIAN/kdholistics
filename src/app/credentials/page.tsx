@@ -1,6 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import {
+  title,
+  tagline,
+  cards,
+  commitmentHeading,
+  commitment,
+  ethicsHeading,
+  ethicsItems,
+} from "@/content/credentials";
 import "@/styles/_credentialsPage.scss";
 
 const CredentialsPage = () => {
@@ -12,8 +21,8 @@ const CredentialsPage = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1>Credentials & Training</h1>
-        <p>A journey of continuous learning and growth</p>
+        <h1>{title}</h1>
+        <p>{tagline}</p>
       </motion.section>
 
       <motion.div
@@ -29,12 +38,11 @@ const CredentialsPage = () => {
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
         >
-          <h2>Certifications</h2>
+          <h2>{cards[0].title}</h2>
           <ul>
-            <li>Certified Reiki Master Teacher</li>
-            <li>Sound Healing Practitioner</li>
-            <li>Crystal Healing Certification</li>
-            <li>Meditation Guide Certification</li>
+            {cards[0].items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </motion.div>
 
@@ -45,12 +53,11 @@ const CredentialsPage = () => {
           transition={{ duration: 0.5, delay: 0.1 }}
           viewport={{ once: true }}
         >
-          <h2>Specialized Training</h2>
+          <h2>{cards[1].title}</h2>
           <ul>
-            <li>Advanced Energy Work</li>
-            <li>Chakra Balancing</li>
-            <li>Lunar Cycle Ceremonies</li>
-            <li>Sacred Space Creation</li>
+            {cards[1].items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </motion.div>
 
@@ -61,12 +68,11 @@ const CredentialsPage = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <h2>Continuing Education</h2>
+          <h2>{cards[2].title}</h2>
           <ul>
-            <li>Advanced Meditation Techniques</li>
-            <li>Holistic Wellness Studies</li>
-            <li>Energy Medicine</li>
-            <li>Spiritual Psychology</li>
+            {cards[2].items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </motion.div>
 
@@ -77,12 +83,11 @@ const CredentialsPage = () => {
           transition={{ duration: 0.5, delay: 0.3 }}
           viewport={{ once: true }}
         >
-          <h2>Professional Memberships</h2>
+          <h2>{cards[3].title}</h2>
           <ul>
-            <li>International Association of Reiki Professionals</li>
-            <li>Holistic Chamber of Commerce</li>
-            <li>Sound Healing Network</li>
-            <li>Crystal Healing Federation</li>
+            {cards[3].items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </motion.div>
       </motion.div>
@@ -94,17 +99,9 @@ const CredentialsPage = () => {
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
       >
-        <h2>My Commitment to Growth</h2>
-        <p>
-          I believe in the power of continuous learning and growth. Each year, I
-          dedicate significant time to expanding my knowledge and skills through
-          advanced training, workshops, and personal practice.
-        </p>
-        <p>
-          My commitment to professional development ensures that I can offer you
-          the most effective and up-to-date holistic wellness practices
-          available.
-        </p>
+        <h2>{commitmentHeading}</h2>
+        <p>{commitment[0]}</p>
+        <p>{commitment[1]}</p>
       </motion.section>
 
       <motion.section
@@ -114,12 +111,11 @@ const CredentialsPage = () => {
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
       >
-        <h2>Professional Ethics</h2>
+        <h2>{ethicsHeading}</h2>
         <ul>
-          <li>Commitment to client confidentiality and privacy</li>
-          <li>Adherence to professional boundaries and ethical guidelines</li>
-          <li>Regular supervision and peer consultation</li>
-          <li>Ongoing professional development</li>
+          {ethicsItems.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
       </motion.section>
     </main>
