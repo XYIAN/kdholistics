@@ -5,47 +5,13 @@ import { Card } from "primereact/card";
 import { Button } from "primereact/button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { moonCircles } from "@/content/moon-circles";
 import "@/styles/_servicePage.scss";
+
+const content = moonCircles;
 
 export default function MoonCirclesPage() {
   const router = useRouter();
-
-  const benefits = [
-    "Deep spiritual connection",
-    "Community support and healing",
-    "Monthly intention setting",
-    "Enhanced self-discovery",
-    "Lunar cycle awareness",
-    "Sacred space experience",
-    "Personal transformation",
-  ];
-
-  const approaches = [
-    {
-      title: "Lunar Meditation",
-      description: "Guided meditations aligned with moon phases",
-      icon: "pi pi-moon",
-    },
-    {
-      title: "Sacred Rituals",
-      description: "Traditional ceremonies for healing and manifestation",
-      icon: "pi pi-star",
-    },
-    {
-      title: "Group Sharing",
-      description: "Safe space for community connection and support",
-      icon: "pi pi-users",
-    },
-    {
-      title: "Energy Work",
-      description: "Collective healing amplified by lunar energy",
-      icon: "pi pi-heart",
-    },
-  ];
-
-  const description = `
-Moon Circles at Holistic Kas are sacred gatherings that honor the lunar cycles and their influence on our lives. These intimate ceremonies provide a space for connection, reflection, and intentional manifestation work.
-`;
 
   return (
     <main className="service-page">
@@ -71,7 +37,7 @@ Moon Circles at Holistic Kas are sacred gatherings that honor the lunar cycles a
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-4xl font-semibold mb-4"
           >
-            Moon Circles
+            {content.title}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -79,7 +45,7 @@ Moon Circles at Holistic Kas are sacred gatherings that honor the lunar cycles a
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-xl"
           >
-            Connect with lunar wisdom and community in sacred gathering spaces
+            {content.tagline}
           </motion.p>
         </div>
 
@@ -93,13 +59,11 @@ Moon Circles at Holistic Kas are sacred gatherings that honor the lunar cycles a
             <Card className="p-4">
               <div className="p-4">
                 <h2 className="text-2xl font-semibold mb-4">
-                  About Moon Circles
+                  {content.aboutHeading}
                 </h2>
-                <p className="mb-4 text-lg leading-relaxed">{description}</p>
+                <p className="mb-4 text-lg leading-relaxed">{content.description}</p>
                 <p className="text-lg leading-relaxed">
-                  Each circle combines meditation, ritual, sharing, and energy
-                  work to create a powerful container for transformation and
-                  community connection.
+                  {content.aboutExtra}
                 </p>
               </div>
             </Card>
@@ -112,10 +76,10 @@ Moon Circles at Holistic Kas are sacred gatherings that honor the lunar cycles a
             transition={{ duration: 0.6, delay: 0.5 }}
           >
             <h2 className="text-2xl font-semibold mb-6 text-center">
-              Circle Elements
+              {content.approachesHeading}
             </h2>
             <div className="approaches-grid">
-              {approaches.map((approach, index) => (
+              {content.approaches.map((approach, index) => (
                 <motion.div
                   key={approach.title}
                   initial={{ opacity: 0, y: 20 }}
@@ -146,7 +110,7 @@ Moon Circles at Holistic Kas are sacred gatherings that honor the lunar cycles a
               <div className="p-4">
                 <h2 className="text-2xl font-semibold mb-6">Benefits</h2>
                 <div className="benefits-grid">
-                  {benefits.map((benefit, index) => (
+                  {content.benefits.map((benefit, index) => (
                     <motion.div
                       key={benefit}
                       className="benefit-item"
@@ -172,14 +136,13 @@ Moon Circles at Holistic Kas are sacred gatherings that honor the lunar cycles a
             <Card className="p-4">
               <div className="p-4 text-center">
                 <h2 className="text-2xl font-semibold mb-4">
-                  Join Our Next Circle
+                  {content.ctaHeading}
                 </h2>
                 <p className="text-lg mb-6">
-                  Ready to experience the magic of Moon Circles? Reserve your
-                  space for our next gathering.
+                  {content.ctaText}
                 </p>
                 <Button
-                  label="Reserve Your Space"
+                  label={content.ctaButton}
                   icon="pi pi-calendar"
                   onClick={() => router.push("/contact")}
                   className="p-button-lg"
