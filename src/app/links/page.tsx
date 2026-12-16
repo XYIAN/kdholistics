@@ -24,7 +24,7 @@ export default function LinksPage() {
     <main className="links-container">
       <div className="bg-overlay"></div>
       <Image
-        src="/images/hk-bg-lg2.png"
+        src="/images/hk-bg-lg2.webp"
         alt="Background"
         fill
         className="background-image"
@@ -44,7 +44,7 @@ export default function LinksPage() {
             transition={{ duration: 0.5 }}
           >
             <Image
-              src="/images/hk-icon.png"
+              src="/images/hk-icon.webp"
               alt="Holistic Kas"
               width={120}
               height={120}

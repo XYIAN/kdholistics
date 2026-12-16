@@ -59,7 +59,7 @@ export default function Home() {
         >
           <div className="relative mb-8">
             <Image
-              src="/images/hk-icon.png"
+              src="/images/hk-icon.webp"
               alt="Holistic Kas Icon"
               width={200}
               height={200}

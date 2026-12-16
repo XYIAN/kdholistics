@@ -51,7 +51,7 @@ Wellness coaching at Holistic Kas is a collaborative journey that empowers you t
     <main className="service-page" style={{ background: "transparent" }}>
       <div className="bg-overlay"></div>
       <Image
-        src="/images/hk-bg-lg2.png"
+        src="/images/hk-bg-lg2.webp"
         alt="Background"
         fill
         className="background-image"
