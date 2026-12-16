@@ -22,15 +22,30 @@ const walk = (dir) =>
 const rel = (p) => path.relative(root, p).split(path.sep).join("/");
 
 const sourceFiles = walk(path.join(root, "src")).filter((f) => /\.(tsx?|s?css)$/.test(f));
+// True only if every path segment matches the real directory listing letter for letter, so a wrong-case
+// path fails on a Mac or Windows disk (which ignore case) exactly as it does on Linux hosting.
+const isFileExact = (base, segments) => {
+  let current = base;
+  for (const segment of segments) {
+    let names;
+    try {
+      names = fs.readdirSync(current);
+    } catch {
+      return false;
+    }
+    if (!names.includes(segment)) return false;
+    current = path.join(current, segment);
+  }
+  return fs.existsSync(current) && fs.statSync(current).isFile();
+};
 const exists = (urlPath) => {
-  const clean = urlPath.replace(/[?#].*$/, "").replace(/\/+$/, "");
-  const candidates = [
-    path.join(root, "public", clean),
-    path.join(root, "out", clean, "index.html"),
-    path.join(root, "out", clean + ".html"),
-    path.join(root, "out", clean),
-  ];
-  return clean === "" ? fs.existsSync(path.join(root, "out/index.html")) : candidates.some((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+  const parts = urlPath.replace(/[?#].*$/, "").split("/").filter(Boolean);
+  return (
+    isFileExact(path.join(root, "public"), parts) ||
+    isFileExact(path.join(root, "out"), [...parts, "index.html"]) ||
+    (parts.length > 0 && isFileExact(path.join(root, "out"), [...parts.slice(0, -1), parts.at(-1) + ".html"])) ||
+    (parts.length > 0 && isFileExact(path.join(root, "out"), parts))
+  );
 };
 
 const imageRefs = new Map(); // url -> first file
