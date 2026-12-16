@@ -51,7 +51,7 @@ At Holistic Kas, we embrace a comprehensive approach to healing that addresses t
     <main className="service-page">
       <div className="bg-overlay"></div>
       <Image
-        src="/images/hk-bg-lg2.png"
+        src="/images/hk-bg-lg2.webp"
         alt="Background"
         fill
         className="background-image"

@@ -90,7 +90,7 @@ const Navigation = () => {
         >
           <div className={styles.sidebarBackground}>
             <Image
-              src="/images/hk-bg-lg2.png"
+              src="/images/hk-bg-lg2.webp"
               alt="Sidebar Background"
               width="100%"
               height="100%"

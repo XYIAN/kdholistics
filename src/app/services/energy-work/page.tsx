@@ -52,7 +52,7 @@ Energy work at Holistic Kas focuses on restoring and maintaining your body's nat
     <main className="service-page" style={{ background: "transparent" }}>
       <div className="bg-overlay"></div>
       <Image
-        src="/images/hk-bg-lg2.png"
+        src="/images/hk-bg-lg2.webp"
         alt="Background"
         fill
         className="background-image"
