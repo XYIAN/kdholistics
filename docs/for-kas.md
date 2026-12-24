@@ -21,7 +21,7 @@ No paid Claude plan, or it will not connect? Skip to [Without Claude](#without-c
 
 3. Answer its questions, if it has any.
 4. When it is finished, press **Create PR** if you see that button. A "PR" (pull request) is just a proposed change, with its own page.
-5. Open the link it gives you. After about ten minutes, pictures appear on that page: how it looks **now**, and **with this change**.
+5. Open the link it gives you. After about five minutes, pictures appear on that page: how it looks **now**, and **with this change**.
 6. Happy? You are done. Kyle gets a message by himself, looks at it and puts it live.
    Not quite? Tell Claude, in the same session: "The heading is too dark, make it softer." The pictures update.
 
@@ -55,7 +55,7 @@ Give it a line for under the title, a paragraph about it, three or four things y
 ## How long it takes
 
 - Claude making the change: usually minutes.
-- The pictures: about ten minutes after that.
+- The pictures: about five minutes after that.
 - Going live: when Kyle has looked at it, then a few minutes more. If it is urgent, message him.
 
 ## If something looks wrong

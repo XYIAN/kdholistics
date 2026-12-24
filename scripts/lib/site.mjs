@@ -59,12 +59,13 @@ export async function openSettled(context, url) {
       }
     });
   await stopsMoving();
-  // Sections further down fade in when they are scrolled to. Visit each one that is still invisible,
-  // and go round again if a slow machine missed some.
-  await page.evaluate(async () => {
+  // Sections further down fade in when they are scrolled to. Keep visiting the ones that are still
+  // invisible: on a slow machine the page's code can start later than the first visit.
+  const missing = await page.evaluate(async () => {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const hidden = () => [...document.querySelectorAll("main *")].filter((e) => Number(e.style.opacity || 1) < 0.1);
-    for (let round = 0; round < 6 && hidden().length; round++) {
+    const giveUp = Date.now() + 25000;
+    while (hidden().length && Date.now() < giveUp) {
       for (const e of hidden()) {
         e.scrollIntoView({ block: "center", behavior: "instant" });
         await wait(60);
@@ -74,7 +75,10 @@ export async function openSettled(context, url) {
     window.scrollTo(0, 0);
     for (const i of document.images) i.loading = "eager";
     await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+    return hidden().map((e) => e.textContent.slice(0, 60));
   });
+  // A picture with a part missing would look like a change, or hide one.
+  if (missing.length) throw new Error(`${url}: still invisible after 25 seconds: ${missing.join(" / ")}`);
   await stopsMoving();
   return page;
 }

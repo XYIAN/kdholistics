@@ -9,7 +9,7 @@ This is the website of Holistic Kas, <https://holistickas.com>. The person askin
 3. Change **only what was asked**. Use her words exactly. Do not reword, tidy, reorder or "improve" anything else, even an obvious mistake: mention it instead.
 4. Run the checks below and fix what they find.
 5. Open a pull request into `main` and fill in the template in plain words. If your tool leaves the last click to her, tell her which button to press.
-6. Tell her: what changed, on which page, that **nothing is live yet**, that pictures of the change appear in the pull request after about ten minutes, and that Kyle looks at it before it goes live. Give her the link.
+6. Tell her: what changed, on which page, that **nothing is live yet**, that pictures of the change appear in the pull request after about five minutes, and that Kyle looks at it before it goes live. Give her the link.
 
 Never merge a pull request, approve one, add or remove a label, or change a GitHub setting.
 

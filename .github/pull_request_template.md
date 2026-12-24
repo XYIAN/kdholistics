@@ -12,7 +12,7 @@
 
 ---
 
-Pictures of every page that looks different are added below by themselves, about ten minutes after this is opened. Nothing is live until Kyle has looked at it.
+Pictures of every page that looks different are added below by themselves, a few minutes after this is opened. Nothing is live until Kyle has looked at it.
 
 - [ ] Only what was asked has changed
 - [ ] No protected files were touched (see `AGENTS.md`)
