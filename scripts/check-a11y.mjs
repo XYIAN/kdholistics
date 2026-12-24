@@ -27,7 +27,7 @@ const nameElement = (page, selector) =>
   }, selector);
 
 const jobs = findRoutes("out").flatMap((route) => Object.keys(VIEWPORTS).map((view) => ({ route, view })));
-await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? 4), async ({ route, view }) => {
+await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), async ({ route, view }) => {
   const context = await browser.newContext({ viewport: VIEWPORTS[view], reducedMotion: "reduce" });
   const page = await openSettled(context, site.url + route);
   // The booking calendar is another company's page; its problems are not ours to fix.

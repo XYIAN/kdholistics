@@ -17,7 +17,7 @@ const contexts = {};
 for (const [name, viewport] of Object.entries(VIEWPORTS)) contexts[name] = await browser.newContext({ viewport, reducedMotion: "reduce" });
 
 const jobs = findRoutes(outDir).flatMap((route) => Object.keys(VIEWPORTS).map((view) => ({ route, view })));
-await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? 4), async ({ route, view }) => {
+await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), async ({ route, view }) => {
   const page = await openSettled(contexts[view], site.url + route);
   // The background picture is fixed to the window, so a full-page picture would be white below the first screen.
   await page.evaluate(() => {
