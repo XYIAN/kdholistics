@@ -6,12 +6,14 @@ This is the website for Holistic Kas. The owner is not a developer and may be as
 
 1. **Never push to `main`.** `main` publishes the live site (holistickas.com) as soon as it changes. Work on a branch (`content/short-description`) and open a pull request.
 2. **Change only what was asked.** This is client content. Do not reword, tidy, "improve" or reorder anything that was not mentioned. If the request is unclear, ask one question before editing.
-3. **Check before you open the PR.** All three must pass:
+3. **Check before you open the PR.** All of these must pass (the last one needs a build first):
    ```bash
    npm run lint
    npm run typecheck
    npm run build
+   node scripts/check-site.mjs   # dead links, missing images, oversized images
    ```
+   `scripts/known-issues.json` lists problems that already existed; do not add to it to make a new problem pass.
    Node 26 is required (`nvm use`, then `npm ci` the first time). CI runs the same three commands.
 4. **Do not touch** `package.json`, `package-lock.json`, `next.config.js`, `netlify.toml`, `.github/`, `.nvmrc` or `eslint.config.mjs` for a content or styling change. Do not upgrade dependencies. In particular PrimeReact must stay on 10.9.x and PrimeIcons below 8, because the next major versions are commercially licensed.
 5. **Never add secrets, API keys or personal data** to the repo, and never paste them into a PR.
@@ -24,26 +26,27 @@ The site is a static Next.js app: no server, no database. Every page is built to
 
 | To change | Edit |
 |---|---|
-| Menu items (top bar and mobile menu) | `src/constants/MAIN_MENU.ts` |
-| Social media links and their descriptions | `src/constants/socialLinks.ts` (also `src/features/social/SocialPage.tsx` for the contact cards) |
+| Home page words, buttons, service cards | `src/content/home.ts` |
+| About page | `src/content/about.ts` |
+| Services list page (the four cards) | `src/content/services-overview.ts` |
+| Energy Work, Holistic Healing, Wellness Coaching pages | `src/content/services.ts` |
+| Moon Circles service page | `src/content/moon-circles.ts` |
+| Credentials page | `src/content/credentials.ts` |
+| Contact page: words, booking calendar link, contact cards | `src/content/contact.ts` |
+| Get in Touch page (/social) | `src/content/social.ts` |
+| Links page heading | `src/content/links.ts` |
+| Social media links and descriptions (Links page) | `src/constants/socialLinks.ts` |
 | Events list (title, date, time, description) | `src/constants/events.ts` |
-| Home page text | `src/app/page.tsx` |
-| Services overview page | `src/app/services/page.tsx` |
-| One service's text: Energy Work, Holistic Healing, Wellness Coaching, Moon Circles | `src/app/services/<service>/page.tsx` (see "Duplicate page" below) |
-| Moon Circles event page sections | `src/features/events/moonCircles/` |
-| About page | `src/features/about/AboutPage.tsx` |
-| Credentials page | `src/app/credentials/page.tsx` |
-| Contact page, booking (Calendly) embed | `src/app/contact/page.tsx` |
-| Links page | `src/app/links/page.tsx` |
-| Footer | `src/components/common/Footer.tsx` |
-| 404 page | `src/app/not-found.tsx` |
+| Menu items (top bar and mobile menu) | `src/constants/MAIN_MENU.ts` |
+| Layout and animation of a page | the page file: `src/app/<page>/page.tsx` (services under `src/app/services/<service>/`, About in `src/features/about/AboutPage.tsx`, Get in Touch in `src/features/social/SocialPage.tsx`) |
+| Moon Circle event page sections | `src/features/events/moonCircles/` (text is still inside these files) |
 | Images | `public/images/`, referenced in code as `/images/<file name>` |
-| Colours, spacing, font sizes | CSS variables at the top of `src/styles/theme.scss` |
+| Colours, spacing, font sizes | CSS variables at the top of `src/styles/theme.scss` (brown palette and the lavender `--color-accent` family) |
 | Styles for one page | the matching partial in `src/styles/` (for example `_servicesPage.scss` for `/services`) |
 
 There are no prices on the site.
 
-Page text is currently written directly inside the page files, as ordinary words between tags or in text variables near the top of the file. Search the repo for a sentence from the page to find it, change the words and leave the tags and `className` values alone.
+Page words live in `src/content/` as plain strings, one file per page. Change the words between the quotes and leave everything else. Search the repo for a sentence from the page to find it. Only the Moon Circle event sections and the older `/services/mooncircles` page still have their words inside the component. Step-by-step recipes for the owner are in `docs/EDITING.md`.
 
 ## Gotchas
 
