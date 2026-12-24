@@ -60,21 +60,28 @@ No environment variables are needed.
 src/app          routes (App Router)
 src/features     page sections grouped by feature
 src/components   navigation and shared components
-src/constants    menu, events and social link data
+src/content      the words, menu and list of pictures
+src/constants    events and social link data
 src/styles       SCSS partials and the theme tokens
 public           images and vectors
 ```
 
 ## Deployment
 
-Netlify builds `main` with `npm run build`. `netlify.toml` pins the Node version; the build command and publish directory are set in the Netlify UI. Pull requests into `main` get a deploy preview.
+Netlify builds `main` with `npm run build`. `netlify.toml` pins the Node version; the build command and publish directory are set in the Netlify UI. Pull requests are not deployed; CI takes before and after pictures of them instead.
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck and the build on every pull request.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and picture checks and an accessibility check on every pull request.
+
+## Changing the site
+
+- For the owner: [`docs/for-kas.md`](docs/for-kas.md)
+- For AI assistants: [`AGENTS.md`](AGENTS.md)
+- Colours, type and pictures: [`docs/theme.md`](docs/theme.md)
+- How changes are proposed, checked and approved: [`docs/collaboration.md`](docs/collaboration.md)
 
 ## Known gaps
 
 - The newsletter signup component exists but is switched off; it has no backend yet ([#15](https://github.com/XYIAN/kdholistics/issues/15)).
-- Some large source images are served unoptimised ([#16](https://github.com/XYIAN/kdholistics/issues/16)).
 
 ## Connect with Holistic Kas
 

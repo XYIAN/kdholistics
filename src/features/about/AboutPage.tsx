@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Card } from "primereact/card";
 import Image from "next/image";
 import { aboutCopy, aboutSections } from "@/content/about";
+import { siteImages } from "@/content/images";
 import "@/styles/_aboutPage.scss";
 
 const AboutPage = () => {
@@ -29,7 +30,7 @@ const AboutPage = () => {
           <Card className="profile-card">
             <div className="profile-image-wrapper">
               <Image
-                src="/images/hk-bg-lg.webp"
+                src={siteImages.about}
                 alt="Holistic Kas Background"
                 width={300}
                 height={300}

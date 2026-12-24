@@ -1,0 +1,26 @@
+name: "Change some words"
+description: "Fix or replace text on a page."
+title: "Change words: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      description: Its name, or copy the address from your browser.
+      placeholder: Energy Work
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What does it say now?
+      description: Copy the words from the website and paste them here.
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What should it say instead?
+      description: Write it exactly as you want it to appear.
+    validations:
+      required: true

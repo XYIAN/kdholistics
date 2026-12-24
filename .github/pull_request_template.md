@@ -1,18 +1,18 @@
 ## What changed
 
-<!-- One or two plain sentences. Example: "Changed the Energy Work intro text." -->
+<!-- One or two plain sentences, for example: "Changed the introduction on the Energy Work page." -->
 
-## Which page(s)
+## Which page
 
-<!-- Example: /services/energy-work -->
+<!-- For example: Energy Work, holistickas.com/services/energy-work -->
 
-## Screenshot (if anything looks different)
+## Anything Kyle should know
 
-<!-- Drag an image in here. Deploy previews are off, so a screenshot is how a reviewer sees it. -->
+<!-- A question, something left out, or a check that could not be run. "Nothing" is fine. -->
 
-## Checklist
+---
 
-- [ ] I changed only what was asked
-- [ ] `npm run lint`, `npm run typecheck` and `npm run build` pass (CI runs them too)
-- [ ] I did not edit `package.json`, `next.config.js`, `netlify.toml` or `.github/`
-- [ ] New images are small (about 300 KB or less)
+Pictures of every page that looks different are added below by themselves, about ten minutes after this is opened. Nothing is live until Kyle has looked at it.
+
+- [ ] Only what was asked has changed
+- [ ] No protected files were touched (see `AGENTS.md`)

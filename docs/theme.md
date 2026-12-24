@@ -1,0 +1,63 @@
+# The look of the site
+
+Almost everything visual comes from one file, [`src/styles/theme.scss`](../src/styles/theme.scss). Change a value there and every place that uses it follows. Page files and `theme.ts` only point at these names, so there is nothing to keep in step.
+
+## Colours
+
+| Name | Now | What it colours |
+|---|---|---|
+| `--color-primary-light` | `#faf6f0` cream | page background, lighter end |
+| `--color-primary-soft` | `#f5e6d3` sand | page background, deeper end |
+| `--color-card`, `--color-card-tint` | `#fff`, `#fdf8f3` | cards |
+| `--color-primary-main` | `#d4a373` honey | buttons, icons, borders |
+| `--color-primary-dark` | `#b08968` clay | darker end of buttons |
+| `--color-primary-text` | `#8b5e34` brown | headings, menu |
+| `--color-primary-text-dark` | `#6b4423` dark brown | ordinary text |
+| `--color-accent` and the four like it | lavender | Moon Circle parts of the site |
+| `--color-moon-heading`, `--gradient-moon-page`, `--gradient-moon-panel` | purples | Moon Circle event page and its panel on Home |
+| `--color-card-shadow`, `--color-button-shadow` | see-through brown | soft shadows; keep them close to `--color-primary-dark` |
+
+The page, card and button gradients are built from the names above, so they follow by themselves.
+
+**The rule for text.** The two text colours must stay easy to read on the cream, sand and card colours: at least 4.5 to 1 contrast. `npm test` measures it and says which colour to move. `--color-primary-text` on sand is only just above the limit (4.57), so if the sand gets deeper, the text has to get darker.
+
+The colours of Instagram, Etsy and the other brands (in `src/content/contact.ts` and `src/constants/socialLinks.ts`) are those companies' own. Leave them.
+
+## Turning a feeling into a change
+
+Change two to four values, not all of them, and keep the light-to-dark order.
+
+| She says | Try |
+|---|---|
+| Warmer | Move `primary-soft`, `primary-main` and `primary-dark` a little towards orange or red. Keep the text colours, or darken them slightly. |
+| Calmer, softer | Less saturated `primary-main` and `primary-dark`; `primary-soft` closer to `primary-light`. |
+| Fresher, more natural | Move `primary-main` and `primary-dark` towards sage green; keep the brown text. |
+| More contrast, easier to read | Darken `primary-text` and `primary-text-dark`. |
+| More room, airier | Raise `--spacing-lg` and `--spacing-xl` by a quarter. |
+| Softer shapes | Raise `--border-radius-md` and `--border-radius-lg`. |
+| Bigger text | Raise `--font-size-sm` first, then `--font-size-md`; look at the phone pictures. |
+
+An example of "a little warmer", checked against the rule for text:
+
+```scss
+--color-primary-soft: #f7e3cf;
+--color-primary-main: #d99a66;
+--color-primary-dark: #b87f58;
+--color-primary-text: #85552c;
+```
+
+If she cannot decide, make one version, let her see the pictures, and adjust. Say which names changed in the pull request, so it is easy to go back.
+
+## Type
+
+The two typefaces are in [`src/styles/fonts.ts`](../src/styles/fonts.ts): `bodyFont` (Inter, all text and page headings) and `brandFont` (Playfair Display, the name in the menu). Any Google font can replace either one. Sizes, weights and line heights are in `theme.scss`.
+
+## Pictures
+
+[`src/content/images.ts`](../src/content/images.ts) says which picture is used for the background, the round logo, the About page and the night sky. Files go in `public/images/`: JPEG, PNG, WebP or AVIF, under 500 KB (under 300 KB is better).
+
+What fits the site: natural light, warm or neutral tones, calm backgrounds. The background picture sits under a cream layer that covers most of it, so use something soft without words or faces.
+
+## Not covered by the theme
+
+The Get in Touch page (`src/styles/_socialPage.scss`) has its own pinks and greys. Some see-through whites and blacks used for glass effects and shadows, and a few purples deep inside the Moon Circle event page, are also still written where they are used. Give one a name in `theme.scss` when it needs to change.

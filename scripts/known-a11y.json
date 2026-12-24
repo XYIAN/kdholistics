@@ -1,0 +1,9 @@
+[
+  "button-name: arrow-button.p-button.p-button-icon-only.p-button-text.p-component",
+  "button-name: back-button.p-button.p-button-icon-only.p-button-text.p-component",
+  "button-name: menuButton.p-button.p-button-icon-only.p-button-rounded.p-button-text.p-component",
+  "color-contrast: event-date span",
+  "color-contrast: p-button-label.p-c",
+  "color-contrast: p-steps-title",
+  "document-title: page"
+]

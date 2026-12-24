@@ -1,0 +1,27 @@
+name: "Change colours or the look"
+description: "Make it warmer, calmer, bigger, simpler."
+title: "Change the look: "
+body:
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What should feel different?
+      placeholder: Warmer, more like terracotta and honey. Less grey.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: The whole website, or one page?
+      placeholder: The whole website
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example, if you have one
+      description: A picture you can drag in, or the address of a website you like, and what you like about it.
+  - type: input
+    id: keep
+    attributes:
+      label: Anything that must stay the same?

@@ -6,6 +6,7 @@ import { Button } from "primereact/button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { holisticHealing } from "@/content/services";
+import { siteImages } from "@/content/images";
 import "@/styles/_servicePage.scss";
 
 const content = holisticHealing;
@@ -17,7 +18,7 @@ export default function HolisticHealingPage() {
     <main className="service-page">
       <div className="bg-overlay"></div>
       <Image
-        src="/images/hk-bg-lg2.webp"
+        src={siteImages.background}
         alt="Background"
         fill
         className="background-image"

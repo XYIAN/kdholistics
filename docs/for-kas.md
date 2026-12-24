@@ -1,0 +1,83 @@
+# Changing your website
+
+You decide how the site looks and what it says. You ask for a change in your own words, an AI assistant makes it, you look at pictures of the result, and Kyle puts it live.
+
+**You cannot break the website.** Nothing you or your assistant do is live until Kyle has looked at it and said yes.
+
+## Set up once
+
+1. Tell Kyle your GitHub username. He sends you an invitation; accept it from the email or at <https://github.com/XYIAN/kdholistics/invitations>.
+2. Go to <https://claude.ai/code>, or open the **Code** tab in the Claude phone app, and sign in. This needs a paid Claude plan.
+3. When it asks, connect your GitHub account. Then choose **XYIAN/kdholistics** from the list.
+
+No paid Claude plan, or it will not connect? Skip to [Without Claude](#without-claude). It works just as well.
+
+## Every time
+
+1. Start a new session in Claude Code with **XYIAN/kdholistics** chosen. One session for each change keeps things simple.
+2. Paste this first, with your request at the end:
+
+   > Read AGENTS.md in this repository before you do anything, and follow it. I own this website and I am not a developer, so do the technical part yourself and explain things in plain words. Change only what I ask for, open a pull request when you are done, and give me the link. Here is what I would like:
+
+3. Answer its questions, if it has any.
+4. When it is finished, press **Create PR** if you see that button. A "PR" (pull request) is just a proposed change, with its own page.
+5. Open the link it gives you. After about ten minutes, pictures appear on that page: how it looks **now**, and **with this change**.
+6. Happy? You are done. Kyle gets a message by himself, looks at it and puts it live.
+   Not quite? Tell Claude, in the same session: "The heading is too dark, make it softer." The pictures update.
+
+## What to type
+
+**Change some words**
+> On the Energy Work page, change "Restore balance and vitality through powerful energy healing practices" to "Gentle energy work to help you feel like yourself again".
+
+Paste the old words and the new words. It uses yours exactly.
+
+**Swap a photo**
+> Replace the picture at the top of the About page with the one I attached. It shows me sitting in my studio.
+
+Attach the photo to the same message; any size is fine. If Claude says it cannot use the attached file, fill in the [Swap a photo](https://github.com/XYIAN/kdholistics/issues/new?template=2-swap-photo.yml) form instead and give Claude its link. Only use photos where everyone in them is happy to be on the website.
+
+**Add an event**
+> Add an event: Full Moon Circle, January 3rd, 2027, 7:00 PM to 9:30 PM. Description: "Join us to welcome the new year under the full moon."
+
+Say if older events should come off.
+
+**Change the colours**
+> Make the whole site feel a little warmer, more like honey and terracotta. Keep the text easy to read.
+
+Describe the feeling, or attach a picture you like. Expect to go back and forth once or twice.
+
+**Add a page**
+> Add a page called Sound Baths that looks like the Energy Work page. Put it on the Services page too. Here are the words: …
+
+Give it a line for under the title, a paragraph about it, three or four things you offer with a sentence each, the benefits, and what the button should say.
+
+## How long it takes
+
+- Claude making the change: usually minutes.
+- The pictures: about ten minutes after that.
+- Going live: when Kyle has looked at it, then a few minutes more. If it is urgent, message him.
+
+## If something looks wrong
+
+- **In the pictures:** nothing is live. Tell Claude what is wrong.
+- **A red cross on the page:** a check found a problem. Type "A check failed on the pull request, please fix it" to Claude. If the cross is next to **protected-files**, the change needs Kyle; you do not have to do anything.
+- **On the real website:** message Kyle. He can put the previous version back in a few minutes. Try a refresh first; your browser may be showing you the old page.
+- **You changed your mind:** press **Close pull request** at the bottom of its page. Nothing happens to the website.
+- **Claude is going in circles:** close it, start a new session and ask for one smaller thing.
+
+## Without Claude
+
+Fill in a form: <https://github.com/XYIAN/kdholistics/issues/new/choose>. Pick what you want, write it in your own words, drag in a photo if there is one, and press **Create**. Kyle or his Claude makes the change, and you get the same page with pictures to look at.
+
+You can use Claude or ChatGPT to help you *write* the words first, then paste them into the form.
+
+**ChatGPT** can do what Claude does here, through its **Codex** part, on a paid plan and once Kyle has switched it on for this website. Ask him first. Paste the same first message.
+
+## Things that need Kyle
+
+Sign-up forms, payments, anything that collects people's details, visitor statistics, your web address and email, and adding tools from other companies. Ask for them with a form; your assistant will not do them, on purpose.
+
+## Please remember
+
+Everything on GitHub, including the forms and the pages with your changes, can be seen by anyone. Do not put client names, private addresses, phone numbers or passwords there.

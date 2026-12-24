@@ -1,0 +1,35 @@
+name: "Swap a photo"
+description: "Replace a picture, or add one."
+title: "Swap photo: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page, and which picture on it?
+      placeholder: The big picture at the top of the About page
+    validations:
+      required: true
+  - type: textarea
+    id: photo
+    attributes:
+      label: The new picture
+      description: >-
+        Drag it into this box, or tap the box and choose a photo. Any size is fine, it will be made smaller for you.
+        This page is public, so add only pictures you are happy for anyone to see.
+    validations:
+      required: true
+  - type: input
+    id: describe
+    attributes:
+      label: What does the picture show?
+      description: One short sentence. It is read aloud to visitors who cannot see it.
+      placeholder: Kas sitting beside singing bowls
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission
+      options:
+        - label: It is my picture or I may use it, and anyone in it is happy to be on the website.
+          required: true

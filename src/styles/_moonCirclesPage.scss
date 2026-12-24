@@ -1,5 +1,5 @@
 .moon-circles-full-page {
-  background: linear-gradient(135deg, #f3e9ff 0%, #e6e0ff 100%);
+  background: var(--gradient-moon-page);
   min-height: 100vh;
   padding: 8rem 2rem 4rem;
   position: relative;
@@ -26,7 +26,7 @@
   h1,
   h2,
   h3 {
-    color: #4a2b7a;
+    color: var(--color-moon-heading);
     margin-bottom: 1.5rem;
   }
 
