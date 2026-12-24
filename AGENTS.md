@@ -8,7 +8,7 @@ This is the website of Holistic Kas, <https://holistickas.com>. The person askin
 2. If the request can be read two ways, or words you need are missing, ask in **one** short message first. If you cannot wait for an answer, take the most modest option, leave the missing part out, and say so. Otherwise start.
 3. Change **only what was asked**. Use her words exactly; only fit capital letters and full stops to the entries around them. Do not reword, tidy, reorder or "improve" anything else, even an obvious mistake: mention it instead. If her request would break something nearby, such as the menu, make the smallest fix and tell her about it.
 4. Run the checks below and fix what they find.
-5. Open a pull request into `main` and fill in the template in plain words. If your tool leaves the last click to her, tell her which button to press.
+5. Open a pull request into `main` and fill in the template in plain words. If your tool leaves the last click to her, tell her which button to press. If you cannot open one at all, say that plainly and send her to the forms at <https://github.com/XYIAN/kdholistics/issues/new/choose>.
 6. Tell her: what changed, on which page, that **nothing is live yet**, that pictures of the change appear in the pull request after about five minutes, and that Kyle looks at it before it goes live. Give her the link.
 
 Never merge a pull request, approve one, add or remove a label, or change a GitHub setting.
@@ -24,7 +24,7 @@ npm test
 node scripts/check-site.mjs   # dead links, missing or oversized pictures, missing pages
 ```
 
-The site is built with Node 26 (`nvm install 26`; 24 also works). If you cannot run commands, open the pull request anyway and say so in it: GitHub runs the same checks, plus an accessibility check and pictures of every page. You do not need to run those two yourself.
+The site is built with Node 26 (`nvm install 26`; 24 also works). If you cannot run commands, open the pull request anyway and say so in it: GitHub runs the same checks, plus an accessibility check and pictures of every page. You do not need to run those two yourself, but after a change to styles look at the pictures in the pull request, or tell her what to look for in them.
 
 If a check fails, fix your change. Never edit a check, or the lists of known problems in `scripts/`, to make it pass.
 
