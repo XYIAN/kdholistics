@@ -50,7 +50,9 @@ Describe the feeling, or attach a picture you like. Expect to go back and forth 
 **Add a page**
 > Add a page called Sound Baths that looks like the Energy Work page. Put it on the Services page too. Here are the words: …
 
-Give it a line for under the title, a paragraph about it, three or four things you offer with a sentence each, the benefits, and what the button should say.
+Give it a line for under the title, a paragraph about it, three or four things you offer with a sentence each, the benefits, what the button should say, and one sentence for its card on the Services page. If you like, add a heading and a sentence to go above the button.
+
+The menu at the top fits five entries comfortably. If you want a sixth, tablets will show the menu button that phones have.
 
 ## How long it takes
 

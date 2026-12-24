@@ -13,6 +13,14 @@ const content = energyWork;
 
 export default function EnergyWorkPage() {
   const router = useRouter();
+  const bookButton = (
+    <Button
+      label={content.ctaButton}
+      icon="pi pi-calendar"
+      onClick={() => router.push("/contact")}
+      className="p-button-lg"
+    />
+  );
 
   return (
     <main className="service-page" style={{ background: "transparent" }}>
@@ -120,18 +128,15 @@ export default function EnergyWorkPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.9 }}
           >
-            <Card>
-              <h2>{content.ctaHeading}</h2>
-              <p>
-                {content.ctaText}
-              </p>
-              <Button
-                label={content.ctaButton}
-                icon="pi pi-calendar"
-                onClick={() => router.push("/contact")}
-                className="p-button-lg"
-              />
-            </Card>
+            {content.ctaHeading || content.ctaText ? (
+              <Card>
+                {content.ctaHeading && <h2>{content.ctaHeading}</h2>}
+                {content.ctaText && <p>{content.ctaText}</p>}
+                {bookButton}
+              </Card>
+            ) : (
+              bookButton
+            )}
           </motion.section>
         </div>
       </motion.div>

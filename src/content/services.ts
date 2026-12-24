@@ -5,11 +5,12 @@ export interface ServiceContent {
   aboutHeading: string;
   description: string;
   approachesHeading: string;
-  /** `icon` is a PrimeIcons class, see https://primereact.org/icons */
+  /** `icon` is a PrimeIcons class, see node_modules/primeicons/primeicons.css for the names this version has */
   approaches: { title: string; description: string; icon: string }[];
   benefits: string[];
-  ctaHeading: string;
-  ctaText: string;
+  /** Optional: a heading and a sentence above the button. Leave them out rather than inventing words. */
+  ctaHeading?: string;
+  ctaText?: string;
   ctaButton: string;
 }
 

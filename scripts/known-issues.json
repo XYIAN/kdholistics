@@ -11,7 +11,9 @@
     "/credentials",
     "/links",
     "/social",
-    "/contact"
+    "/contact",
+    "/services/mooncircles",
+    "/events/moonCircles"
   ],
   "missing-image": [
     "/images/moon-circle.jpg",

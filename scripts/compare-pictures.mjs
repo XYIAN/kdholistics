@@ -58,7 +58,7 @@ if (changes.length) {
         canvas.height = Math.round(img.height * scale);
         canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
         return canvas.toDataURL("image/jpeg", 0.8);
-      }, { src: `data:image/png;base64,${fs.readFileSync(file).toString("base64")}`, maxWidth: c.view === "phone" ? 390 : 900 });
+      }, { src: `data:image/png;base64,${fs.readFileSync(file).toString("base64")}`, maxWidth: { phone: 390, tablet: 600, desktop: 900 }[c.view] });
       fs.writeFileSync(path.join(out, `${c.page}__${c.view}__${side}.jpg`), Buffer.from(jpeg.split(",")[1], "base64"));
     }
   }

@@ -5,8 +5,8 @@ This is the website of Holistic Kas, <https://holistickas.com>. The person askin
 ## Every change goes like this
 
 1. Start a new branch from the latest `main`, named like `content/new-event`. **Never push to `main`**: it publishes the live site.
-2. If the request can be read two ways, ask **one** short question first. Otherwise start.
-3. Change **only what was asked**. Use her words exactly. Do not reword, tidy, reorder or "improve" anything else, even an obvious mistake: mention it instead.
+2. If the request can be read two ways, or words you need are missing, ask in **one** short message first. If you cannot wait for an answer, take the most modest option, leave the missing part out, and say so. Otherwise start.
+3. Change **only what was asked**. Use her words exactly; only fit capital letters and full stops to the entries around them. Do not reword, tidy, reorder or "improve" anything else, even an obvious mistake: mention it instead. If her request would break something nearby, such as the menu, make the smallest fix and tell her about it.
 4. Run the checks below and fix what they find.
 5. Open a pull request into `main` and fill in the template in plain words. If your tool leaves the last click to her, tell her which button to press.
 6. Tell her: what changed, on which page, that **nothing is live yet**, that pictures of the change appear in the pull request after about five minutes, and that Kyle looks at it before it goes live. Give her the link.
@@ -19,12 +19,12 @@ Never merge a pull request, approve one, add or remove a label, or change a GitH
 npm ci               # first time only
 npm run lint         # 2 known warnings are fine, errors are not
 npm run typecheck
-npm run build
+npm run build        # an "Invalid media query" warning is known
 npm test
 node scripts/check-site.mjs   # dead links, missing or oversized pictures, missing pages
 ```
 
-The site is built with Node 26 (`nvm install 26`; 24 also works). If you cannot run commands, open the pull request anyway and say so in it: GitHub runs the same checks, plus an accessibility check and pictures of every page.
+The site is built with Node 26 (`nvm install 26`; 24 also works). If you cannot run commands, open the pull request anyway and say so in it: GitHub runs the same checks, plus an accessibility check and pictures of every page. You do not need to run those two yourself.
 
 If a check fails, fix your change. Never edit a check, or the lists of known problems in `scripts/`, to make it pass.
 
@@ -52,7 +52,7 @@ If she asks for one of these, do not attempt it. Tell her "that one needs Kyle",
 |---|---|
 | Home page words, buttons, service cards | `src/content/home.ts` |
 | About page | `src/content/about.ts` |
-| Services list page (the four cards) | `src/content/services-overview.ts` |
+| Services list page (its cards) | `src/content/services-overview.ts` |
 | Energy Work, Holistic Healing, Wellness Coaching | `src/content/services.ts` |
 | Moon Circles service page | `src/content/moon-circles.ts` |
 | Credentials page | `src/content/credentials.ts` |
@@ -81,11 +81,14 @@ Then change the address in `src/content/images.ts`. If the page file has `alt` t
 
 **Change colours or the overall feel.** Follow `docs/theme.md`. Change values in `src/styles/theme.scss`, not in page files.
 
-**Add a page like the service pages.**
-1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name.
+**Change the menu.** `src/content/menu.ts`. It has room for five entries. With a sixth, tablets cut the last one off, so also change `768px` to `1023px` in `src/components/Navigation/Navigation.module.css` (tablets then get the phone's menu button) and tell her. More than seven will not fit on small computers.
+
+**Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
+1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. Leave out `ctaHeading` and `ctaText` if she gave none. Head the paragraph "About <page name>". Pick `icon` names already used in the file.
 2. Copy `src/app/services/energy-work/page.tsx` to `src/app/services/<new-name>/page.tsx`. Change the import, `const content = ...` and the function name to match.
-3. Link to it, or nobody will find it: a card in `src/content/services-overview.ts` (`path`) and, if she wants, one in `src/content/home.ts` (`path`) or an entry in `src/content/menu.ts`. Ask her which if she did not say.
-4. Use only words she gave you. If some are missing, ask for them; never invent services, credentials, health claims or prices.
+3. Link to it, or nobody will find it: a card in `src/content/services-overview.ts` (`path`; if she gave no sentence for it, use the line under the title) and, if she wants, one in `src/content/home.ts` (`path`) or an entry in the menu. Put it last unless she says otherwise. Ask her which if she did not say.
+4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
+5. Never invent services, credentials, health claims or prices.
 
 ## Traps
 

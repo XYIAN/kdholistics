@@ -9,7 +9,7 @@ Product facts were checked against the vendors' documentation on 2026-12-23. The
 1. Kas asks her assistant, or fills in an issue form.
 2. The assistant works on a branch and opens a pull request.
 3. GitHub checks it: build, lint, types, tests, links, pictures, accessibility, protected files.
-4. A comment on the pull request shows each page that looks different, now and after, on computer and phone.
+4. A comment on the pull request shows each page that looks different, now and after, on computer, tablet and phone.
 5. Kyle, or his Claude first and then Kyle, reviews and merges.
 6. Netlify publishes `main`. This is the only step that costs a build.
 
@@ -76,7 +76,7 @@ Rulesets work on public repositories with a free account ([documentation](https:
 
 ## Seeing a change before it is live
 
-**Pictures, now, for free.** CI builds the site twice, as it is and with the change, takes a picture of every page at computer and phone width, and compares them. `pr-helper.yml` puts the pairs that differ in a comment. GitHub Actions is free for public repositories, and Netlify is not involved: it is set to build only `main`. The pictures are stored on branches named `pr-pictures/<number>`, which can be deleted at any time.
+**Pictures, now, for free.** CI builds the site twice, as it is and with the change, takes a picture of every page at computer, tablet and phone width, and compares them. `pr-helper.yml` puts the pairs that differ in a comment. GitHub Actions is free for public repositories, and Netlify is not involved: it is set to build only `main`. The pictures are stored on branches named `pr-pictures/<number>`, which can be deleted at any time.
 
 What pictures cannot show: movement, menus opening, the booking calendar working, and how it feels to scroll.
 
@@ -102,6 +102,7 @@ Recommendation: start with pictures. Turn previews on for this site alone if she
 2. Read the changed files. Words and theme values take a minute; look longer at page files.
 3. Check that new claims about health, credentials or prices are hers, not the assistant's.
 4. If `protected-files` failed, decide whether that part belongs in the change at all before adding the label.
-5. Merge when it suits: each merge is one production build, so small changes can wait for each other.
+5. For a new page, add its address to `requiredPages` in `scripts/known-issues.json`, so it cannot disappear unnoticed.
+6. Merge when it suits: each merge is one production build, so small changes can wait for each other.
 
 To undo something that is live, press **Revert** on its pull request and merge that, or publish an earlier deploy again in Netlify, which needs no build.

@@ -1,4 +1,4 @@
-// Takes a desktop and a phone picture of every page of a built site.
+// Takes a desktop, a tablet and a phone picture of every page of a built site.
 // Usage: node scripts/screenshots.mjs <pictures folder> [built site, default out]
 // Needs `npm install --no-save playwright`. CI runs it, so a change can be judged by eye
 // without a Netlify deploy preview.

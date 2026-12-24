@@ -56,9 +56,11 @@ for (const file of sourceFiles) {
   for (const m of text.matchAll(/(?:href|link|url)\s*[=:]\s*\{?["'`](\/[^"'`#?\s$]*)["'`]/g)) if (!/^\/(images|vectors)\//.test(m[1])) linkRefs.set(m[1], linkRefs.get(m[1]) ?? rel(file));
   for (const m of text.matchAll(/router\.push\(\s*["'`](\/[^"'`#?\s$]*)["'`]/g)) linkRefs.set(m[1], linkRefs.get(m[1]) ?? rel(file));
 }
-// menu entries are written without a leading slash
-const menu = fs.readFileSync(path.join(root, "src/constants/MAIN_MENU.ts"), "utf8");
-for (const m of menu.matchAll(/route:\s*["']([^"']*)["']/g)) linkRefs.set("/" + m[1], "src/constants/MAIN_MENU.ts");
+// the menu, and the service cards, which name a folder under src/app/services/
+for (const [file, prefix] of [["src/content/menu.ts", ""], ["src/content/home.ts", "/services/"], ["src/content/services-overview.ts", "/services/"]]) {
+  if (!fs.existsSync(path.join(root, file))) continue;
+  for (const m of fs.readFileSync(path.join(root, file), "utf8").replace(/^\s*\/\/.*$/gm, "").matchAll(/\bpath:\s*["']([^"']*)["']/g)) linkRefs.set(prefix + m[1], file);
+}
 
 if (!fs.existsSync(path.join(root, "out"))) {
   console.error("out/ not found: run `npm run build` first.");

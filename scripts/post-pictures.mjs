@@ -31,7 +31,7 @@ if (!hasPictures) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pictures-"));
   gh(["run", "download", runId, "--repo", repo, "--name", "changed-pictures", "--dir", dir]);
   const { compared, changes } = JSON.parse(fs.readFileSync(path.join(dir, "changes.json"), "utf8"));
-  const safe = changes.filter((c) => /^[\w-]{1,100}$/.test(c.page) && ["desktop", "phone"].includes(c.view) && ["new", "removed", "changed"].includes(c.kind)).slice(0, 80);
+  const safe = changes.filter((c) => /^[\w-]{1,100}$/.test(c.page) && ["desktop", "tablet", "phone"].includes(c.view) && ["new", "removed", "changed"].includes(c.kind)).slice(0, 90);
 
   const tree = [];
   const has = new Set();
@@ -60,10 +60,10 @@ if (!hasPictures) {
     const name = `${c.page}__${c.view}__${side}.jpg`;
     return has.has(name) ? `<img src="${base}${name}" width="${c.view === "phone" ? 260 : 420}" alt="${c.page}, ${c.view}, ${side}">` : side === "before" ? "(new page)" : "(page removed)";
   };
-  const label = (c) => `${c.page.replace(/_/g, " / ").replace(/-/g, " ").replace(/^./, (l) => l.toUpperCase())}, on a ${c.view === "phone" ? "phone" : "computer"}`;
+  const label = (c) => `${c.page.replace(/_/g, " / ").replace(/-/g, " ").replace(/^./, (l) => l.toUpperCase())}, on a ${c.view === "desktop" ? "computer" : c.view}`;
   body = safe.length
     ? `### Pictures of this change\n\n${safe.length} of ${compared} pictures look different. Nothing is live yet. Pages not shown here look the same as before.\n\n` +
-      safe.map((c, i) => `<details${i < 4 ? " open" : ""}><summary><b>${label(c)}</b></summary>\n\n| Now | With this change |\n|---|---|\n| ${show(c, "before")} | ${show(c, "after")} |\n\n</details>`).join("\n")
+      safe.map((c, i) => `<details${i < 6 ? " open" : ""}><summary><b>${label(c)}</b></summary>\n\n| Now | With this change |\n|---|---|\n| ${show(c, "before")} | ${show(c, "after")} |\n\n</details>`).join("\n")
     : `### Pictures of this change\n\nAll ${compared} pictures look the same as the live site. If you expected to see a difference, tell your assistant.`;
 }
 

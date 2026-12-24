@@ -52,7 +52,7 @@ No environment variables are needed.
 
 ## Routes
 
-`/`, `/about`, `/services`, `/services/moon-circles`, `/services/energy-work`, `/services/holistic-healing`, `/services/wellness-coaching`, `/events`, `/events/moonCircles`, `/credentials`, `/links`, `/social`, `/contact`.
+`/`, `/about`, `/services`, `/services/moon-circles`, `/services/mooncircles`, `/services/energy-work`, `/services/holistic-healing`, `/services/wellness-coaching`, `/events`, `/events/moonCircles`, `/credentials`, `/links`, `/social`, `/contact`.
 
 ## Project layout
 

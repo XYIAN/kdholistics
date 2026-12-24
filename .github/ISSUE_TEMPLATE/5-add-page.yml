@@ -22,7 +22,8 @@ body:
       label: The words for the page
       description: >-
         For a page like Energy Work: one line under the title, a paragraph about it, three or four
-        things you offer (a name and one sentence each), a list of benefits, and the words on the button.
+        things you offer (a name and one sentence each), a list of benefits, the words on the button,
+        and one sentence for its card on the Services page. A heading and a sentence above the button are optional.
     validations:
       required: true
   - type: checkboxes
