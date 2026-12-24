@@ -20,9 +20,12 @@ const jobs = findRoutes(outDir).flatMap((route) => Object.keys(VIEWPORTS).map((v
 await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), async ({ route, view }) => {
   const page = await openSettled(contexts[view], site.url + route);
   // The background picture is fixed to the window, so a full-page picture would be white below the first screen.
-  await page.evaluate(() => {
+  // "background-attachment: fixed" must go too: the window is resized while the picture is taken, and the
+  // background would be scaled to either size, depending on timing.
+  await page.evaluate(async () => {
     const height = `${document.documentElement.scrollHeight}px`;
-    for (const e of document.querySelectorAll(".global-background, .global-overlay")) e.style.height = height;
+    for (const e of document.querySelectorAll(".global-background, .global-overlay")) Object.assign(e.style, { height, backgroundAttachment: "scroll" });
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
   });
   await page.screenshot({ animations: "disabled", path: path.join(shotDir, `${routeName(route)}__${view}.png`), fullPage: true });
   await page.close();
