@@ -29,8 +29,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm test # before the build: it says in plain words what is wrong with the content
       - run: npm run build
-      - run: npm test
       - name: Check links, images and page list
         run: node scripts/check-site.mjs
       - uses: actions/upload-artifact@v7

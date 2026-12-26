@@ -12,4 +12,4 @@ The list is `src/content/events.ts`, and the recipe is "Add an event" in [AGENTS
 3. **Order and old events** take care of themselves: the page sorts by date and moves an event to "Past events" the day after. Remove one only if she asks.
 4. **More than one day,** such as a weekend retreat, is one entry with `lastDay`. **A date that repeats,** such as every full moon, needs one entry for each day.
 5. **The Moon Circle event page** has its own date and place in `src/content/moon-circle-event.ts`. If the new event is a moon circle, ask whether that page should show the new date too.
-6. **Check:** `npm run lint && npm run typecheck && npm run build && npm test && node scripts/check-site.mjs`.
+6. **Check:** `npm run lint && npm run typecheck && npm test && npm run build && node scripts/check-site.mjs`.

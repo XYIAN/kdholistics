@@ -1,6 +1,7 @@
 import type { Event } from "@/content/events";
 
 const inWords = new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" });
+const inCalifornia = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "America/Los_Angeles" });
 const endings = new Map([[1, "st"], [2, "nd"], [3, "rd"], [21, "st"], [22, "nd"], [23, "rd"], [31, "st"]]);
 
 const parts = (date: string) => {
@@ -20,7 +21,10 @@ export function dayInWords(date: string, lastDay = date) {
 }
 
 /** Today where the events are held, whatever the clock of the visitor says. */
-export const today = (now = new Date()) => now.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+export function today(now = new Date()) {
+  const found = new Map(inCalifornia.formatToParts(now).map(({ type, value }) => [type, value]));
+  return `${found.get("year")}-${found.get("month")}-${found.get("day")}`;
+}
 
 /** What is still to come, soonest first, and what is over, latest first. An event counts as over from the day after its last. */
 export function sortEvents(events: Event[], now: string) {

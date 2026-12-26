@@ -1,4 +1,9 @@
 // What axe cannot see: whether the menu, and everything that looks clickable, works without a mouse.
+// The words on the buttons come from the content, so that they can be changed there.
+import { controls, siteName } from "../../src/content/every-page.ts";
+import { menuItems } from "../../src/content/menu.ts";
+
+const entry = menuItems.find(({ path }) => path !== "/");
 
 /** @returns {Promise<string[]>} problems, empty when all is well */
 export async function checkKeyboard(browser, siteUrl, routes) {
@@ -15,7 +20,7 @@ export async function checkKeyboard(browser, siteUrl, routes) {
   await page.keyboard.press("Enter");
   expect(await page.evaluate(() => document.activeElement?.id === "content"), '"Skip to content" does not move the focus to the content');
 
-  await page.getByRole("button", { name: "Open menu" }).focus();
+  await page.getByRole("button", { name: controls.openMenu }).focus();
   await page.keyboard.press("Enter");
   expect(await menuIsOpen(), "Enter on the menu button does not open the menu");
   // Focus may leave a dialog for the browser's own buttons, never for the page behind it.
@@ -25,35 +30,35 @@ export async function checkKeyboard(browser, siteUrl, routes) {
   }
   await page.keyboard.press("Escape");
   expect(!(await menuIsOpen()), "Escape does not close the menu");
-  expect((await focused()) === "Open menu", "closing the menu does not give the focus back to its button");
+  expect((await focused()) === controls.openMenu, "closing the menu does not give the focus back to its button");
 
   await page.keyboard.press("Enter");
-  await page.locator("dialog[open]").getByRole("link", { name: "About" }).press("Enter");
-  await page.waitForURL("**/about/");
+  await page.locator("dialog[open]").getByRole("link", { name: entry.label }).press("Enter");
+  await page.waitForURL(`**${entry.path}/`);
   expect(!(await menuIsOpen()), "the menu stays open after following a link in it");
-  expect((await page.locator('header nav [aria-current="page"]').first().textContent()) === "About", "the menu does not mark the page one is on");
+  expect((await page.locator('header nav [aria-current="page"]').first().textContent()) === entry.label, "the menu does not mark the page one is on");
 
   // The theme and the motion a visitor chose are there on the next page, from the first frame.
   const chosen = () => page.evaluate(() => ({ theme: document.documentElement.dataset.theme, motion: document.documentElement.dataset.motion }));
-  await page.getByRole("button", { name: "Switch to light colors" }).press("Enter");
+  await page.getByRole("button", { name: controls.toLight }).press("Enter");
   expect((await chosen()).theme === "moonlit-light", "the button in the header does not switch to light colors");
-  await page.getByRole("combobox", { name: "Colors" }).selectOption("sage-dark");
+  await page.getByRole("combobox", { name: controls.colors }).selectOption("sage-dark");
   expect((await chosen()).motion === "still", "the page moves although the device asks it not to");
-  await page.getByRole("button", { name: "Turn motion on" }).press("Enter");
+  await page.getByRole("button", { name: controls.allowMotion }).press("Enter");
   await page.goto(`${siteUrl}/`, { waitUntil: "commit" });
   await page.waitForFunction(() => document.body);
   const kept = await chosen();
   expect(kept.theme === "sage-dark" && kept.motion === "full", `a choice is lost on the next page: ${JSON.stringify(kept)}`);
-  await page.getByRole("button", { name: "Stop all motion" }).press("Enter");
+  await page.getByRole("button", { name: controls.stopMotion }).press("Enter");
   expect((await page.evaluate(() => document.getAnimations().length)) === 0, "something still moves after all motion was stopped");
 
   // On a computer the whole menu is in the header, and the menu button is gone.
   await page.setViewportSize({ width: 1280, height: 900 });
-  expect(!(await page.getByRole("button", { name: "Open menu" }).isVisible()), "a wide screen shows the menu button too");
+  expect(!(await page.getByRole("button", { name: controls.openMenu }).isVisible()), "a wide screen shows the menu button too");
   await page.keyboard.press("Home");
-  await page.getByRole("link", { name: "Holistic Kas" }).first().focus();
+  await page.getByRole("link", { name: siteName }).first().focus();
   await page.keyboard.press("Tab");
-  expect((await focused()) === "About", `Tab goes from the name of the site to "${await focused()}", not to the menu`);
+  expect((await focused()) === menuItems[0].label, `Tab goes from the name of the site to "${await focused()}", not to the menu`);
   await page.setViewportSize({ width: 390, height: 844 });
 
   for (const route of routes) {
