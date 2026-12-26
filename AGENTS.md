@@ -150,6 +150,7 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 - All pages share the same parts, so a change to a card or a button shows everywhere. Look at the pictures of all pages, not only yours.
 - A colour written anywhere but in a palette fails `npm test`, also one written by its name, such as `white`. So does an icon name that PrimeIcons does not have. So does `var()` inside `@media (...)`, where it never works.
 - Every page needs its title, description and main heading in the built HTML, or `check-site.mjs` fails: search engines read that, not the finished page.
+- Before you write code and not only words, read [`docs/code-style.md`](docs/code-style.md): guide and failing test first, a thin slice, the simplest thing. `npm run lint` stops a part that reaches into a layer above it, and `npm test` finds files and exports that nothing uses.
 - Before building a new part of a page, look in [`docs/components.md`](docs/components.md): the site's own parts, and the PrimeReact components that fit, each with the address of its documentation.
 - Anything that goes somewhere is a link: use `ButtonLink`, or a `Card` with `href`, from `src/components/`, never a button or a box with a click handler. The accessibility check finds a box that only a mouse can press.
 - Letter case matters in addresses: a link is `/events/moonCircles`, like its folder. Only the address in its `page.tsx` is in lower case, because the live site sends visitors on to that.
