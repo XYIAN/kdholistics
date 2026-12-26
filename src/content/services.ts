@@ -1,6 +1,14 @@
 // Text for the service pages. Edit the words here; the layout, one for all of them, is src/features/services/ServicePage.tsx.
 
+import { moonCircles } from "@/content/moon-circles";
+
 export interface ServiceContent {
+  /** The address of the page: "energy-work" is holistickas.com/services/energy-work. Small letters and dashes. */
+  slug: string;
+  /** The icon and the sentence on its cards. Without a sentence a card shows the line under the title. */
+  icon: string;
+  onHome?: string;
+  onServices?: string;
   title: string;
   tagline: string;
   aboutHeading: string;
@@ -15,12 +23,18 @@ export interface ServiceContent {
   ctaHeading?: string;
   ctaText?: string;
   ctaButton: string;
+  /** Optional: draws a moon beside the title. */
+  picture?: "moon";
 }
 
 /** The same on every service page. */
 export const benefitsHeading = "Benefits";
 
 export const energyWork: ServiceContent = {
+  slug: "energy-work",
+  icon: "pi pi-sun",
+  onHome: "Reiki and energy healing sessions",
+  onServices: "Experience transformative Reiki and energy healing sessions",
   title: "Energy Work",
   tagline: "Restore balance and vitality through powerful energy healing practices",
   aboutHeading: "About Energy Work",
@@ -49,6 +63,10 @@ export const energyWork: ServiceContent = {
 };
 
 export const holisticHealing: ServiceContent = {
+  slug: "holistic-healing",
+  icon: "pi pi-heart-fill",
+  onHome: "Comprehensive wellness approaches for mind-body balance",
+  onServices: "Comprehensive wellness approaches for mind-body balance",
   title: "Holistic Healing",
   tagline: "Experience comprehensive wellness through natural healing practices",
   aboutHeading: "About Holistic Healing",
@@ -77,6 +95,10 @@ export const holisticHealing: ServiceContent = {
 };
 
 export const wellnessCoaching: ServiceContent = {
+  slug: "wellness-coaching",
+  icon: "pi pi-users",
+  onHome: "Personalized guidance for optimal health",
+  onServices: "Personalized guidance for optimal health and well-being",
   title: "Wellness Coaching",
   tagline: "Achieve your wellness goals with personalized guidance and support",
   aboutHeading: "About Wellness Coaching",
@@ -103,3 +125,6 @@ export const wellnessCoaching: ServiceContent = {
     "Ready to transform your life? Schedule a consultation to begin your personalized wellness journey.",
   ctaButton: "Schedule a Consultation",
 };
+
+/** Every service page there is. A service that is not in this list has no page. */
+export const servicePages = [energyWork, holisticHealing, moonCircles, wellnessCoaching];

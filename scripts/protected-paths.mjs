@@ -6,8 +6,7 @@
 export const APPROVAL_LABEL = "kyle-approved";
 
 const OPEN = [
-  /^src\/content\//, // the words, events, menu and social links
-  /^src\/constants\//,
+  /^src\/content\//, // the words, events, services, menu and addresses
   /^src\/styles\//, // theme and page styles
   /^src\/app\/(.+\/)?page\.tsx$/, // pages, including new ones
   /^src\/app\/(.+\/)?page\.module\.css$/,

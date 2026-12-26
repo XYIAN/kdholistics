@@ -1,23 +1,33 @@
-import type { Event } from "@/constants/events";
+import type { Event } from "@/content/events";
 
-const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const inWords = new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" });
+const endings = new Map([[1, "st"], [2, "nd"], [3, "rd"], [21, "st"], [22, "nd"], [23, "rd"], [31, "st"]]);
 
-/** "April 23rd, 2024" becomes "2024-04-23", which sorts and compares as it is. Undefined if it is no such date. */
-export function eventDay(date: string) {
-  const [, name, day, year] = date.trim().match(/^([a-z]+) (\d{1,2})(?:st|nd|rd|th)?,? (\d{4})$/i) ?? [];
-  const month = MONTHS.indexOf(name?.toLowerCase()) + 1;
-  if (!month || Number(day) < 1 || Number(day) > new Date(Number(year), month, 0).getDate()) return undefined;
-  return `${year}-${String(month).padStart(2, "0")}-${day.padStart(2, "0")}`;
+const parts = (date: string) => {
+  const day = new Date(date);
+  const number = day.getUTCDate();
+  return { month: inWords.format(day), number: `${number}${endings.get(number) ?? "th"}`, year: day.getUTCFullYear() };
+};
+
+/** "2024-04-23" becomes "April 23rd, 2024"; with a last day, "January 3rd to 5th, 2027". */
+export function dayInWords(date: string, lastDay = date) {
+  const from = parts(date);
+  const to = parts(lastDay);
+  const end = `${to.number}, ${to.year}`;
+  if (date === lastDay) return `${from.month} ${end}`;
+  if (from.year !== to.year) return `${from.month} ${from.number}, ${from.year} to ${to.month} ${end}`;
+  return `${from.month} ${from.number} to ${from.month === to.month ? "" : `${to.month} `}${end}`;
 }
 
 /** Today where the events are held, whatever the clock of the visitor says. */
-export const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+export const today = (now = new Date()) => now.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 
-/** What is still to come, soonest first, and what is over, latest first. An event counts as over from the day after. */
+/** What is still to come, soonest first, and what is over, latest first. An event counts as over from the day after its last. */
 export function sortEvents(events: Event[], now: string) {
-  const byDay = events.map((event) => ({ event, day: eventDay(event.date) ?? "9999" })).sort((a, b) => a.day.localeCompare(b.day));
+  const byDay = events.toSorted((a, b) => a.date.localeCompare(b.date));
+  const isOver = ({ date, lastDay = date }: Event) => lastDay < now;
   return {
-    upcoming: byDay.filter(({ day }) => day >= now).map(({ event }) => event),
-    past: byDay.filter(({ day }) => day < now).map(({ event }) => event).reverse(),
+    upcoming: byDay.filter((event) => !isOver(event)),
+    past: byDay.filter(isOver).reverse(),
   };
 }

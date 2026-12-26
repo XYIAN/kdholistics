@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { controls } from "@/content/every-page";
 import { chooseTheme, currentTheme, firstTheme, watchTheme } from "@/lib/theme";
 import { themes } from "@/themes";
 
@@ -9,7 +10,7 @@ export default function ThemePicker() {
   const theme = useSyncExternalStore(watchTheme, currentTheme, firstTheme);
   return (
     <label className="picker needs-script">
-      Colors
+      {controls.colors}
       <select value={theme} onChange={(event) => chooseTheme(event.target.value)}>
         {themes.map(({ id, name }) => (
           <option key={id} value={id}>

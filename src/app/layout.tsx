@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { SITE_NAME, SITE_URL } from "@/lib/metadata";
+import { siteName } from "@/content/every-page";
+import { SITE_URL } from "@/lib/metadata";
 import { motionScript } from "@/lib/motion";
 import { themeScript } from "@/lib/theme";
 import { fontVariables } from "@/styles/fonts";
@@ -9,7 +10,7 @@ import { fontVariables } from "@/styles/fonts";
 import "primeicons/primeicons.css";
 import "@/styles/index.scss";
 
-export const metadata: Metadata = { metadataBase: new URL(SITE_URL), title: SITE_NAME };
+export const metadata: Metadata = { metadataBase: new URL(SITE_URL), title: siteName };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

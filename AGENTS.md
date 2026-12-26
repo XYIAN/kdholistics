@@ -43,7 +43,7 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 
 | Open | For |
 |---|---|
-| `src/content/`, `src/constants/` | words, events, menu, links, which picture is used where |
+| `src/content/` | words, events, services, menu, addresses, which picture is used where |
 | `public/images/` | new pictures (JPEG, PNG, WebP or AVIF) |
 | `src/styles/` | colours, type, spacing. Start with `docs/theme.md` |
 | `src/app/**/page.tsx`, `src/features/`, `src/components/` | layout, and new pages |
@@ -61,18 +61,20 @@ If she asks for one of these, do not attempt it. Tell her "that one needs Kyle",
 
 | To change | Edit |
 |---|---|
-| Home page words, buttons, service cards | `src/content/home.ts` |
+| Home page words and buttons; which services it shows | `src/content/home.ts` |
 | About page | `src/content/about.ts` |
-| Services list page (its cards) | `src/content/services-overview.ts` |
-| Energy Work, Holistic Healing, Wellness Coaching | `src/content/services.ts` |
-| Both Moon Circles service pages | `src/content/moon-circles.ts` |
+| Services list page: its words; which services it shows | `src/content/services-overview.ts` |
+| Energy Work, Holistic Healing, Wellness Coaching: the page and its cards | `src/content/services.ts` |
+| Both Moon Circles service pages and their cards | `src/content/moon-circles.ts` |
 | Credentials page | `src/content/credentials.ts` |
-| Contact page: words, booking calendar link, cards | `src/content/contact.ts` |
-| Get in Touch page (`/social`) | `src/content/social.ts` |
-| Links page heading; its list of links | `src/content/links.ts`; `src/constants/socialLinks.ts` |
-| Events; the heading above them | `src/constants/events.ts`; `src/content/events-page.ts` |
+| **Any address, number or account:** email, phone, Etsy, Instagram and so on, and the booking calendar | `src/content/contact-details.ts`, for all pages at once |
+| Contact page: words, which links it shows | `src/content/contact.ts` |
+| Get in Touch page (`/social`): words, which links | `src/content/social.ts` |
+| Links page: words, which links | `src/content/links.ts` |
+| Events, and the words around them | `src/content/events.ts` |
 | Menu, on computers and phones | `src/content/menu.ts` |
-| Which pictures are used | `src/content/images.ts` |
+| The name of the site, the line in the footer, the words on buttons every page has, the "not found" page | `src/content/every-page.ts` |
+| Which pictures are used, and what they show for people who cannot see them | `src/content/images.ts` |
 | Colours | the palettes in `src/styles/themes/palettes/`; `docs/theme.md` says how |
 | Type sizes, spacing, corners | `src/styles/base/_tokens.scss` |
 | The two typefaces | `src/styles/fonts.ts` |
@@ -89,18 +91,20 @@ Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `ad
 
 **Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
 `node -e "require('sharp')('in.jpg').rotate().resize(1600,1600,{fit:'inside',withoutEnlargement:true}).webp({quality:80}).toFile('public/images/kas-portrait.webp')"`
-Then change the address in `src/content/images.ts`. If the view in `src/features/` has `alt` text describing the old picture, update it. Pictures are shown as circles: check that what matters is in the middle. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
+Then change the address in `src/content/images.ts`, and `alt` beside it if it describes the old picture. Pictures are shown as circles: check that what matters is in the middle. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
 
-**Add an event.** Copy a whole `{ ... },` entry in `src/constants/events.ts`. Give it the next `id`, a new `eventId`, and her title, date, time and description. Write the date the way the others are written, with the year: the page reads it, and `npm test` fails when it cannot. Leave `link: CALENDLY_URL` unless she gives another address. The page puts events in order by itself, soonest first, and moves an event to "Past events" the day after. Remove one only if she asks.
+**Add an event.** Copy a whole `{ ... },` entry in `src/content/events.ts` and fill in her title, date, time and description. Write the date as year-month-day, `"2027-01-03"`; the page shows "January 3rd, 2027". For more than one day, add `lastDay: "2027-01-05"`. The button goes to the Contact page; add `link` only if she gives another address. The page puts events in order by itself, soonest first, and moves an event to "Past events" the day after. Remove one only if she asks.
+
+**Change an email address, a number or an account.** Once, in `src/content/contact-details.ts`; every page follows. Three questions there still wait for her answer: do not guess, ask.
 
 **Change colours or the overall feel.** Follow `docs/theme.md`. Change values in the palettes, not in components or pages.
 
 **Change the menu.** `src/content/menu.ts`. The footer shows the same entries. It has room for seven short entries; phones and tablets show a menu button instead.
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
-1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. Leave out `ctaHeading` and `ctaText` if she gave none. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file.
-2. Copy `src/app/services/energy-work/page.tsx` to `src/app/services/<new-name>/page.tsx`, and change `energyWork` to the name from step 1 and the address to the new one. The layout, and the title and sentence in search results, follow from the words.
-3. Link to it, or nobody will find it: a card in `src/content/services-overview.ts` (`path`; if she gave no sentence for it, use the line under the title) and, if she wants, one in `src/content/home.ts` (`path`) or an entry in the menu. Put it last unless she says otherwise. Ask her which if she did not say.
+1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. `slug` becomes its address, `/services/<slug>`. Leave out `ctaHeading` and `ctaText` if she gave none, and `onHome` or `onServices` if she gave no sentence for that card: it then shows the line under the title. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file.
+2. Add the new name to `servicePages` at the end of that file. That makes the page. There is no page file to write.
+3. Link to it, or nobody will find it: add the name to `services` in `src/content/services-overview.ts` and, if she wants, to `homeServices` in `src/content/home.ts`, or add an entry to the menu. Put it last unless she says otherwise. Ask her which if she did not say. `npm test` fails when nothing leads to it.
 4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
 5. Never invent services, credentials, health claims or prices.
 
@@ -108,6 +112,7 @@ Then change the address in `src/content/images.ts`. If the view in `src/features
 
 - `/services/moon-circles` (linked from Home) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
 - `src/features/home/EmailSignup.tsx` is switched off and not shown anywhere (issue #15). `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp` and `hk-bg-lg2.webp` are the originals of pictures in use or used before; keep them all.
+- `npm test` reads everything in `src/content/` and says in plain words what is wrong: an empty text, a link that is none, a made-up number, a date that does not exist, a service without a card.
 - All pages share the same parts, so a change to a card or a button shows everywhere. Look at the pictures of all pages, not only yours.
 - A colour written anywhere but in a palette fails `npm test`, also one written by its name, such as `white`. So does an icon name that PrimeIcons does not have. So does `var()` inside `@media (...)`, where it never works.
 - Every page needs its title, description and main heading in the built HTML, or `check-site.mjs` fails: search engines read that, not the finished page.

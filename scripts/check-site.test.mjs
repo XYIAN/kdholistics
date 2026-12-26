@@ -12,7 +12,7 @@ const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "check-si
 
 const filled = '<html><head><title>T</title><meta name="description" content="D"/></head><body><h1 class="x">H</h1></body></html>';
 
-function run(source, { home = filled, event = filled, big = 1, menuPath = "/events/moonCircles", cardPath = "energy-work" } = {}) {
+function run(source, { home = filled, event = filled, big = 1, menuPath = "/events/moonCircles" } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-site-"));
   const write = (file, text) => {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -20,8 +20,6 @@ function run(source, { home = filled, event = filled, big = 1, menuPath = "/even
   };
   write("scripts/known-issues.json", JSON.stringify({ requiredPages: ["/events/moonCircles"] }));
   write("src/content/menu.ts", `export const menuItems = [{ label: "Events", path: "${menuPath}" }];`);
-  write("src/content/services-overview.ts", `export const cards = [{ path: "${cardPath}" }];`);
-  write("out/services/energy-work/index.html", filled);
   write("src/page.tsx", source);
   write("out/index.html", home);
   write("out/events/moonCircles/index.html", event);
@@ -57,9 +55,8 @@ test("an image with the wrong letter case fails", () => {
   assert.match(r.stdout, /ERROR\s+image \/images\/logo\.png/);
 });
 
-test("a menu entry or a service card that leads nowhere fails", () => {
+test("a menu entry that leads nowhere fails", () => {
   assert.match(run("", { menuPath: "/evnts" }).stdout, /ERROR\s+link \/evnts \(in src\/content\/menu\.ts\)/);
-  assert.match(run("", { cardPath: "energy-wrok" }).stdout, /ERROR\s+link \/services\/energy-wrok/);
 });
 
 test("a page without its words in the HTML fails, also when only a script holds them", () => {

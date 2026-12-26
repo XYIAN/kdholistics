@@ -1,4 +1,4 @@
-import { eventsCopy } from "@/content/events-page";
+import { eventsCopy } from "@/content/events";
 import EventsPage from "@/features/events/EventsPage";
 import { pageMetadata } from "@/lib/metadata";
 

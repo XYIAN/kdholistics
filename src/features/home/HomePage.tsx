@@ -8,14 +8,14 @@ import { siteImages } from "@/content/images";
 export default function HomePage() {
   return (
     <>
-      <PageTop title={homeCopy.title} lead={[homeCopy.line1, homeCopy.line2]} picture={{ src: siteImages.logo, alt: "Holistic Kas Icon" }}>
+      <PageTop title={homeCopy.title} lead={[homeCopy.line1, homeCopy.line2]} picture={siteImages.logo}>
         <ButtonLink label={homeCopy.heroButton} icon="pi pi-calendar-plus" href="/contact" />
       </PageTop>
 
       <Section heading={homeCopy.servicesHeading}>
         <Cards layout="fours">
-          {homeServices.map(({ title, description, icon, path }) => (
-            <Card key={path} title={title} text={description} icon={icon} href={`/services/${path}`} action={homeCopy.learnMore} />
+          {homeServices.map(({ slug, title, tagline, onHome, icon }) => (
+            <Card key={slug} title={title} text={onHome ?? tagline} icon={icon} href={`/services/${slug}`} action={homeCopy.learnMore} />
           ))}
         </Cards>
       </Section>

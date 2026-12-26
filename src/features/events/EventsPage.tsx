@@ -1,5 +1,5 @@
 import PageTop from "@/components/PageTop";
-import { eventsCopy } from "@/content/events-page";
+import { eventsCopy } from "@/content/events";
 import { today } from "@/lib/events";
 import EventLists from "./EventLists";
 

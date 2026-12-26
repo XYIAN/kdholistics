@@ -47,7 +47,7 @@ Then open <http://localhost:3000>.
 | `npm run build` | Static export to `out/` |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generates Next types, then `tsc --noEmit` |
-| `npm test` | Tests of the checks, and the contrast of every theme |
+| `npm test` | Slips in `src/content`, the contrast of every theme, and tests of the checks |
 | `node scripts/check-site.mjs` | After a build: dead links, pictures, page titles and page weight |
 
 No environment variables are needed.
@@ -59,11 +59,11 @@ No environment variables are needed.
 ## Project layout
 
 ```text
-src/app          one short file per page: its title for search engines, and which view it shows
+src/app          one short file per page: its title for search engines, and which view it shows;
+                 services/[slug] makes a page for every service in src/content/services.ts
 src/features     the views themselves, and their parts
 src/components   header, footer and shared components
-src/content      the words, menu and list of pictures
-src/constants    events and social link data
+src/content      words, services, events, menu, addresses, list of pictures: all that changes often
 src/styles       base (sizes), themes (colours) and components (layout)
 src/themes.ts    the themes a visitor can pick
 public           images

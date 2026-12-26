@@ -5,17 +5,16 @@ import ButtonLink from "@/components/ButtonLink";
 import Card, { Cards } from "@/components/Card";
 import MoonPhases from "@/components/MoonPhases";
 import Section from "@/components/Section";
-import { EVENTS_LIST, type Event } from "@/constants/events";
-import { eventsCopy } from "@/content/events-page";
-import { sortEvents, today } from "@/lib/events";
+import { events, eventsCopy, type Event } from "@/content/events";
+import { dayInWords, sortEvents, today } from "@/lib/events";
 
 const never = () => () => {};
 
-const Facts = ({ date, time }: Event) => (
+const Facts = ({ date, lastDay, time }: Event) => (
   <ul className="card-facts">
     <li>
       <i className="pi pi-calendar" aria-hidden="true" />
-      {date}
+      {dayInWords(date, lastDay)}
     </li>
     <li>
       <i className="pi pi-clock" aria-hidden="true" />
@@ -26,18 +25,18 @@ const Facts = ({ date, time }: Event) => (
 
 /** The page is built once and visited for months, so the visitor's browser looks at the date again. */
 export default function EventLists({ builtOn }: { builtOn: string }) {
-  const now = useSyncExternalStore(never, today, () => builtOn);
-  const { upcoming, past } = sortEvents(EVENTS_LIST, now);
+  const now = useSyncExternalStore(never, () => today(), () => builtOn);
+  const { upcoming, past } = sortEvents(events, now);
   return (
     <>
       <Section>
         {upcoming.length ? (
           <Cards layout="pairs">
             {upcoming.map((event) => (
-              <Card key={event.eventId} level={2} title={event.title}>
+              <Card key={event.date + event.title} level={2} title={event.title}>
                 <Facts {...event} />
                 <p>{event.description}</p>
-                <ButtonLink label={eventsCopy.button} about={event.title} icon="pi pi-calendar-plus" href={event.link} />
+                <ButtonLink label={eventsCopy.button} about={event.title} icon="pi pi-calendar-plus" href={event.link ?? "/contact"} />
               </Card>
             ))}
           </Cards>
@@ -54,7 +53,7 @@ export default function EventLists({ builtOn }: { builtOn: string }) {
         <Section band heading={eventsCopy.pastHeading}>
           <Cards layout="pairs">
             {past.map((event) => (
-              <Card key={event.eventId} title={event.title}>
+              <Card key={event.date + event.title} title={event.title}>
                 <Facts {...event} />
                 <p>{event.description}</p>
               </Card>

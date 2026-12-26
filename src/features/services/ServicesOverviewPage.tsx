@@ -9,8 +9,8 @@ export default function ServicesOverviewPage() {
       <PageTop title={servicesOverview.title} lead={servicesOverview.tagline} />
       <Section>
         <Cards layout="pairs">
-          {servicesOverview.items.map(({ title, description, icon, path }) => (
-            <Card key={path} level={2} title={title} text={description} icon={icon} href={`/services/${path}`} action={servicesOverview.learnMore} />
+          {servicesOverview.services.map(({ slug, title, tagline, onServices, icon }) => (
+            <Card key={slug} level={2} title={title} text={onServices ?? tagline} icon={icon} href={`/services/${slug}`} action={servicesOverview.learnMore} />
           ))}
         </Cards>
       </Section>

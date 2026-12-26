@@ -7,7 +7,7 @@ import { siteImages } from "@/content/images";
 export default function AboutPage() {
   return (
     <>
-      <PageTop title={aboutCopy.title} lead={aboutCopy.tagline} picture={{ src: siteImages.about, alt: "" }} />
+      <PageTop title={aboutCopy.title} lead={aboutCopy.tagline} picture={siteImages.about} />
       <Section>
         <Cards layout="pairs">
           {aboutSections.map(({ title, content, icon }) => (

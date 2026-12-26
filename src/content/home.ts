@@ -1,10 +1,13 @@
 // Text for the home page. Layout lives in src/features/home/HomePage.tsx.
-// `path` is the folder name under src/app/services/.
+// The words of the services are in services.ts and moon-circles.ts.
+import { siteLine, siteName } from "@/content/every-page";
+import { moonCircles } from "@/content/moon-circles";
+import { energyWork, holisticHealing, wellnessCoaching } from "@/content/services";
 
 export const homeCopy = {
-  title: "Holistic Kas",
+  title: siteName,
   line1: "Holistic Health & Wellness",
-  line2: "Nurturing Mind, Body, and Spirit",
+  line2: siteLine,
   heroButton: "Schedule a Session",
   servicesHeading: "Our Services",
   learnMore: "Learn More",
@@ -17,29 +20,5 @@ export const homeCopy = {
   connectButton: "Contact Kas",
 };
 
-export const homeServices = [
-  {
-    title: "Holistic Healing",
-    description: "Comprehensive wellness approaches for mind-body balance",
-    icon: "pi pi-heart-fill",
-    path: "holistic-healing",
-  },
-  {
-    title: "Energy Work",
-    description: "Reiki and energy healing sessions",
-    icon: "pi pi-sun",
-    path: "energy-work",
-  },
-  {
-    title: "Moon Circles",
-    description: "Sacred gatherings for spiritual growth and connection",
-    icon: "pi pi-moon",
-    path: "moon-circles",
-  },
-  {
-    title: "Wellness Coaching",
-    description: "Personalized guidance for optimal health",
-    icon: "pi pi-users",
-    path: "wellness-coaching",
-  },
-];
+/** The cards on the home page, in this order. Four fill a row. */
+export const homeServices = [holisticHealing, energyWork, moonCircles, wellnessCoaching];

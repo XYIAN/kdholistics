@@ -3,6 +3,10 @@
 import type { ServiceContent } from "@/content/services";
 
 export const moonCircles: ServiceContent = {
+  slug: "moon-circles",
+  icon: "pi pi-moon",
+  onHome: "Sacred gatherings for spiritual growth and connection",
+  picture: "moon",
   title: "Moon Circles",
   tagline: "Connect with lunar wisdom and community in sacred gathering spaces",
   aboutHeading: "About Moon Circles",
@@ -34,6 +38,9 @@ export const moonCircles: ServiceContent = {
 
 /** The older Moon Circles page (/services/mooncircles). Layout: src/features/services/OlderMoonCirclesPage.tsx. */
 export const olderMoonCircles = {
+  slug: "mooncircles",
+  icon: "pi pi-moon",
+  onServices: "Join our sacred moon circles for spiritual growth and connection",
   back: "Back to Our Services",
   title: "Moon Circles",
   tagline: "Connect with the lunar energy",

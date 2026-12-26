@@ -43,7 +43,7 @@ Not settled by the documentation, so try it together the first time: whether a p
 
 ### What an assistant may touch
 
-Open: `src/content`, `src/constants`, `src/styles`, page files, `src/features`, `src/components`, and pictures in `public/images`. Everything else is protected, including any new kind of file, because the list says what is open rather than what is closed. The list itself is [`scripts/protected-paths.mjs`](../scripts/protected-paths.mjs); `AGENTS.md` and `CODEOWNERS` repeat it.
+Open: `src/content`, `src/styles`, page files, `src/features`, `src/components`, and pictures in `public/images`. Everything else is protected, including any new kind of file, because the list says what is open rather than what is closed. The list itself is [`scripts/protected-paths.mjs`](../scripts/protected-paths.mjs); `AGENTS.md` and `CODEOWNERS` repeat it.
 
 Page files are open because "add a page" and "move this above that" need them. Nobody reads that code before it is live; the checks and the pictures are what stands in between. That is the price of not having to wait for Kyle, and he chose it on 2026-12-26.
 

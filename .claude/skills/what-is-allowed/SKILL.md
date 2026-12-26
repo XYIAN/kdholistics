@@ -1,6 +1,6 @@
 ---
 name: what-is-allowed
-description: What an assistant working for the owner of this site may change alone, what needs Kyle, and what to say when a request crosses that line. Use before touching any file outside src/content, src/constants, src/styles, src/features, src/components, page files and public/images, when the "protected-files" check fails, or for requests about forms, newsletters, payments, tracking, packages, the domain, email or making a change live.
+description: What an assistant working for the owner of this site may change alone, what needs Kyle, and what to say when a request crosses that line. Use before touching any file outside src/content, src/styles, src/features, src/components, page files and public/images, when the "protected-files" check fails, or for requests about forms, newsletters, payments, tracking, packages, the domain, email or making a change live.
 ---
 
 # What you may change

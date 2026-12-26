@@ -62,11 +62,10 @@ for (const file of sourceFiles) {
   for (const m of text.matchAll(/(?:href|link|url)\s*[=:]\s*\{?["'`](\/[^"'`#?\s$]*)["'`]/g)) if (!/^\/(images|vectors)\//.test(m[1])) linkRefs.set(m[1], linkRefs.get(m[1]) ?? rel(file));
   for (const m of text.matchAll(/router\.push\(\s*["'`](\/[^"'`#?\s$]*)["'`]/g)) linkRefs.set(m[1], linkRefs.get(m[1]) ?? rel(file));
 }
-// the menu, and the service cards, which name a folder under src/app/services/
-for (const [file, prefix] of [["src/content/menu.ts", ""], ["src/content/home.ts", "/services/"], ["src/content/services-overview.ts", "/services/"]]) {
-  if (!fs.existsSync(path.join(root, file))) continue;
-  for (const m of fs.readFileSync(path.join(root, file), "utf8").replace(/^\s*\/\/.*$/gm, "").matchAll(/\bpath:\s*["']([^"']*)["']/g)) linkRefs.set(prefix + m[1], file);
-}
+// The service cards need no look here: rule 6 follows every link in the built pages.
+const menuFile = path.join(root, "src/content/menu.ts");
+if (fs.existsSync(menuFile))
+  for (const m of fs.readFileSync(menuFile, "utf8").replace(/^\s*\/\/.*$/gm, "").matchAll(/\bpath:\s*["']([^"']*)["']/g)) linkRefs.set(m[1], "src/content/menu.ts");
 
 if (!fs.existsSync(path.join(root, "out"))) {
   console.error("out/ not found: run `npm run build` first.");
@@ -121,7 +120,7 @@ for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) =
 const isKnown = (p) => (known[p.kind] ?? []).includes(p.key);
 const fresh = problems.filter((p) => !isKnown(p));
 const stillKnown = problems.filter(isKnown);
-const stale = Object.entries(known).filter(([k]) => k !== "requiredPages").flatMap(([k, list]) => list.filter((key) => !problems.some((p) => p.kind === k && p.key === key)).map((key) => `${k}: ${key}`));
+const stale = Object.entries(known).filter(([k]) => !["requiredPages", "placeholders"].includes(k)).flatMap(([k, list]) => list.filter((key) => !problems.some((p) => p.kind === k && p.key === key)).map((key) => `${k}: ${key}`));
 
 console.log(`Checked ${checked.size} links, ${imageRefs.size} image references. The heaviest page is ${heaviest.route}, ${(heaviest.total / 1024).toFixed(0)} KB.`);
 for (const p of stillKnown) console.log(`known   ${p.msg}`);

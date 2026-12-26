@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MenuLinks from "@/components/MenuLinks";
 import ThemeButton from "@/components/ThemeButton";
-import { homeCopy } from "@/content/home";
+import { controls, siteLine, siteName } from "@/content/every-page";
 
 export default function SiteHeader() {
   // The browser's own dialog keeps the focus inside, closes on Escape and gives the focus back.
@@ -36,7 +36,7 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="inside">
         <Link href="/" className="site-name">
-          {homeCopy.title}
+          {siteName}
         </Link>
         <nav className="wide-menu" aria-label="Main">
           <MenuLinks />
@@ -44,7 +44,7 @@ export default function SiteHeader() {
         <ThemeButton />
         <button type="button" className="button-icon menu-button needs-script" aria-haspopup="dialog" onClick={openMenu}>
           <i className="pi pi-bars" aria-hidden="true" />
-          <span className="only-heard">Open menu</span>
+          <span className="only-heard">{controls.openMenu}</span>
         </button>
       </div>
 
@@ -53,14 +53,14 @@ export default function SiteHeader() {
         <div>
           <div className="sheet-top">
             <Link href="/" className="site-name" onClick={closeMenu}>
-              {homeCopy.title}
+              {siteName}
             </Link>
             <button type="button" className="button-icon" onClick={closeMenu}>
               <i className="pi pi-times" aria-hidden="true" />
-              <span className="only-heard">Close menu</span>
+              <span className="only-heard">{controls.closeMenu}</span>
             </button>
           </div>
-          <p>{homeCopy.line2}</p>
+          <p>{siteLine}</p>
           <nav aria-label="Menu">
             <MenuLinks onFollow={closeMenu} />
           </nav>

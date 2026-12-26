@@ -12,7 +12,8 @@ In `src/components/`, already in the colors of every theme and usable with a key
 | One part of a page, with a heading | `Section` (`band` for another background, `sideBySide`, `centred` for the last words on a page) |
 | Entries side by side, each with a sentence, maybe a link | `Cards` with `Card` |
 | Something that goes somewhere | `ButtonLink` (`quiet` for the less important one) |
-| Short links with an icon | `IconLinks` |
+| Email, Etsy, Instagram and so on: short, just an icon and a name | `IconLinks` |
+| The same, each with a sentence | `ChannelCards` |
 | A list with check marks | `CheckList` |
 
 Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of button on one page look like a mistake.

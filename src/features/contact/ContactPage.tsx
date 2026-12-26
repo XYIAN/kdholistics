@@ -3,7 +3,8 @@ import ButtonLink from "@/components/ButtonLink";
 import IconLinks from "@/components/IconLinks";
 import PageTop from "@/components/PageTop";
 import Section from "@/components/Section";
-import { contactCopy, contactLinks } from "@/content/contact";
+import { contactChannels, contactCopy } from "@/content/contact";
+import { bookingCalendar, channels } from "@/content/contact-details";
 import BookingCalendar from "./BookingCalendar";
 
 export default function ContactPage() {
@@ -11,13 +12,13 @@ export default function ContactPage() {
     <>
       <PageTop title={contactCopy.title} lead={contactCopy.intro} />
       <Section>
-        <BookingCalendar url={contactCopy.calendlyUrl} />
+        <BookingCalendar url={`${bookingCalendar}?hide_landing_page_details=1&hide_gdpr_banner=1`} />
         <div className="with-button">
-          <ButtonLink quiet label={contactCopy.calendarLink} icon="pi pi-external-link" href={contactCopy.calendlyUrl.split("?")[0]} />
+          <ButtonLink quiet label={contactCopy.calendarLink} icon="pi pi-external-link" href={bookingCalendar} />
         </div>
       </Section>
       <Section band heading={contactCopy.linksHeading}>
-        <IconLinks links={contactLinks} />
+        <IconLinks links={contactChannels.map((name) => channels[name])} />
         <p>
           <Link href="/links">{contactCopy.socialLinksButton}</Link>
         </p>

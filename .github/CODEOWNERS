@@ -6,7 +6,6 @@
 # ... except what Kas and her assistant change by themselves. The same list as OPEN in
 # scripts/protected-paths.mjs; a test keeps the two alike. Capital letters matter here.
 /src/content/
-/src/constants/
 /src/styles/
 /src/features/
 /src/components/

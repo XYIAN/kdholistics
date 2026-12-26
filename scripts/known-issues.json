@@ -14,5 +14,8 @@
     "/contact",
     "/services/mooncircles",
     "/events/moonCircles"
+  ],
+  "placeholders": [
+    "tel:+1234567890"
   ]
 }

@@ -1,7 +1,7 @@
 import MenuLinks from "@/components/MenuLinks";
 import MotionButton from "@/components/MotionButton";
 import ThemePicker from "@/components/ThemePicker";
-import { homeCopy } from "@/content/home";
+import { siteLine, siteName } from "@/content/every-page";
 
 export default function SiteFooter() {
   return (
@@ -9,7 +9,7 @@ export default function SiteFooter() {
       <div className="inside">
         <div>
           <p>
-            {homeCopy.title}. {homeCopy.line2}.
+            {siteName}. {siteLine}.
           </p>
           <nav id="footer-menu" aria-label="Footer">
             <MenuLinks />
