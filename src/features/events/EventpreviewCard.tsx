@@ -1,7 +1,7 @@
 "use client";
 
 import { Card } from "primereact/card";
-import { Button } from "primereact/button";
+import ButtonLink from "@/components/ButtonLink";
 import { motion } from "framer-motion";
 import { Event } from "@/types/events";
 import { theme } from "@/styles/theme";
@@ -11,11 +11,7 @@ interface EventPreviewCardProps {
 }
 
 const EventPreviewCard = ({ event }: EventPreviewCardProps) => {
-  const handleSchedule = () => {
-    window.open(event.link, "_blank", "noopener,noreferrer");
-  };
-
-  return (
+    return (
     <Card
       className="event-card"
       pt={{
@@ -49,7 +45,7 @@ const EventPreviewCard = ({ event }: EventPreviewCardProps) => {
         </div>
 
         <div className="flex justify-center mt-4">
-          <Button
+          <ButtonLink
             label="Schedule Now"
             icon="pi pi-calendar-plus"
             className="schedule-button"
@@ -62,7 +58,7 @@ const EventPreviewCard = ({ event }: EventPreviewCardProps) => {
               fontSize: theme.typography.fontSizes.sm,
               transition: "all 0.3s ease",
             }}
-            onClick={handleSchedule}
+            href={event.link}
           />
         </div>
       </motion.div>

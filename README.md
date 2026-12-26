@@ -59,7 +59,7 @@ No environment variables are needed.
 ```text
 src/app          one short file per page: its title for search engines, and which view it shows
 src/features     the views themselves, and their parts
-src/components   navigation and shared components
+src/components   header, footer and shared components
 src/content      the words, menu and list of pictures
 src/constants    events and social link data
 src/styles       SCSS partials and the theme tokens

@@ -2,8 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Card } from "primereact/card";
-import { Button } from "primereact/button";
-import { useRouter } from "next/navigation";
+import ButtonLink from "@/components/ButtonLink";
 import Image from "next/image";
 import { wellnessCoaching } from "@/content/services";
 import { siteImages } from "@/content/images";
@@ -12,10 +11,8 @@ import "@/styles/_servicePage.scss";
 const content = wellnessCoaching;
 
 export default function WellnessCoachingPage() {
-  const router = useRouter();
-
   return (
-    <main className="service-page" style={{ background: "transparent" }}>
+    <div className="service-page" style={{ background: "transparent" }}>
       <div className="bg-overlay"></div>
       <Image
         src={siteImages.background}
@@ -127,16 +124,16 @@ export default function WellnessCoachingPage() {
               <p>
                 {content.ctaText}
               </p>
-              <Button
+              <ButtonLink
                 label={content.ctaButton}
                 icon="pi pi-calendar"
-                onClick={() => router.push("/contact")}
+                href="/contact"
                 className="p-button-lg"
               />
             </Card>
           </motion.section>
         </div>
       </motion.div>
-    </main>
+    </div>
   );
 }

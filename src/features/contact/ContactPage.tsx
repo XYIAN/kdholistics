@@ -2,23 +2,16 @@
 
 import { motion } from "framer-motion";
 import { Card } from "primereact/card";
-import { Button } from "primereact/button";
+import ButtonLink, { ButtonLook, outsideLink } from "@/components/ButtonLink";
 import { contactCopy, contactLinks } from "@/content/contact";
 import "@/styles/_contactPage.scss";
 import { theme } from "@/styles/theme";
 import Script from "next/script";
-import { useRouter } from "next/navigation";
 import { Suspense } from "react";
 
 const ContactContent = () => {
-  const router = useRouter();
-
-  const handleContactClick = (link: string) => {
-    window.open(link, "_blank", "noopener,noreferrer");
-  };
-
   return (
-    <main className="contact-container">
+    <div className="contact-container">
       <div className="animated-background"></div>
 
       <motion.section
@@ -29,11 +22,11 @@ const ContactContent = () => {
       >
         <h1>{contactCopy.title}</h1>
         <p>{contactCopy.intro}</p>
-        <Button
+        <ButtonLink
           label={contactCopy.socialLinksButton}
           icon="pi pi-share-alt"
           className="p-button-text"
-          onClick={() => router.push("/links")}
+          href="/links"
           style={{
             color: theme.colors.primary.text,
             marginTop: theme.spacing.md,
@@ -75,10 +68,8 @@ const ContactContent = () => {
             transition={{ duration: 0.5, delay: index * 0.1 }}
             viewport={{ once: true }}
           >
-            <Card
-              className="contact-card"
-              onClick={() => handleContactClick(contact.link)}
-            >
+            <a href={contact.link} {...outsideLink(contact.link)}>
+            <Card className="contact-card">
               <div className="card-content">
                 <div
                   className="icon-circle"
@@ -88,7 +79,7 @@ const ContactContent = () => {
                 </div>
                 <h2>{contact.title}</h2>
                 <p>{contact.description}</p>
-                <Button
+                <ButtonLook
                   label={`Visit ${contact.title}`}
                   icon={`${contact.icon}`}
                   className="p-button-text"
@@ -99,10 +90,11 @@ const ContactContent = () => {
                 />
               </div>
             </Card>
+            </a>
           </motion.div>
         ))}
       </motion.section>
-    </main>
+    </div>
   );
 };
 

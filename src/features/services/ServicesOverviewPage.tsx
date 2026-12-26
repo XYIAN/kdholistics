@@ -2,17 +2,14 @@
 
 import { motion } from "framer-motion";
 import { Card } from "primereact/card";
-import { Button } from "primereact/button";
-import { useRouter } from "next/navigation";
+import ButtonLink from "@/components/ButtonLink";
 import { theme } from "@/styles/theme";
 import { servicesOverview } from "@/content/services-overview";
 import "@/styles/_servicesPage.scss";
 
 export default function ServicesPage() {
-  const router = useRouter();
-
   return (
-    <main className="services-container">
+    <div className="services-container">
       <div className="animated-background"></div>
 
       <motion.section
@@ -40,7 +37,7 @@ export default function ServicesPage() {
               </div>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
-              <Button
+              <ButtonLink
                 label={servicesOverview.learnMore}
                 text
                 className="mt-3"
@@ -48,12 +45,12 @@ export default function ServicesPage() {
                   color: theme.colors.primary.text,
                   fontSize: theme.typography.fontSizes.sm,
                 }}
-                onClick={() => router.push(`/services/${service.path}`)}
+                href={`/services/${service.path}`}
               />
             </Card>
           </motion.div>
         ))}
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Footer from "@/components/Footer/Footer";
 import Navigation from "@/components/Navigation/Navigation";
 import Providers from "@/components/Providers";
 import { siteImages } from "@/content/images";
@@ -28,8 +29,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <div className="global-background" style={{ backgroundImage: `url("${siteImages.background}")` }}></div>
           <div className="global-overlay"></div>
+          <a className="skip-link" href="#content">
+            Skip to content
+          </a>
           <Navigation />
-          {children}
+          <main id="content" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer />
         </Providers>
       </body>
     </html>

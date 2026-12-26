@@ -2,13 +2,15 @@
 
 import { motion } from "framer-motion";
 import { Card } from "primereact/card";
+import ButtonLink from "@/components/ButtonLink";
 import { Button } from "primereact/button";
 
 interface Resource {
   title: string;
   description: string;
   icon: string;
-  link: string;
+  /** Left out while the page does not exist (issue #52): the words show, without a link that goes nowhere. */
+  link?: string;
 }
 
 const PostCircleEngagement = () => {
@@ -18,21 +20,18 @@ const PostCircleEngagement = () => {
       description:
         "Stay aligned with lunar cycles and plan your personal rituals.",
       icon: "pi pi-calendar",
-      link: "/resources/moon-calendar",
     },
     {
       title: "Journaling Prompts",
       description:
         "Continue your reflection journey with daily prompts and guidance.",
       icon: "pi pi-book",
-      link: "/resources/journaling",
     },
     {
       title: "Community Forum",
       description:
         "Connect with fellow participants and share your ongoing journey.",
       icon: "pi pi-users",
-      link: "/community",
     },
     {
       title: "Upcoming Events",
@@ -78,12 +77,14 @@ const PostCircleEngagement = () => {
                       {resource.title}
                     </h3>
                     <p className="text-gray-600 mb-4">{resource.description}</p>
-                    <Button
-                      label="Explore"
-                      icon="pi pi-arrow-right"
-                      className="p-button-text"
-                      onClick={() => (window.location.href = resource.link)}
-                    />
+                    {resource.link && (
+                      <ButtonLink
+                        label="Explore"
+                        icon="pi pi-arrow-right"
+                        className="p-button-text"
+                        href={resource.link}
+                      />
+                    )}
                   </div>
                 </div>
               </motion.div>
