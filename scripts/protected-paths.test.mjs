@@ -12,7 +12,7 @@ test("words, pictures, styles and pages are open", () => {
 });
 
 test("packages, checks, settings, rules and unknown files are protected", () => {
-  for (const f of ["package.json", "package-lock.json", ".github/workflows/ci.yml", ".github/CODEOWNERS", "scripts/known-a11y.json", "netlify.toml", "next.config.js", "AGENTS.md", "docs/for-kas.md", "src/app/layout.tsx", "src/app/api/route.ts", "src/features/home/EmailSignup.tsx", ".env", "public/images/evil.svg", "public/images/IMG_1.JPG", "public/_headers", "something-new"]) assert.equal(isProtected(f), true, f);
+  for (const f of ["package.json", "package-lock.json", ".github/workflows/ci.yml", ".github/CODEOWNERS", "scripts/known-a11y.json", "netlify.toml", "next.config.js", "AGENTS.md", "docs/for-kas.md", "src/app/layout.tsx", "src/app/api/route.ts", ".env", "public/images/evil.svg", "public/images/IMG_1.JPG", "public/_headers", "something-new"]) assert.equal(isProtected(f), true, f);
 });
 
 test("renaming a protected file into an open folder is still caught", () => {

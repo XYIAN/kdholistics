@@ -69,7 +69,7 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 
 - a new package, or an update to one (PrimeReact stays on 10.9.x and PrimeIcons below 8: newer versions need a paid licence or a key);
 - an outside script, visitor tracking or analytics, another website embedded in a page, or a picture, font or style loaded from another website (put pictures in `public/images/`);
-- a form, or anything else that collects or sends information (the newsletter signup is switched off on purpose, issue #15);
+- a form, or anything else that collects or sends information, such as a newsletter signup;
 - a password, key or token. Personal details of clients, family or friends do not belong here either: **this repository is public**.
 
 If she asks for one of these and `docs/rules.md` has no way to do it without Kyle, do not attempt it. Tell her "that one needs Kyle", and offer to write the request as an issue.
@@ -145,7 +145,7 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 ## Traps
 
 - `/services/moon-circles` (linked from Home) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
-- `src/features/home/EmailSignup.tsx` is switched off and not shown anywhere (issue #15). `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp` and `hk-bg-lg2.webp` are the originals of pictures in use or used before; keep them all.
+- `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp` and `hk-bg-lg2.webp` are the originals of pictures in use or used before; keep them all.
 - `npm test` reads everything in `src/content/` and says in plain words what is wrong: an empty text, a link that is none, a made-up number, a date that does not exist, a service without a card.
 - All pages share the same parts, so a change to a card or a button shows everywhere. Look at the pictures of all pages, not only yours.
 - A colour written anywhere but in a palette fails `npm test`, also one written by its name, such as `white`. So does an icon name that PrimeIcons does not have. So does `var()` inside `@media (...)`, where it never works.

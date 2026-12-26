@@ -88,10 +88,6 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and
 
 How to report a problem: [`SECURITY.md`](SECURITY.md). What must never go into this public repository, and what guards it: [`docs/security.md`](docs/security.md).
 
-## Known gaps
-
-- The newsletter signup component exists but is switched off; it has no backend yet ([#15](https://github.com/XYIAN/kdholistics/issues/15)).
-
 ## License
 
 © 2024 Holistic Kas. All rights reserved.

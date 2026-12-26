@@ -120,11 +120,4 @@ export const moonCircleEvent = {
       { title: "Upcoming Events", text: "Discover and register for future ceremonies and workshops.", icon: "pi pi-calendar-plus", link: "/events" },
     ] as { title: string; text: string; icon: string; link?: string }[],
   },
-
-  /** Not shown until the newsletter works (issue #15). */
-  newsletter: {
-    heading: "Stay Connected",
-    text: "Join our newsletter to receive monthly moon wisdom, ritual suggestions, and exclusive invitations to upcoming ceremonies.",
-    button: "Subscribe to Moon Letters",
-  },
 };
