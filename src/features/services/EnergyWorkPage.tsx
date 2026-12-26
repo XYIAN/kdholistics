@@ -2,8 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Card } from "primereact/card";
-import { Button } from "primereact/button";
-import { useRouter } from "next/navigation";
+import ButtonLink from "@/components/ButtonLink";
 import Image from "next/image";
 import { energyWork } from "@/content/services";
 import { siteImages } from "@/content/images";
@@ -12,18 +11,17 @@ import "@/styles/_servicePage.scss";
 const content = energyWork;
 
 export default function EnergyWorkPage() {
-  const router = useRouter();
   const bookButton = (
-    <Button
+    <ButtonLink
       label={content.ctaButton}
       icon="pi pi-calendar"
-      onClick={() => router.push("/contact")}
+      href="/contact"
       className="p-button-lg"
     />
   );
 
   return (
-    <main className="service-page" style={{ background: "transparent" }}>
+    <div className="service-page" style={{ background: "transparent" }}>
       <div className="bg-overlay"></div>
       <Image
         src={siteImages.background}
@@ -140,6 +138,6 @@ export default function EnergyWorkPage() {
           </motion.section>
         </div>
       </motion.div>
-    </main>
+    </div>
   );
 }

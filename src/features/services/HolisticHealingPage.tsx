@@ -2,8 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Card } from "primereact/card";
-import { Button } from "primereact/button";
-import { useRouter } from "next/navigation";
+import ButtonLink from "@/components/ButtonLink";
 import Image from "next/image";
 import { holisticHealing } from "@/content/services";
 import { siteImages } from "@/content/images";
@@ -12,10 +11,8 @@ import "@/styles/_servicePage.scss";
 const content = holisticHealing;
 
 export default function HolisticHealingPage() {
-  const router = useRouter();
-
   return (
-    <main className="service-page">
+    <div className="service-page">
       <div className="bg-overlay"></div>
       <Image
         src={siteImages.background}
@@ -137,10 +134,10 @@ export default function HolisticHealingPage() {
                 <p className="text-lg mb-6">
                   {content.ctaText}
                 </p>
-                <Button
+                <ButtonLink
                   label={content.ctaButton}
                   icon="pi pi-calendar"
-                  onClick={() => router.push("/contact")}
+                  href="/contact"
                   className="p-button-lg"
                 />
               </div>
@@ -148,6 +145,6 @@ export default function HolisticHealingPage() {
           </motion.section>
         </div>
       </motion.div>
-    </main>
+    </div>
   );
 }

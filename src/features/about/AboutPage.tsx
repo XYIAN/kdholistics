@@ -9,7 +9,7 @@ import "@/styles/_aboutPage.scss";
 
 const AboutPage = () => {
   return (
-    <main className="about-container">
+    <div className="about-container">
       <motion.section
         className="about-hero"
         initial={{ opacity: 0, y: 20 }}
@@ -65,7 +65,7 @@ const AboutPage = () => {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 

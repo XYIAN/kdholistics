@@ -1,13 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "primereact/button";
-import { useRouter } from "next/navigation";
+import ButtonLink from "@/components/ButtonLink";
 import { olderMoonCircles } from "@/content/moon-circles";
 
 export default function MoonCirclesPage() {
-  const router = useRouter();
-
   return (
     <div className="service-details-container">
       <motion.div
@@ -16,10 +13,11 @@ export default function MoonCirclesPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <Button
+        <ButtonLink
           icon="pi pi-arrow-left"
           text
-          onClick={() => router.back()}
+          href="/services"
+          aria-label="Back to Our Services"
           className="back-button"
         />
         <h1>{olderMoonCircles.title}</h1>
@@ -65,10 +63,10 @@ export default function MoonCirclesPage() {
               Experience the transformative power of Moon Circles. Our
               gatherings are held monthly, aligned with the lunar cycles.
             </p>
-            <Button
+            <ButtonLink
               label="Book Your Spot"
               className="p-button-primary"
-              onClick={() => router.push("/contact")}
+              href="/contact"
             />
           </div>
         </motion.div>

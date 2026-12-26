@@ -14,7 +14,7 @@ import "@/styles/_credentialsPage.scss";
 
 const CredentialsPage = () => {
   return (
-    <main className="credentials-container">
+    <div className="credentials-container">
       <motion.section
         className="credentials-header"
         initial={{ opacity: 0, y: 20 }}
@@ -118,7 +118,7 @@ const CredentialsPage = () => {
           ))}
         </ul>
       </motion.section>
-    </main>
+    </div>
   );
 };
 

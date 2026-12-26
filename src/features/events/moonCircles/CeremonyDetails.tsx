@@ -2,12 +2,9 @@
 
 import { motion } from "framer-motion";
 import { Card } from "primereact/card";
-import { Button } from "primereact/button";
-import { useRouter } from "next/navigation";
+import ButtonLink from "@/components/ButtonLink";
 
 const CeremonyDetails = () => {
-  const router = useRouter();
-
   const details = [
     {
       icon: "pi pi-calendar",
@@ -31,11 +28,7 @@ const CeremonyDetails = () => {
     },
   ];
 
-  const handleSchedule = () => {
-    router.push("/contact");
-  };
-
-  return (
+    return (
     <section className="mb-12">
       <Card className="moon-circle-card">
         <motion.div
@@ -62,11 +55,11 @@ const CeremonyDetails = () => {
           </div>
 
           <div className="flex justify-center mt-8">
-            <Button
+            <ButtonLink
               label="Reserve Your Spot"
               icon="pi pi-calendar-plus"
               className="p-button-lg"
-              onClick={handleSchedule}
+              href="/contact"
             />
           </div>
         </motion.div>

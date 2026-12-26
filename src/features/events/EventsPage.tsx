@@ -13,7 +13,7 @@ interface EventsPageProps {
 
 const EventsPageContent = ({ events }: EventsPageProps) => {
   return (
-    <main className="events-container">
+    <div className="events-container">
       <motion.section
         className="events-header"
         initial={{ opacity: 0, y: 20 }}
@@ -41,7 +41,7 @@ const EventsPageContent = ({ events }: EventsPageProps) => {
           </motion.div>
         ))}
       </motion.div>
-    </main>
+    </div>
   );
 };
 

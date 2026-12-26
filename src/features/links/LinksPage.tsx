@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Card } from "primereact/card";
-import { Button } from "primereact/button";
+import { ButtonLook, outsideLink } from "@/components/ButtonLink";
 import { SOCIAL_LINKS } from "@/constants/socialLinks";
 import Image from "next/image";
 import { title, tagline } from "@/content/links";
@@ -18,12 +18,8 @@ const playfair = Playfair_Display({
 });
 
 export default function LinksPage() {
-  const handleLinkClick = (link: string) => {
-    window.open(link, "_blank", "noopener,noreferrer");
-  };
-
   return (
-    <main className="links-container">
+    <div className="links-container">
       <div className="bg-overlay"></div>
       <Image
         src={siteImages.background}
@@ -66,9 +62,9 @@ export default function LinksPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
+              <a href={item.link} {...outsideLink(item.link)}>
               <Card
                 className="link-card"
-                onClick={() => handleLinkClick(item.link)}
                 style={{
                   background: item.bgColor,
                 }}
@@ -84,7 +80,7 @@ export default function LinksPage() {
                     <h2>{item.title}</h2>
                     <p>{item.description}</p>
                   </div>
-                  <Button
+                  <ButtonLook
                     icon="pi pi-arrow-right"
                     text
                     className="arrow-button"
@@ -92,10 +88,11 @@ export default function LinksPage() {
                   />
                 </div>
               </Card>
+              </a>
             </motion.div>
           ))}
         </div>
       </motion.div>
-    </main>
+    </div>
   );
 }

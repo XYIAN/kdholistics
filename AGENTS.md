@@ -81,7 +81,7 @@ Then change the address in `src/content/images.ts`. If the page file has `alt` t
 
 **Change colours or the overall feel.** Follow `docs/theme.md`. Change values in `src/styles/theme.scss`, not in page files.
 
-**Change the menu.** `src/content/menu.ts`. It has room for five entries. With a sixth, tablets cut the last one off, so also change `768px` to `1023px` in `src/components/Navigation/Navigation.module.css` (tablets then get the phone's menu button) and tell her. More than seven will not fit on small computers.
+**Change the menu.** `src/content/menu.ts`. The footer shows the same entries. It has room for five. With a sixth, tablets cut the last one off, so also change `768px` to `1023px` in `src/components/Navigation/Navigation.module.css` (tablets then get the phone's menu button) and tell her. More than seven will not fit on small computers.
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
 1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. Leave out `ctaHeading` and `ctaText` if she gave none. Head the paragraph "About <page name>". Pick `icon` names already used in the file.
@@ -97,4 +97,5 @@ Then change the address in `src/content/images.ts`. If the page file has `alt` t
 - Style files set the same properties at the same strength, so a rule added for one page can move things on another. Look at the pictures of all pages, not only yours.
 - `@media (max-width: var(--breakpoint-md))` never works. Write the number: `@media (max-width: 768px)`.
 - Every page needs its title, description and main heading in the built HTML, or `check-site.mjs` fails: search engines read that, not the finished page.
+- Anything that goes somewhere is a link: use `ButtonLink` from `src/components/ButtonLink.tsx`, never a button or a box with a click handler. The accessibility check looks for those.
 - Letter case matters in addresses: `/events/moonCircles`.

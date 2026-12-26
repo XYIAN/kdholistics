@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Card } from "primereact/card";
+import ButtonLink from "@/components/ButtonLink";
 import { Button } from "primereact/button";
 
 interface Resource {
@@ -78,11 +79,11 @@ const PostCircleEngagement = () => {
                       {resource.title}
                     </h3>
                     <p className="text-gray-600 mb-4">{resource.description}</p>
-                    <Button
+                    <ButtonLink
                       label="Explore"
                       icon="pi pi-arrow-right"
                       className="p-button-text"
-                      onClick={() => (window.location.href = resource.link)}
+                      href={resource.link}
                     />
                   </div>
                 </div>

@@ -1,4 +1,5 @@
-// Accessibility check: opens every page of the built site and runs axe (WCAG 2 A and AA rules).
+// Accessibility check: opens every page of the built site, runs axe (WCAG 2 A and AA rules) and tries the
+// menu with a keyboard.
 // Usage: node scripts/check-a11y.mjs [--update]
 // Needs `npm install --no-save playwright @axe-core/playwright`.
 // scripts/known-a11y.json lists the problems that already existed, as "rule: element". Another event or
@@ -8,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
+import { checkKeyboard } from "./lib/keyboard.mjs";
 import { VIEWPORTS, findRoutes, openSettled, pool, serve } from "./lib/site.mjs";
 
 const knownFile = path.resolve("scripts/known-a11y.json");
@@ -63,8 +65,12 @@ await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), 
   }
   await context.close();
 });
+const keyboard = await checkKeyboard(browser, site.url, findRoutes("out"));
 await browser.close();
 site.close();
+
+for (const p of keyboard) console.log(`ERROR   keyboard: ${p}`);
+if (keyboard.length) process.exitCode = 1;
 
 const fresh = [...found.keys()].filter((p) => !known.has(p)).sort();
 if (process.argv.includes("--update")) {

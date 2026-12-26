@@ -1,25 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "primereact/button";
+import ButtonLink from "@/components/ButtonLink";
 import { Card } from "primereact/card";
 import { homeCopy, homeServices } from "@/content/home";
 import { siteImages } from "@/content/images";
 import "@/styles/_homePage.scss";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { theme, commonStyles } from "@/styles/theme";
 import styles from "./HomePage.module.css";
 
 export default function Home() {
-  const router = useRouter();
-
-  const handleSchedule = () => {
-    router.push("/contact");
-  };
-
-  return (
-    <main className={styles.main}>
+    return (
+    <div className={styles.main}>
       <section className={styles.hero}>
         <motion.div
           className={styles.heroContent}
@@ -40,7 +33,7 @@ export default function Home() {
           <h1>{homeCopy.title}</h1>
           <p>{homeCopy.line1}</p>
           <p>{homeCopy.line2}</p>
-          <Button
+          <ButtonLink
             label={homeCopy.heroButton}
             icon="pi pi-calendar-plus"
             className="p-button-rounded p-button-lg"
@@ -49,7 +42,7 @@ export default function Home() {
               padding: theme.components.button.padding.large,
               fontSize: theme.components.button.fontSize.large,
             }}
-            onClick={handleSchedule}
+            href="/contact"
           />
         </motion.div>
       </section>
@@ -78,11 +71,11 @@ export default function Home() {
                 </div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
-                <Button
+                <ButtonLink
                   label={homeCopy.learnMore}
                   text
                   className="mt-3"
-                  onClick={() => router.push(`/services/${service.path}`)}
+                  href={`/services/${service.path}`}
                   style={{
                     color: theme.colors.primary.text,
                     fontSize: theme.typography.fontSizes.sm,
@@ -104,11 +97,11 @@ export default function Home() {
         >
           <h2>{homeCopy.aboutHeading}</h2>
           <p>{homeCopy.aboutText}</p>
-          <Button
+          <ButtonLink
             label={homeCopy.aboutButton}
             outlined
             className="mt-4"
-            onClick={() => router.push("/about")}
+            href="/about"
             style={{
               ...commonStyles.buttonBase,
               background: "transparent",
@@ -129,10 +122,10 @@ export default function Home() {
         >
           <h2>{homeCopy.connectHeading}</h2>
           <p>{homeCopy.connectText}</p>
-          <Button
+          <ButtonLink
             label={homeCopy.connectButton}
             className="mt-4"
-            onClick={() => router.push("/contact")}
+            href="/contact"
             style={{
               ...commonStyles.buttonBase,
               background: theme.colors.gradients.button,
@@ -142,6 +135,6 @@ export default function Home() {
       </section>
 
       <div className="animated-background"></div>
-    </main>
+    </div>
   );
 }

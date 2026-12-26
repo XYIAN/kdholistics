@@ -24,8 +24,12 @@ body {
 }
 
 a {
-  color: inherit;
   text-decoration: none;
+}
+
+/* A link that looks like a button keeps the button's own colour. :where() keeps this rule as weak as a plain "a". */
+a:where(:not(.p-button)) {
+  color: inherit;
 }
 
 /* Global button styles */
