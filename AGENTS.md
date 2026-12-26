@@ -45,7 +45,7 @@ Ideas and work live in issues, so that anyone can pick them up later. The whole 
 
 ```bash
 npm ci               # first time only
-npm run lint         # 2 known warnings are fine, errors are not
+npm run lint         # no errors
 npm run typecheck
 npm run build        # an "Invalid media query" warning is known
 npm test
@@ -98,12 +98,12 @@ More in [`docs/security.md`](docs/security.md).
 | Contact page: words, booking calendar link, cards | `src/content/contact.ts` |
 | Get in Touch page (`/social`) | `src/content/social.ts` |
 | Links page heading; its list of links | `src/content/links.ts`; `src/constants/socialLinks.ts` |
-| Events | `src/constants/events.ts` |
+| Events; the heading above them | `src/constants/events.ts`; `src/content/events-page.ts` |
 | Menu, on computers and phones | `src/content/menu.ts` |
 | Which pictures are used | `src/content/images.ts` |
 | Colours, type sizes, spacing, corners, shadows | `src/styles/theme.scss` |
 | The two typefaces | `src/styles/fonts.ts` |
-| Styles of one page | the partial in `src/styles/` its page file imports |
+| Styles of one page | the partial in `src/styles/` that its view in `src/features/` imports |
 | Moon Circle event page (`/events/moonCircles`) | `src/features/events/moonCircles/` (its words are still inside these files) |
 
 To find a sentence, search the repository for a few of its words. There are no prices on the site.
@@ -120,11 +120,11 @@ Then change the address in `src/content/images.ts`. If the page file has `alt` t
 
 **Change colours or the overall feel.** Follow `docs/theme.md`. Change values in `src/styles/theme.scss`, not in page files.
 
-**Change the menu.** `src/content/menu.ts`. It has room for five entries. With a sixth, tablets cut the last one off, so also change `768px` to `1023px` in `src/components/Navigation/Navigation.module.css` (tablets then get the phone's menu button) and tell her. More than seven will not fit on small computers.
+**Change the menu.** `src/content/menu.ts`. The footer shows the same entries. It has room for five. With a sixth, tablets cut the last one off, so also change `768px` to `1023px` in `src/components/Navigation/Navigation.module.css`, and `769px` to `1024px` in `Navigation.tsx` beside it (tablets then get the phone's menu button) and tell her. More than seven will not fit on small computers.
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
 1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. Leave out `ctaHeading` and `ctaText` if she gave none. Head the paragraph "About <page name>". Pick `icon` names already used in the file.
-2. Copy `src/app/services/energy-work/page.tsx` to `src/app/services/<new-name>/page.tsx`. Change the import, `const content = ...` and the function name to match.
+2. Copy `src/features/services/EnergyWorkPage.tsx` to a file named after the new page, and change the import, `const content = ...` and the function name to match. Then copy `src/app/services/energy-work/page.tsx` to `src/app/services/<new-name>/page.tsx` and change its two imports, the address and the names. The title and sentence in search results come from the words of step 1.
 3. Link to it, or nobody will find it: a card in `src/content/services-overview.ts` (`path`; if she gave no sentence for it, use the line under the title) and, if she wants, one in `src/content/home.ts` (`path`) or an entry in the menu. Put it last unless she says otherwise. Ask her which if she did not say.
 4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
 5. Never invent services, credentials, health claims or prices.
@@ -132,8 +132,9 @@ Then change the address in `src/content/images.ts`. If the page file has `alt` t
 ## Traps
 
 - `/services/moon-circles` (linked from Home) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
-- `src/constants/MAIN_MENU.ts`, `src/components/hamburgerMenu/` and `src/features/services/` are left over and not shown anywhere. Editing them does nothing.
+- `src/features/home/EmailSignup.tsx` is switched off and not shown anywhere (issue #15). `public/images/2.png` and `3.png` are Holistic Kas logos no page uses; keep them.
 - Style files set the same properties at the same strength, so a rule added for one page can move things on another. Look at the pictures of all pages, not only yours.
 - `@media (max-width: var(--breakpoint-md))` never works. Write the number: `@media (max-width: 768px)`.
-- Pages need JavaScript to show their text, so the page source looks empty.
-- Letter case matters in addresses: `/events/moonCircles`.
+- Every page needs its title, description and main heading in the built HTML, or `check-site.mjs` fails: search engines read that, not the finished page.
+- Anything that goes somewhere is a link: use `ButtonLink` from `src/components/ButtonLink.tsx`, never a button or a box with a click handler. The accessibility check finds a box that only a mouse can press.
+- Letter case matters in addresses: a link is `/events/moonCircles`, like its folder. Only the address in its `page.tsx` is in lower case, because the live site sends visitors on to that.

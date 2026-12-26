@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { outsideLink } from "@/components/ButtonLink";
 import { socialCopy, socialItems } from "@/content/social";
 import "@/styles/_socialPage.scss";
 
@@ -26,10 +27,7 @@ const SocialPage = () => {
             transition={{ duration: 0.6, delay: index * 0.2, ease: "easeOut" }}
             viewport={{ once: true }}
           >
-            <div
-              className="social-item-content"
-              onClick={() => window.open(item.url, "_blank")}
-            >
+            <a className="social-item-content" href={item.url} {...outsideLink(item.url)}>
               <i className={`${item.icon} social-item-icon`}></i>
               <div className="social-item-text">
                 <h2 className="social-item-platform">{item.platform}</h2>
@@ -38,7 +36,7 @@ const SocialPage = () => {
                 )}
               </div>
               <i className="pi pi-arrow-right social-item-arrow"></i>
-            </div>
+            </a>
           </motion.li>
         ))}
       </ul>

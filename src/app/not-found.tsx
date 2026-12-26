@@ -1,16 +1,13 @@
 "use client";
 
-import { Button } from "primereact/button";
-import { useRouter } from "next/navigation";
+import ButtonLink from "@/components/ButtonLink";
 import { motion } from "framer-motion";
 import { Suspense } from "react";
 import "@/styles/_notFound.scss";
 
 const NotFoundContent = () => {
-  const router = useRouter();
-
   return (
-    <main className="not-found-container">
+    <div className="not-found-container">
       <motion.div
         className="not-found-content"
         initial={{ opacity: 0, y: 20 }}
@@ -20,14 +17,14 @@ const NotFoundContent = () => {
         <h1>404</h1>
         <h2>Page Not Found</h2>
         <p>The page you are looking for does not exist or has been moved.</p>
-        <Button
+        <ButtonLink
           label="Return Home"
           icon="pi pi-home"
-          onClick={() => router.push("/")}
+          href="/"
           className="p-button-rounded"
         />
       </motion.div>
-    </main>
+    </div>
   );
 };
 

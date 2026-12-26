@@ -11,7 +11,9 @@ import { fileURLToPath } from "node:url";
 
 const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "check-site.mjs");
 
-function run(source, { menuPath = "/events/moonCircles", cardPath = "energy-work", photo } = {}) {
+const filled = '<html><head><title>T</title><meta name="description" content="D"/></head><body><h1 class="x">H</h1></body></html>';
+
+function run(source, { home = filled, event = filled, menuPath = "/events/moonCircles", cardPath = "energy-work", photo } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-site-"));
   const write = (file, text) => {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -20,10 +22,10 @@ function run(source, { menuPath = "/events/moonCircles", cardPath = "energy-work
   write("scripts/known-issues.json", JSON.stringify({ requiredPages: ["/events/moonCircles"] }));
   write("src/content/menu.ts", `export const menuItems = [{ label: "Events", path: "${menuPath}" }];`);
   write("src/content/services-overview.ts", `export const cards = [{ path: "${cardPath}" }];`);
-  write("out/services/energy-work/index.html", "<html></html>");
+  write("out/services/energy-work/index.html", filled);
   write("src/page.tsx", source);
-  write("out/index.html", "<html></html>");
-  write("out/events/moonCircles/index.html", "<html></html>");
+  write("out/index.html", home);
+  write("out/events/moonCircles/index.html", event);
   write("public/images/Logo.png", "x");
   if (photo) write("public/images/photo.webp", photo);
   const result = spawnSync(process.execPath, [script], { cwd: dir, encoding: "utf8" });
@@ -70,4 +72,25 @@ test("a photo that says where it was taken fails, also in another format, and on
     assert.match(stdout, /ERROR\s+public\/images\/photo\.webp says where it was taken \(KD-P05/);
   }
   assert.equal(run("", { photo: await plain().jpeg().withExif({ IFD0: { Make: "Phone" } }).toBuffer() }).status, 0);
+});
+
+test("a page without its words in the HTML fails, also when only a script holds them", () => {
+  const r = run("", { home: '<html><body><p>Loading</p><script>"<h1>H</h1><title>T</title>"</script></body></html>' });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  for (const what of ["title", "description", "heading"]) assert.match(r.stdout, new RegExp(`ERROR\\s+page / has no ${what}`));
+});
+
+test("a page that names another page as its own address fails, a difference in capitals does not", () => {
+  const at = (address) => filled.replace("</head>", `<link rel="canonical" href="https://example.com${address}"/></head>`);
+  assert.equal(run("", { home: at("/") }).status, 0);
+  assert.match(run("", { home: at("/about/") }).stdout, /ERROR\s+page \/ says its address is \/about\//);
+  assert.equal(run("", { event: at("/events/mooncircles/") }).status, 0);
+});
+
+test("a page that only has the name of the site as its title fails", () => {
+  assert.match(run("", { home: filled.replace(">T<", ">Holistic Kas<") }).stdout, /ERROR\s+page \/ has no title of its own/);
+});
+
+test("a link in a built page that leads nowhere fails, wherever its address came from", () => {
+  assert.match(run("", { home: filled.replace("</body>", '<a class="b" href="/contcat/">x</a></body>') }).stdout, /ERROR\s+link \/contcat\/ \(on page \/\)/);
 });

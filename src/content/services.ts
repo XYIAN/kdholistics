@@ -1,4 +1,4 @@
-// Text for the service pages. Edit the words here; the layout lives in src/app/services/<service>/page.tsx.
+// Text for the service pages. Edit the words here; the layout lives in src/features/services/.
 export interface ServiceContent {
   title: string;
   tagline: string;

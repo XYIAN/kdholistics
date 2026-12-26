@@ -1,4 +1,4 @@
-// Text for the home page. Layout lives in src/app/page.tsx.
+// Text for the home page. Layout lives in src/features/home/HomePage.tsx.
 // `path` is the folder name under src/app/services/.
 
 export const homeCopy = {
