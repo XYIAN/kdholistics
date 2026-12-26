@@ -26,6 +26,26 @@ const nameElement = (page, selector) =>
     return `${classes || holder.tagName.toLowerCase()}${holder === e ? "" : ` ${e.tagName.toLowerCase()}`}`;
   }, selector);
 
+/**
+ * Text and buttons that something else lies on top of. axe does not notice these: a whole page once
+ * looked empty because its background was in front of it.
+ */
+const findCovered = (page) =>
+  page.evaluate(() => {
+    const covered = [];
+    for (const [i, e] of document.querySelectorAll("main :is(h1, h2, h3, h4, p, li, a, button)").entries()) {
+      if (!e.textContent.trim() || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      e.scrollIntoView({ block: "center", behavior: "instant" });
+      const r = e.getBoundingClientRect();
+      const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      if (!top || e.contains(top) || top.contains(e)) continue;
+      e.setAttribute("data-covered", i);
+      covered.push({ selector: `[data-covered="${i}"]`, text: e.textContent.trim().slice(0, 60), by: `<${top.tagName.toLowerCase()} class="${top.getAttribute("class") ?? ""}">` });
+    }
+    window.scrollTo(0, 0);
+    return covered;
+  });
+
 const jobs = findRoutes("out").flatMap((route) => Object.keys(VIEWPORTS).map((view) => ({ route, view })));
 await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), async ({ route, view }) => {
   const context = await browser.newContext({ viewport: VIEWPORTS[view], reducedMotion: "reduce" });
@@ -37,6 +57,10 @@ await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), 
       const problem = `${v.id}: ${await nameElement(page, String(n.target[0]))}`;
       if (!found.has(problem)) found.set(problem, `${route} (${view}): ${v.help}. ${n.any[0]?.message ?? ""}\n          ${n.html.slice(0, 160)}`);
     }
+  for (const { selector, text, by } of await findCovered(page)) {
+    const problem = `covered: ${await nameElement(page, selector)}`;
+    if (!found.has(problem)) found.set(problem, `${route} (${view}): visitors cannot see or press "${text}", because ${by} lies on top of it.`);
+  }
   await context.close();
 });
 await browser.close();
