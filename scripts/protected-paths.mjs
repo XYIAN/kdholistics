@@ -13,7 +13,7 @@ const OPEN = [
   /^src\/app\/(.+\/)?page\.module\.css$/,
   /^src\/features\//,
   /^src\/components\//,
-  /^public\/images\/[^/]+\.(jpe?g|png|webp|avif)$/i,
+  /^public\/images\/[^/]+\.(jpe?g|png|webp|avif)$/, // small letters only: GitHub reads CODEOWNERS that way
 ];
 
 const PROTECTED_INSIDE_OPEN = [
@@ -27,7 +27,9 @@ const RISKY = [
   [/<script\b|next\/script|dangerouslySetInnerHTML|\beval\(/i, "adds a script to the page"],
   [/googletagmanager|google-analytics|\bgtag\(|\bfbq\(|hotjar|clarity\.ms|plausible\.io|posthog/i, "adds visitor tracking"],
   [/process\.env/, "reads a private setting"],
-  [/<iframe\b/i, "embeds another website"],
+  [/createElement\(\s*["'`](script|iframe|form|object|embed)|innerHTML|insertAdjacentHTML|document\.write/i, "builds a part of the page by script"],
+  [/<(iframe|object|embed)\b|srcdoc/i, "embeds another website"],
+  [/@import\s+(url\()?\s*["']?(https?:)?\/\/|url\(\s*["']?(https?:)?\/\/|\bsrc(set)?\s*[=:]\s*\{?\s*["'`](https?:)?\/\//i, "loads something from another website"],
   [/\bfetch\(|XMLHttpRequest|sendBeacon|<form\b/i, "sends or collects data"],
   [/\bsk[-_](live|test|ant|proj)[-_]?\w{8,}|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_\w{20,}|\bAIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY/, "looks like a secret key"],
   [/from\s+["'](?!\.|@\/|react["']|next\/(image|link|navigation|font\/google)["']|framer-motion["']|prime(react|icons|flex)\b)[^"']+["']/, "uses a package the site does not already use"],
