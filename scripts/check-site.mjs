@@ -131,7 +131,7 @@ for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) =
 const isKnown = (p) => (known[p.kind] ?? []).includes(p.key);
 const fresh = problems.filter((p) => !isKnown(p));
 const stillKnown = problems.filter(isKnown);
-const stale = Object.entries(known).filter(([k]) => !["requiredPages", "placeholders"].includes(k)).flatMap(([k, list]) => list.filter((key) => !problems.some((p) => p.kind === k && p.key === key)).map((key) => `${k}: ${key}`));
+const stale = Object.entries(known).filter(([k]) => k !== "requiredPages").flatMap(([k, list]) => list.filter((key) => !problems.some((p) => p.kind === k && p.key === key)).map((key) => `${k}: ${key}`));
 
 console.log(`Checked ${checked.size} links, ${imageRefs.size} image references. The heaviest page is ${heaviest.route}, ${(heaviest.total / 1024).toFixed(0)} KB.`);
 for (const p of stillKnown) console.log(`known   ${p.msg}`);
