@@ -27,6 +27,7 @@ export const isProtected = (file) => !OPEN.some((r) => r.test(file)) || PROTECTE
 const PROTECTED_FILE = ["KD-P01", "is a protected file"];
 const PICTURE_NAME = ["KD-P02", "has a name a picture here cannot have"];
 const TOO_LARGE = ["KD-P03", "is too large a change to check"];
+export const PLACE_IN_PICTURE = "KD-P05"; // found by check-site.mjs
 export const INCOMPLETE = { code: "KD-P04", file: "", what: "the list of changed files is incomplete" };
 
 // Lines that must not be added even in an open file: outside scripts, tracking, forms that send data, keys.
@@ -42,7 +43,7 @@ const RISKY = [
   ["KD-R09", "reads a private setting", /process\.env/],
 ];
 
-export const CODES = [PROTECTED_FILE[0], PICTURE_NAME[0], TOO_LARGE[0], INCOMPLETE.code, ...RISKY.map(([code]) => code)];
+export const CODES = [PROTECTED_FILE[0], PICTURE_NAME[0], TOO_LARGE[0], INCOMPLETE.code, PLACE_IN_PICTURE, ...RISKY.map(([code]) => code)];
 
 /** Where the rule is explained, on main. */
 export const ruleUrl = (repo, code) => `https://github.com/${repo}/blob/main/docs/rules.md#${code.toLowerCase()}`;
@@ -56,6 +57,9 @@ export function findProtectedChanges(files) {
   const stop = ([code, what], file) => found.set(`${code} ${file}`, { code, file, what });
   for (const f of files) {
     const hit = [f.filename, f.previous_filename].filter(Boolean).find(isProtected);
+    // A key is a key in any file, also in one that Kyle has to approve anyway.
+    const keys = RISKY.find(([code]) => code === "KD-R08");
+    if ((f.patch ?? "").split("\n").some((l) => l.startsWith("+") && keys[2].test(l))) stop(keys, f.filename);
     if (hit) {
       stop(/^public\/images\/[^/]+\.(jpe?g|png|webp|avif)$/i.test(hit) ? PICTURE_NAME : PROTECTED_FILE, hit);
       continue;

@@ -71,6 +71,10 @@ The menu at the top fits five entries comfortably. If you want a sixth, tablets 
 - **You changed your mind:** press **Close pull request** at the bottom of its page. If it is not live yet, nothing happens to the website.
 - **Claude is going in circles:** close it, start a new session and ask for one smaller thing.
 
+## Keep private things private
+
+Everything you put here can be read by anyone, also after it is deleted: words, photos, forms and comments. So no passwords, no names or stories of clients, no private addresses or numbers. Did something slip in? Message Kyle at once, that is all you have to do. [More about it](security.md).
+
 ## Without Claude
 
 Fill in a form: <https://github.com/XYIAN/kdholistics/issues/new/choose>. Pick what you want, write it in your own words, drag in a photo if there is one, and press **Create**. Kyle or his Claude makes the change, and you get the same page with pictures to look at and the same button to press.

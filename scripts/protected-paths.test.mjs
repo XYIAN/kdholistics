@@ -56,6 +56,7 @@ test("every rule has a code and a section in docs/rules.md, and the other way ro
 test("a change that is stopped gets the code of its rule", () => {
   assert.deepEqual(codes([file("package.json")]), ["KD-P01"]);
   assert.deepEqual(codes([file("public/images/IMG_1234.JPG")]), ["KD-P02"]);
+  assert.deepEqual(codes([file("docs/notes.md", "ghp_" + "a".repeat(36))]), ["KD-R08", "KD-P01"], "a key counts in a protected file too");
   assert.deepEqual(codes([{ filename: "src/content/home.ts", changes: 9000 }]), ["KD-P03"]);
   const lines = { "KD-R01": '<script src="/a.js">', "KD-R02": 'gtag("x")', "KD-R03": '@import url("https://fonts.example/a.css");', "KD-R04": "<iframe>", "KD-R05": "<form>", "KD-R06": "box.innerHTML = x", "KD-R07": 'import x from "lodash";', "KD-R08": `"${"ghp_" + "a".repeat(36)}"`, "KD-R09": "process.env.X" };
   assert.deepEqual(Object.keys(lines), CODES.filter((code) => code.startsWith("KD-R")));

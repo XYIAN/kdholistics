@@ -59,6 +59,17 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 
 If she asks for one of these and `docs/rules.md` has no way to do it without Kyle, do not attempt it. Tell her "that one needs Kyle", and offer to write the request as an issue.
 
+## Keep it safe
+
+Everything here is public, forever: files, old versions, issues, pull requests and comments.
+
+- **Never write a password, key, token, client's name, health detail, private address or private number** into any of them, also not as an example. If she gives you one, do not use it and do not repeat it. Say why.
+- **Look at what you are about to push** (`git diff --staged`), and at every picture: who and what is in it, and whether it says where it was taken. Take that out before the first push, not after it.
+- **If something slipped in, stop and tell her to call Kyle at once.** Do not only delete it: it stays in the history. Do not rewrite the history yourself.
+- **Never get around a guard,** such as GitHub refusing a push because of a key. It is there for exactly that.
+
+More in [`docs/security.md`](docs/security.md).
+
 ## Where things are
 
 | To change | Edit |
