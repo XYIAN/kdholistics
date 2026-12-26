@@ -54,7 +54,7 @@ The site has a light and a dark version. Visitors see the one their phone or com
 
 Give it a line for under the title, a paragraph about it, three or four things you offer with a sentence each, the benefits, what the button should say, and one sentence for its card on the Services page. If you like, add a heading and a sentence to go above the button.
 
-The menu at the top has room for seven short entries. Phones and tablets show a menu button instead.
+The menu at the top is short, like on your own site. Phones show a button with two lines instead. Pages that are not in the menu are found through "Services" at the end of every page.
 
 **Think about something bigger**
 > I have an idea and want to think it through with you before anything gets built: a small shop for my candles. Write down what we decide, so that we can go on another day.

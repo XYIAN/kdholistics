@@ -80,12 +80,14 @@ test("every palette is a theme, and all have the same colours", () => {
 /** Words on a photo lie on a shade. Even a white spot of the photo under it leaves them readable: see _photo-top.scss. */
 const mix = (a, b, part) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * part + parseInt(b.slice(i, i + 2), 16) * (1 - part)).toString(16).padStart(2, "0")).join("")}`;
 const shades = [...(css.match(/\.photo-top \.words\s*{[^}]*}/)?.[0] ?? "").matchAll(/var\(--photo-shade\) (\d+)%/g)].map((m) => Number(m[1]) / 100);
-if (shades.length) PAIRS.push(["on-photo", "photo", 4.5]);
+PAIRS.push(["on-photo", "photo", 4.5]);
+
+test("words on a photo have a shade under them", () => assert.ok(shades.length > 1, "no shade in _photo-top.scss"));
 
 for (const [id, colours] of Object.entries(themes))
   test(`${id}: every pair of colours can be read`, (t) => {
     for (const [front, back, least] of PAIRS) {
-      const ratio = contrast(colours[front], { ...colours, photo: mix(colours["photo-shade"], "#ffffff", Math.min(...shades)) }[back]);
+      const ratio = contrast(colours[front], { ...colours, photo: mix(colours["photo-shade"], "#ffffff", Math.min(1, ...shades)) }[back]);
       t.diagnostic(`${id}, ${front} on ${back}: ${ratio.toFixed(2)}, needs ${least}`);
       assert.ok(ratio >= least, `${front} on ${back}: ${ratio.toFixed(2)}, needs ${least}`);
     }

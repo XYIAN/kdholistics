@@ -13,7 +13,8 @@ export async function checkKeyboard(browser, siteUrl, routes) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
   const page = await context.newPage();
   const focused = () => page.evaluate(() => document.activeElement?.textContent?.trim() ?? "");
-  const menuIsOpen = () => page.evaluate(() => Boolean(document.querySelector("dialog[open]")));
+  const menuButton = page.getByRole("button", { name: controls.menu });
+  const menuIsOpen = async () => (await menuButton.getAttribute("aria-expanded")) === "true" && (await page.getByRole("navigation", { name: "Menu" }).isVisible());
 
   await page.goto(`${siteUrl}/`, { waitUntil: "networkidle" });
   await page.keyboard.press("Tab");
@@ -21,23 +22,40 @@ export async function checkKeyboard(browser, siteUrl, routes) {
   await page.keyboard.press("Enter");
   expect(await page.evaluate(() => document.activeElement?.id === "content"), '"Skip to content" does not move the focus to the content');
 
-  await page.getByRole("button", { name: controls.openMenu }).focus();
+  const size = await menuButton.boundingBox();
+  expect(size.width >= 44 && size.height >= 44, `the menu button is ${size.width} by ${size.height}, too small for a finger`);
+  expect(await menuButton.evaluate((e) => Boolean(document.getElementById(e.getAttribute("aria-controls")))), "the menu button does not say which part it opens");
+  expect(!(await menuIsOpen()), "the menu is open from the start");
+  await menuButton.focus();
   await page.keyboard.press("Enter");
   expect(await menuIsOpen(), "Enter on the menu button does not open the menu");
-  // Focus may leave a dialog for the browser's own buttons, never for the page behind it.
+  expect((await focused()) === menuItems[0].label, `opening the menu puts the focus on "${await focused()}", not on the first entry`);
+  // Focus may leave the menu for the browser's own buttons, never for the page behind it.
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press("Tab");
-    expect(await page.evaluate(() => document.activeElement === document.body || Boolean(document.activeElement?.closest("dialog[open]"))), "Tab leaves the open menu for the page behind it");
+    expect(await page.evaluate(() => document.activeElement === document.body || Boolean(document.activeElement?.closest(".site-header"))), "Tab leaves the open menu for the page behind it");
   }
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(200);
+  expect((await page.evaluate(() => scrollY)) === 0, "the page scrolls behind the open menu");
   await page.keyboard.press("Escape");
   expect(!(await menuIsOpen()), "Escape does not close the menu");
-  expect((await focused()) === controls.openMenu, "closing the menu does not give the focus back to its button");
+  expect((await focused()) === controls.menu, "closing the menu does not give the focus back to its button");
 
   await page.keyboard.press("Enter");
-  await page.locator("dialog[open]").getByRole("link", { name: entry.label }).press("Enter");
+  await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: entry.label }).press("Enter");
   await page.waitForURL(`**${entry.path}/`);
   expect(!(await menuIsOpen()), "the menu stays open after following a link in it");
   expect((await page.locator('header nav [aria-current="page"]').first().textContent()) === entry.label, "the menu does not mark the page one is on");
+
+  // The two lines turn into an X, unless the visitor's device asks for less motion.
+  const turning = async () => {
+    await menuButton.click();
+    const moving = await menuButton.evaluate((e) => e.getAnimations({ subtree: true }).length);
+    await menuButton.click();
+    return moving;
+  };
+  expect((await turning()) === 0, "the menu button moves although the device asks for less motion");
 
   // The theme and the motion a visitor chose are there on the next page, from the first frame.
   const chosen = () => page.evaluate(() => ({ theme: document.documentElement.dataset.theme, motion: document.documentElement.dataset.motion }));
@@ -55,12 +73,13 @@ export async function checkKeyboard(browser, siteUrl, routes) {
   await page.waitForFunction(() => document.body);
   const kept = await chosen();
   expect(kept.theme === themes[1].id && kept.motion === "full", `a choice is lost on the next page: ${JSON.stringify(kept)}`);
+  expect((await turning()) > 0, "the lines of the menu button do not turn into an X");
   await page.getByRole("button", { name: controls.stopMotion }).press("Enter");
   expect((await page.evaluate(() => document.getAnimations().length)) === 0, "something still moves after all motion was stopped");
 
   // On a computer the whole menu is in the header, and the menu button is gone.
   await page.setViewportSize({ width: 1280, height: 900 });
-  expect(!(await page.getByRole("button", { name: controls.openMenu }).isVisible()), "a wide screen shows the menu button too");
+  expect(!(await page.getByRole("button", { name: controls.menu }).isVisible()), "a wide screen shows the menu button too");
   await page.keyboard.press("Home");
   await page.getByRole("link", { name: siteName }).first().focus();
   await page.keyboard.press("Tab");
@@ -76,6 +95,14 @@ export async function checkKeyboard(browser, siteUrl, routes) {
     );
     expect(!mouseOnly.length, `${route}: only a mouse can press "${mouseOnly[0]}"`);
   }
+  // The menu is short, but every page of the site can still be found from the first one.
+  const found = new Set(["/"]);
+  for (const path of found) {
+    await page.goto(siteUrl + path);
+    for (const next of await page.evaluate(() => [...document.querySelectorAll("a[href^='/']")].map((a) => new URL(a.href).pathname.replace(/(.)\/$/, "$1")))) found.add(next);
+  }
+  for (const path of ["/services", "/events", "/credentials"]) expect(found.has(path), `no link leads to ${path}`);
+
   await context.close();
 
   // Some browsers let no website remember anything. The buttons still work there, until the page is left.

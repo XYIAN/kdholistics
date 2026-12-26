@@ -131,7 +131,7 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 
 **Change colours or the overall feel.** Follow `docs/theme.md`. Change values in the palettes, not in components or pages.
 
-**Change the menu.** `src/content/menu.ts`. The footer shows the same entries. It has room for seven short entries; phones and tablets show a menu button instead.
+**Change the menu.** `src/content/menu.ts`. `menuItems` is the menu, `footerItems` the end of every page, which also leads to what is not in the menu. The menu is short on purpose, like on her own site; phones show a button with two lines instead, which turn into an X.
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
 1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. `slug` becomes its address, `/services/<slug>`: small letters, numbers and dashes. Leave out `ctaHeading` and `ctaText` if she gave none, and `onHome` or `onServices` if she gave no sentence for that card: it then shows the line under the title. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file.
