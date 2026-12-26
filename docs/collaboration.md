@@ -10,7 +10,7 @@ Product facts were checked against the vendors' documentation on 2026-12-23. The
 2. The assistant works on a branch and opens a pull request.
 3. GitHub checks it: build, lint, types, tests, links, pictures, accessibility, protected files.
 4. A comment on the pull request shows each page that looks different, now and after, on computer, tablet and phone.
-5. Kas looks at the pictures and presses **Merge pull request** when every check is green. If the change touches a protected file, GitHub asks for Kyle's approval first.
+5. Kas looks at the pictures and presses **Merge pull request** when every check is green, or has told her assistant to let this one go live by itself (GitHub's auto-merge). If the change touches a protected file, GitHub asks for Kyle's approval first.
 6. Netlify publishes `main`. This is the only step that costs a build.
 
 ## How she makes changes
@@ -32,7 +32,7 @@ Not settled by the documentation, so try it together the first time: whether a p
 
 | Risk | What stops it |
 |---|---|
-| A change goes live by accident | `main` accepts only pull requests with green checks (the ruleset below), assistants are told never to press Merge, and a change that is live can be undone with **Revert** |
+| A change goes live by accident | `main` accepts only pull requests with green checks (the ruleset below), assistants may only switch on auto-merge, only for their own pull request and only when Kas said so, and a change that is live can be undone with **Revert** |
 | The site breaks | `verify`: lint, types, build, tests, dead links, missing pictures, missing pages |
 | A huge photo slows the site | `verify` fails any new picture over 500 KB |
 | Text becomes hard to read | a contrast test on the theme colours in `verify`, and `accessibility`, which opens every page and fails on any kind of problem not listed in [`known-a11y.json`](../scripts/known-a11y.json) |
@@ -72,6 +72,7 @@ What is set on GitHub, and why. A change to the ruleset goes in at the same mome
 3. **Kas is a collaborator.** On a repository owned by a personal account there is [only one level](https://docs.github.com/en/account-and-profile/reference/permission-levels-for-a-personal-account-repository): she can push branches, use labels and merge what the ruleset allows. The ruleset is what makes that safe. For her own changes that is all it takes. When Kyle approves one with protected files, she can merge it too, so his approval means "this may go live".
    - *Finer roles* (Triage, for example) exist only if the repository moves to an organization. That would also mean reconnecting Netlify, and an assistant needs to push branches anyway. Not worth it now.
    - *No access at all* also works, through a fork, but adds steps she would have to understand.
+4. **Auto-merge is allowed** (Settings, General). Kas can let a change go live by itself when `verify`, `accessibility` and `protected-files` have passed and, for Kyle's files, he has approved. It does not wait for the pictures: `screenshots` is not a required check, so she may not have seen them. Kyle chose this on 2026-12-26.
 
 Rulesets work on public repositories with a free account ([documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)).
 
