@@ -14,6 +14,7 @@ import "primeicons/primeicons.css";
 import "primeflex/primeflex.css";
 import "./globals.css";
 import { siteImages } from "@/content/images";
+import "@/styles/theme.scss"; // first, and here, so every page has the theme however it is opened
 import "@/styles/globalStyles.scss";
 
 const LoadingWrapper = () => {
