@@ -1,12 +1,12 @@
 # Changing your website
 
-You decide how the site looks and what it says. You ask for a change in your own words, an AI assistant makes it, you look at pictures of the result, and Kyle puts it live.
+You decide how the site looks and what it says. You ask for a change in your own words, an AI assistant makes it, you look at pictures of the result, and you put it live with one button, or let it go live by itself. Nobody else has to say yes.
 
-**You cannot break the website.** Nothing you or your assistant do is live until Kyle has looked at it and said yes.
+**You can always go back.** Nothing goes live until you press the button or tell Claude it may, every change is checked by a computer first, and a change that is live can be undone ([how](#if-something-looks-wrong)).
 
 ## Set up once
 
-1. Tell Kyle your GitHub username. He sends you an invitation; accept it from the email or at <https://github.com/XYIAN/kdholistics/invitations>.
+1. Make a free account on <https://github.com> and tell Kyle its username. He sends you an invitation; accept it from the email or at <https://github.com/XYIAN/kdholistics/invitations>.
 2. Go to <https://claude.ai/code>, or open the **Code** tab in the Claude phone app, and sign in. This needs a paid Claude plan.
 3. When it asks, connect your GitHub account. Then choose **XYIAN/kdholistics** from the list.
 
@@ -14,7 +14,7 @@ No paid Claude plan, or it will not connect? Skip to [Without Claude](#without-c
 
 ## Every time
 
-1. Start a new session in Claude Code with **XYIAN/kdholistics** chosen. One session for each change keeps things simple.
+1. Start a new session in Claude Code with **XYIAN/kdholistics** chosen. One session for each change keeps things simple. Small wishes you have at the same time can go together: each time something goes live it uses up a little of the site's monthly allowance.
 2. Paste this first, with your request at the end:
 
    > Read AGENTS.md in this repository before you do anything, and follow it. I own this website and I am not a developer, so do the technical part yourself and explain things in plain words. Change only what I ask for, open a pull request when you are done, and give me the link. Here is what I would like:
@@ -22,7 +22,9 @@ No paid Claude plan, or it will not connect? Skip to [Without Claude](#without-c
 3. Answer its questions, if it has any.
 4. When it is finished, press **Create PR** if you see that button. A "PR" (pull request) is just a proposed change, with its own page.
 5. Open the link it gives you. After about five minutes, pictures appear on that page: how it looks **now**, and **with this change**.
-6. Happy? You are done. Kyle gets a message by himself, looks at it and puts it live.
+6. Read the new words once more in the pictures: dates, prices, addresses, anything about health. The checks cannot tell whether they are true.
+7. Happy? At the bottom of that page, wait until every check is green, press **Merge pull request** and then **Confirm merge**. It is on the website a few minutes later.
+   In a hurry? Tell Claude "Put this one live by itself when the checks pass". It shows you the new words first, and then you do not have to press anything. The website may change before the pictures are ready, so this suits small changes best.
    Not quite? Tell Claude, in the same session: "The heading is too dark, make it softer." The pictures update.
 
 ## What to type
@@ -58,19 +60,20 @@ The menu at the top has room for seven short entries. Phones and tablets show a 
 
 - Claude making the change: usually minutes.
 - The pictures: about five minutes after that.
-- Going live: when Kyle has looked at it, then a few minutes more. If it is urgent, message him.
+- Going live: a few minutes after you press the button. By itself: a few minutes after the checks pass.
 
 ## If something looks wrong
 
-- **In the pictures:** nothing is live. Tell Claude what is wrong.
-- **A red cross on the page:** a check found a problem. Type "A check failed on the pull request, please fix it" to Claude. If the cross is next to **protected-files**, the change needs Kyle; you do not have to do anything.
-- **On the real website:** message Kyle. He can put the previous version back in a few minutes. Try a refresh first; your browser may be showing you the old page.
-- **You changed your mind:** press **Close pull request** at the bottom of its page. Nothing happens to the website.
+- **In the pictures:** tell Claude what is wrong. Nothing is live yet, unless you let this one go live by itself.
+- **A red cross on the page:** a check found a problem. Type "A check failed on the pull request, please fix it" to Claude. If the cross is next to **protected-files**, a rule stopped the change, and a comment on the page says which one. Type "A rule stopped this change, please read the comment and fix it". Most of them Claude can solve alone; if one needs Kyle, it tells you.
+- **It says there are conflicts** and the button is grey: two changes touched the same words. Tell Claude "This pull request has conflicts, please bring it up to date".
+- **On the real website:** try a refresh first; your browser may be showing you the old page. Still wrong? Open the page of that change (they are all [here](https://github.com/XYIAN/kdholistics/pulls?q=is%3Apr+is%3Amerged)), press **Revert** at the bottom, then **Create pull request**, and when the checks are green **Merge pull request**. That puts the old version back. Or tell Claude "Undo my last change to the website". If you are stuck, message Kyle.
+- **You changed your mind:** press **Close pull request** at the bottom of its page. If it is not live yet, nothing happens to the website.
 - **Claude is going in circles:** close it, start a new session and ask for one smaller thing.
 
 ## Without Claude
 
-Fill in a form: <https://github.com/XYIAN/kdholistics/issues/new/choose>. Pick what you want, write it in your own words, drag in a photo if there is one, and press **Create**. Kyle or his Claude makes the change, and you get the same page with pictures to look at.
+Fill in a form: <https://github.com/XYIAN/kdholistics/issues/new/choose>. Pick what you want, write it in your own words, drag in a photo if there is one, and press **Create**. Kyle or his Claude makes the change, and you get the same page with pictures to look at and the same button to press.
 
 You can use Claude or ChatGPT to help you *write* the words first, then paste them into the form.
 
