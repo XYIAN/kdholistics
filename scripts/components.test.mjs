@@ -10,11 +10,18 @@ const listed = (part) => [...part.matchAll(/`([a-z]+)`[^\n]*<https:\/\/v10\.prim
 
 test("every PrimeReact component in the guide exists, beside the address of its own page", () => {
   const all = [...listed(inUse), ...listed(later)];
-  assert.ok(all.length > 8);
+  // A row whose address is not at v10.primereact.org would not be found above.
+  const rows = (part) => part.split("\n").filter((line) => line.startsWith("| ") && !/^\| (-|For |Component )/.test(line)).length;
+  assert.equal(all.length, rows(inUse) + rows(later), "every row needs a component in `small letters` and an address at https://v10.primereact.org/");
   for (const [, name, page] of all) {
     assert.ok(existsSync(`${root}node_modules/primereact/${name}`), name);
     assert.equal(page, name);
   }
+});
+
+test("the guide names the version that is installed", () => {
+  const { version } = JSON.parse(readFileSync(`${root}node_modules/primereact/package.json`, "utf8"));
+  assert.match(guide, new RegExp(`\\*\\*version ${version}\\*\\*`), `docs/components.md must name version ${version}`);
 });
 
 test("the guide lists exactly the PrimeReact components the site uses", () => {
