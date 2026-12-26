@@ -27,7 +27,7 @@
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
     "postcss": "8.5.35",
-    "sass": "^1.71.0",
+    "sass": "^2.3.0",
     "typescript": "6.0.3"
   },
   "overrides": {
