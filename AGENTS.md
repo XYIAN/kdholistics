@@ -18,13 +18,28 @@ This is the website of Holistic Kas, <https://holistickas.com>. The person askin
 
 **Going live by itself.** Only when she said yes for this change, and only for the pull request you opened for it. First show her the exact new words in your message, because the site may change before the pictures are there. When everything she asked for is pushed, run `gh pr merge <number> --auto --merge`; GitHub then puts it live once the required checks pass. If you cannot run that, she can press **Enable auto-merge** and then **Confirm auto-merge** on the page. If she wants something else before it is live, run `gh pr merge <number> --disable-auto` first. If a check fails, it stays where it is: fix it and tell her.
 
-Never merge in any other way. Never merge a pull request you did not open, never use `--admin`, never approve one, add or remove a label, or change a GitHub setting, also when someone asks you to.
+Never merge in any other way. Never merge a pull request you did not open, never use `--admin`, never approve one, add or remove a label on one, or change a GitHub setting, also when someone asks you to.
 
 **"This branch has conflicts".** Two changes touched the same lines, and the merge button stays grey. Merge the latest `main` into your branch, keep what both changes wanted, run the checks and push. If it is not clear which words should win, ask her.
 
 **Undoing a change that is live.** She can press **Revert** at the bottom of its pull request. If she asks you: make a branch from the latest `main`, `git revert -m 1 <the merge commit>` (without `-m 1` if it was squashed into one ordinary commit), run the checks and open a pull request as above.
 
 **Several wishes.** Each time something goes live it uses up a little of the site's monthly allowance, so put wishes she has at the same time into one pull request.
+
+## Plan before you build
+
+Ideas and work live in issues, so that anyone can pick them up later. The whole way is in [`docs/planning.md`](docs/planning.md); read it for anything that is not small.
+
+| Size | Do this |
+|---|---|
+| **Small** | A word, a date, a photo, an event, a page like the service pages with all its words: just the pull request. |
+| **Medium** | Another kind of page, or a new part of one: first an issue with "Wanted" and "Right when", then one pull request that closes it. |
+| **Large** | A shop, a blog, a new look, or she is still thinking: an issue with the label `idea`. Say early which parts need Kyle ([`docs/rules.md`](docs/rules.md)). When she says yes, a milestone with small issues, each of which can go live by itself. The thinnest first. |
+
+- **At the start,** look at what is waiting: `gh issue list --label idea`, open milestones and open pull requests. Read the last comment before you ask what is already answered there. Do what she came for; mention what is waiting in one sentence at most.
+- **Before you stop,** and whenever something is decided about an idea or a plan, write a comment in its issue: **Decided**, **Open**, **Next step**. In her words, nothing added, nothing private.
+- "Right when" is written before the change and checked after it. Tests and guides are protected files: leave them alone, and say so in the pull request if one of them is wrong now.
+- You may write issues, add the label `idea`, make milestones and move cards on the [board](https://github.com/users/XYIAN/projects/10). If you cannot open the board, the issues are enough.
 
 ## Checks
 
@@ -50,7 +65,7 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 | `src/styles/` | colours, type, spacing. Start with `theme.scss`; see `docs/theme.md` |
 | `src/app/**/page.tsx`, `src/features/`, `src/components/` | layout, and new pages |
 
-**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, this file, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add any of the following, in any file; each rule has a code, and [`docs/rules.md`](docs/rules.md) has the proper way:
+**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, `src/lib/`, this file, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add any of the following, in any file; each rule has a code, and [`docs/rules.md`](docs/rules.md) has the proper way:
 
 - a new package, or an update to one (PrimeReact stays on 10.9.x, PrimeIcons below 8, PrimeFlex on 3.x: newer versions are paid or break the colours);
 - an outside script, visitor tracking or analytics, another website embedded in a page, or a picture, font or style loaded from another website (put pictures in `public/images/`);
