@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 
 const root = new URL("..", import.meta.url).pathname;
 const read = (file) => readFileSync(path.join(root, file), "utf8");
-const guides = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "*.md"], { cwd: root, encoding: "utf8" }).trim().split("\n");
+const guides = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "*.md"], { cwd: root, encoding: "utf8" }).trim().split("\n").filter((file) => existsSync(root + file));
 const forms = readdirSync(`${root}.github/ISSUE_TEMPLATE`);
 
 /** A part of a guide, from its heading to the next one of the same size. */
@@ -34,13 +34,14 @@ test("the form for an idea adds the label that the guides look for", () => {
 test("every link from one guide to another leads somewhere", () => {
   const dead = [];
   for (const guide of guides) {
-    const text = read(guide).replace(/```[\s\S]*?```/g, "");
-    for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+    const text = read(guide).replace(/^(```|~~~)[\s\S]*?^\1|`[^`\n]*`(?!\])/gm, "");
+    for (const [, inline, html, reference] of text.matchAll(/\]\(([^)\s]+)(?: "[^"]*")?\)|href="([^"]+)"|^\[[^\]]+\]: (\S+)/gm)) {
+      const target = inline ?? html ?? reference;
       const form = target.match(/issues\/new\?template=([\w.-]+)/)?.[1];
       if (form && !forms.includes(form)) dead.push(`${guide}: there is no form ${form}`);
       if (/^(https?:|mailto:)/.test(target)) continue;
       const [file, heading] = target.split("#");
-      const full = file ? path.join(path.dirname(guide), file) : guide;
+      const full = !file ? guide : file.startsWith("/") ? file.slice(1) : path.join(path.dirname(guide), file);
       if (!existsSync(path.join(root, full))) dead.push(`${guide}: ${target} has no file`);
       else if (heading && ![...read(full).matchAll(/^#+ (.+)$/gm)].some((m) => anchor(m[1]) === heading)) dead.push(`${guide}: ${target} has no such heading`);
     }
