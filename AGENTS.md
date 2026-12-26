@@ -19,7 +19,7 @@ Never merge a pull request, approve one, add or remove a label, or change a GitH
 npm ci               # first time only
 npm run lint         # no errors
 npm run typecheck
-npm run build        # an "Invalid media query" warning is known
+npm run build
 npm test
 node scripts/check-site.mjs   # dead links, missing or oversized pictures, missing or heavy pages
 ```
@@ -37,7 +37,7 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 | `src/styles/` | colours, type, spacing. Start with `docs/theme.md` |
 | `src/app/**/page.tsx`, `src/features/`, `src/components/` | layout, and new pages |
 
-**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, this file, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add, in any file:
+**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, this file, `src/themes.ts`, `src/styles/themes/_index.scss`, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add, in any file:
 
 - a new package, or an update to one (PrimeReact stays on 10.9.x and PrimeIcons below 8: newer versions need a paid licence or a key);
 - an outside script, visitor tracking or analytics, or another website embedded in a page;
@@ -80,14 +80,14 @@ Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `ad
 `node -e "require('sharp')('in.jpg').rotate().resize(1600,1600,{fit:'inside',withoutEnlargement:true}).webp({quality:80}).toFile('public/images/kas-portrait.webp')"`
 Then change the address in `src/content/images.ts`. If the view in `src/features/` has `alt` text describing the old picture, update it. Pictures are shown as circles: check that what matters is in the middle. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
 
-**Add an event.** Copy a whole `{ ... },` entry in `src/constants/events.ts`. Give it the next `id`, a new `eventId`, and her title, date, time and description. Write the date the way the others are written, with the year. Leave `link: CALENDLY_URL` unless she gives another address. Events are shown in the order of the list, soonest first, and stay until someone removes them. If older entries have already happened, point that out and ask before removing them.
+**Add an event.** Copy a whole `{ ... },` entry in `src/constants/events.ts`. Give it the next `id`, a new `eventId`, and her title, date, time and description. Write the date the way the others are written, with the year. Leave `link: CALENDLY_URL` unless she gives another address. Events are shown in the order of the list and stay until someone removes them: put events still to come at the top, soonest first, above any that are over. If older entries have already happened, point that out and ask before removing them.
 
 **Change colours or the overall feel.** Follow `docs/theme.md`. Change values in the palettes, not in components or pages.
 
 **Change the menu.** `src/content/menu.ts`. The footer shows the same entries. It has room for seven short entries; phones and tablets show a menu button instead.
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
-1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. Leave out `ctaHeading` and `ctaText` if she gave none. Head the paragraph "About <page name>". Pick `icon` names already used in the file.
+1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. Leave out `ctaHeading` and `ctaText` if she gave none. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file.
 2. Copy `src/app/services/energy-work/page.tsx` to `src/app/services/<new-name>/page.tsx`, and change `energyWork` to the name from step 1 and the address to the new one. The layout, and the title and sentence in search results, follow from the words.
 3. Link to it, or nobody will find it: a card in `src/content/services-overview.ts` (`path`; if she gave no sentence for it, use the line under the title) and, if she wants, one in `src/content/home.ts` (`path`) or an entry in the menu. Put it last unless she says otherwise. Ask her which if she did not say.
 4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
@@ -98,7 +98,7 @@ Then change the address in `src/content/images.ts`. If the view in `src/features
 - `/services/moon-circles` (linked from Home) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
 - `src/features/home/EmailSignup.tsx` is switched off and not shown anywhere (issue #15). `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp` and `hk-bg-lg2.webp` are the originals of pictures in use or used before; keep them all.
 - All pages share the same parts, so a change to a card or a button shows everywhere. Look at the pictures of all pages, not only yours.
-- A colour written anywhere but in a palette fails `npm test`. So does `var()` inside `@media (...)`, where it never works.
+- A colour written anywhere but in a palette fails `npm test`, also one written by its name, such as `white`. So does an icon name that PrimeIcons does not have. So does `var()` inside `@media (...)`, where it never works.
 - Every page needs its title, description and main heading in the built HTML, or `check-site.mjs` fails: search engines read that, not the finished page.
 - Anything that goes somewhere is a link: use `ButtonLink`, or a `Card` with `href`, from `src/components/`, never a button or a box with a click handler. The accessibility check finds a box that only a mouse can press.
 - Letter case matters in addresses: a link is `/events/moonCircles`, like its folder. Only the address in its `page.tsx` is in lower case, because the live site sends visitors on to that.

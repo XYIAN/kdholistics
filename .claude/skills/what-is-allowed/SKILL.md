@@ -10,7 +10,7 @@ The list is in [AGENTS.md](../../../AGENTS.md), "What you may change". `scripts/
 | Alone | Needs Kyle |
 |---|---|
 | words, events, links, the menu | packages, settings, checks, guides, these skills |
-| pictures in `public/images/` | the list of themes (`src/themes.ts`), the frame around all pages (`src/app/layout.tsx`) |
+| pictures in `public/images/` | the list of themes and which comes first (`src/themes.ts`, `src/styles/themes/_index.scss`), the frame around all pages (`src/app/layout.tsx`) |
 | colors, sizes, spacing | forms, the newsletter, payments, anything that collects or sends details |
 | pages, and how they are laid out | visitor statistics, outside scripts, other websites inside a page |
 | | the web address, email, hosting, and **making anything live** |
