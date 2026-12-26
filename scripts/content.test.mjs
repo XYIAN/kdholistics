@@ -22,7 +22,7 @@ function* texts(value, at = "") {
   }
 }
 /** An address that is not known yet; such a channel is shown nowhere (src/lib/channels.ts). */
-const isWaiting = ({ at, text }) => /^channels\.\w+\.link$/.test(at) && text === "";
+const isWaiting = ({ at, text }) => /^channels\.[^.]+\.link$/.test(at) && text === "";
 const all = content.flatMap(([file, parts]) => [...texts(parts)].map(([at, text]) => ({ file, at, text })));
 
 /** Reports every slip at once, so that nobody has to fix them one by one. */

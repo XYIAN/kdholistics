@@ -105,6 +105,7 @@ for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) =
   const own = html.match(/<link rel="canonical" href="https?:\/\/[^/"]+([^"]*)"/)?.[1];
   if (own !== undefined && own.toLowerCase().replace(/\/$/, "") !== route.toLowerCase().replace(/\/$/, ""))
     problems.push({ kind: "wrong-address", key: route, msg: `page ${route} says its address is ${own}: change the address in its page.tsx` });
+  if (/<a\b[^>]*?\shref="#?"/.test(html)) problems.push({ kind: "empty-link", key: route, msg: `page ${route} has a link that goes nowhere: its address is empty` });
   for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="(\/[^"#?]*)/g)) {
     if (checked.has(href) || checked.has(href.replace(/\/$/, ""))) continue;
     checked.add(href);
