@@ -29,5 +29,8 @@ export const channels = {
 
 export type ChannelName = keyof typeof channels;
 
+/** The email address as people read it. */
+export const emailAddress = channels.email.link.replace("mailto:", "");
+
 /** The booking calendar on the Contact page, and what the button under it opens. */
 export const bookingCalendar = "https://calendly.com/holistickas";
