@@ -66,6 +66,7 @@ The menu at the top has room for seven short entries. Phones and tablets show a 
 
 - **In the pictures:** tell Claude what is wrong. Nothing is live yet, unless you let this one go live by itself.
 - **A red cross on the page:** a check found a problem. Type "A check failed on the pull request, please fix it" to Claude. If the cross is next to **protected-files**, a part of the change needs Kyle: ask Claude which part and whether it can be done without it, or message him.
+- **It says there are conflicts** and the button is grey: two changes touched the same words. Tell Claude "This pull request has conflicts, please bring it up to date".
 - **On the real website:** try a refresh first; your browser may be showing you the old page. Still wrong? Open the page of that change (they are all [here](https://github.com/XYIAN/kdholistics/pulls?q=is%3Apr+is%3Amerged)), press **Revert** at the bottom, then **Create pull request**, and when the checks are green **Merge pull request**. That puts the old version back. Or tell Claude "Undo my last change to the website". If you are stuck, message Kyle.
 - **You changed your mind:** press **Close pull request** at the bottom of its page. If it is not live yet, nothing happens to the website.
 - **Claude is going in circles:** close it, start a new session and ask for one smaller thing.
