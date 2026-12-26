@@ -1,9 +1,7 @@
 // Words that are on every page: the name, the buttons at the top and bottom, and the page for a wrong address.
 // The entries of the menu are in menu.ts.
 
-export const siteName = "Holistic Kas";
-/** In the footer. */
-export const siteLine = "Nurturing Mind, Body, and Spirit";
+export const siteName = "HolisticKas";
 
 export const controls = {
   stopMotion: "Stop all motion",

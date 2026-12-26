@@ -1,0 +1,35 @@
+// The parts of the home page under the readings.
+
+.heart {
+  display: grid;
+  gap: var(--space-3) var(--space-5);
+
+  img {
+    width: 100%;
+  }
+
+  @media (min-width: 56rem) {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+  }
+}
+
+.social-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+
+  img {
+    width: 100%;
+  }
+
+  // Three beside each other are too small on a phone: one large, two under it.
+  @media (max-width: 47.99rem) {
+    grid-template-columns: 1fr 1fr;
+
+    li:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { outsideLink } from "@/components/ButtonLink";
 
 interface MenuLinksProps {
   items: { label: string; path: string }[];
@@ -22,7 +23,7 @@ export default function MenuLinks({ items, onFollow }: MenuLinksProps) {
     <ul className="menu-links">
       {items.map(({ label, path }) => (
         <li key={path}>
-          <Link href={path} aria-current={currentFor(path, pathname)} onClick={onFollow}>
+          <Link href={path} aria-current={currentFor(path, pathname)} onClick={onFollow} {...outsideLink(path)}>
             {label}
           </Link>
         </li>

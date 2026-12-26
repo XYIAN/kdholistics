@@ -1,9 +1,10 @@
 // What axe cannot see: whether the menu, and everything that looks clickable, works without a mouse.
 // The words on the buttons come from the content, so that they can be changed there.
 import { controls, siteName } from "../../src/content/every-page.ts";
-import { menuItems } from "../../src/content/menu.ts";
 import { themes } from "../../src/themes.ts";
+import { allContent } from "./content.mjs";
 
+const [, { menuItems }] = (await allContent()).find(([file]) => file === "src/content/menu.ts");
 const entry = menuItems.find(({ path }) => path !== "/");
 if (!entry) throw new Error("src/content/menu.ts: menuItems needs at least one entry besides the first page");
 

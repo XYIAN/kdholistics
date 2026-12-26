@@ -3,8 +3,10 @@ import Section from "@/components/Section";
 import { homeCopy } from "@/content/home";
 import { siteImages } from "@/content/images";
 import { readingsCopy } from "@/content/readings";
+import HeartBehind from "./HeartBehind";
 import PhotoTop from "./PhotoTop";
 import ReadingCards from "./ReadingCards";
+import SocialPhotos from "./SocialPhotos";
 
 export default function HomePage() {
   return (
@@ -15,11 +17,8 @@ export default function HomePage() {
         <ReadingCards />
       </Section>
 
-      <Section band sideBySide heading={homeCopy.aboutHeading} text={homeCopy.aboutText}>
-        <div className="with-button">
-          <ButtonLink quiet label={homeCopy.aboutButton} about={homeCopy.aboutHeading} href="/about" />
-        </div>
-      </Section>
+      <HeartBehind />
+      <SocialPhotos />
 
       <Section centred heading={homeCopy.connectHeading} text={homeCopy.connectText}>
         <div className="with-button">
