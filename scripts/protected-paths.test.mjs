@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { APPROVAL_LABEL, findProtectedChanges, isApproved, isProtected } from "./protected-paths.mjs";
+import { APPROVAL_LABEL, CODES, explain, findProtectedChanges, isApproved, isProtected, ruleUrl } from "./protected-paths.mjs";
 
 const file = (filename, added = "", extra = {}) => ({ filename, changes: 1, patch: `@@ -1 +1 @@\n+${added}`, ...extra });
 
@@ -40,6 +40,33 @@ test("scripts, tracking, forms, embeds, keys and new packages are caught in open
   for (const line of ['<script src="https://x.example/a.js">', 'import Script from "next/script";', 'gtag("config")', "process.env.SECRET", '<iframe src="https://x.example">', 'await fetch("https://x.example")', "<form>", `const k = "${"ghp_" + "a".repeat(36)}"`, 'import x from "lodash";',
     '@import url("https://fonts.example/css2?family=Lora");', "@import '//x.example/a.css';", "background: url(https://x.example/a.png);", '<img src="https://x.example/pixel.gif">', '<Image src={"https://x.example/a.png"} />', 'document.createElement("script")', 'document.createElement("iframe")', '<object data="https://x.example">', "box.innerHTML = words;"])
     assert.equal(findProtectedChanges([file("src/app/page.tsx", line)]).length > 0, true, line);
+});
+
+const codes = (files) => findProtectedChanges(files).map(({ code }) => code);
+
+test("every rule has a code and a section in docs/rules.md, and the other way round", () => {
+  const guide = readFileSync(new URL("../docs/rules.md", import.meta.url), "utf8");
+  const sections = [...guide.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
+  assert.deepEqual(sections, CODES);
+  assert.equal(new Set(CODES).size, CODES.length);
+  for (const part of guide.split(/^### /m).slice(1)) for (const word of ["**Why:**", "**The proper way:**", "**Needs Kyle?**"]) assert.ok(part.includes(word), `${part.slice(0, 6)} has no ${word}`);
+  assert.equal(ruleUrl("a/b", "KD-P01"), "https://github.com/a/b/blob/main/docs/rules.md#kd-p01");
+});
+
+test("a change that is stopped gets the code of its rule", () => {
+  assert.deepEqual(codes([file("package.json")]), ["KD-P01"]);
+  assert.deepEqual(codes([file("public/images/IMG_1234.JPG")]), ["KD-P02"]);
+  assert.deepEqual(codes([{ filename: "src/content/home.ts", changes: 9000 }]), ["KD-P03"]);
+  const lines = { "KD-R01": '<script src="/a.js">', "KD-R02": 'gtag("x")', "KD-R03": '@import url("https://fonts.example/a.css");', "KD-R04": "<iframe>", "KD-R05": "<form>", "KD-R06": "box.innerHTML = x", "KD-R07": 'import x from "lodash";', "KD-R08": `"${"ghp_" + "a".repeat(36)}"`, "KD-R09": "process.env.X" };
+  assert.deepEqual(Object.keys(lines), CODES.filter((code) => code.startsWith("KD-R")));
+  for (const [code, line] of Object.entries(lines)) assert.deepEqual(codes([file("src/app/page.tsx", line)]), [code], line);
+});
+
+test("the comment links every rule, and never repeats a key or lets a file name write in it", () => {
+  const key = "ghp_" + "a".repeat(36);
+  const text = explain("a/b", findProtectedChanges([file("src/app/page.tsx", key), file("odd`|\n@someone.md")]));
+  assert.ok(text.includes("rules.md#kd-r08") && text.includes("rules.md#kd-p01"));
+  assert.ok(!text.includes(key) && !text.includes("odd`") && text.includes("`odd???@someone.md`"));
 });
 
 test("removing a risky line is fine, and a change too large to read is not", () => {

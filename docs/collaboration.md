@@ -51,6 +51,8 @@ Page files are open because "add a page" and "move this above that" need them. N
 
 It runs from `main` ([`pr-helper.yml`](../.github/workflows/pr-helper.yml), started by `workflow_run`), so a pull request that edits the check is still judged by the old one. It only reads the list of changed files and never runs the pull request's code. `pull_request_target` would have been the usual choice, but GitHub now [blocks it by default](https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available/) on public repositories.
 
+When it fails, it says which rule stopped the change, with a code such as `KD-R03`, in the check itself and in one comment on the pull request. Each code leads to its section in [rules.md](rules.md): why the rule exists and the proper way to do the same thing. A test keeps the codes and the sections alike.
+
 The label counts only if the repository's owner added it, and only for what was there at that moment: after another push it has to be removed and added again. This also applies to Dependabot's and Kyle's own pull requests.
 
 ```bash
