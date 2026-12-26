@@ -3,11 +3,6 @@
 import { motion } from "framer-motion";
 import { Button } from "primereact/button";
 import { Card } from "primereact/card";
-// import Hero from "@/components/common/Hero";
-// import HeroImage from "../../public/images/2.png";
-// import EmailSignup from "@/features/home/EmailSignup";
-// import MoonCirclesPreview from "@/features/home/MoonCirclesPreview";
-// import MoonCircleScrollPreview from "@/features/home/MoonCircleScrollPreview";
 import { homeCopy, homeServices } from "@/content/home";
 import { siteImages } from "@/content/images";
 import "@/styles/_homePage.scss";
@@ -147,18 +142,6 @@ export default function Home() {
       </section>
 
       <div className="animated-background"></div>
-      {/* <Hero
-        title="Welcome to Holistic Kas"
-        description="A space for personal and spiritual growth through holistic healing, education, and community."
-        ctaLabel="Join the Journey"
-        ctaIcon="pi pi-heart"
-        imageSrc={HeroImage.src}
-        imageAlt="Kas Profile"
-        onCtaClick={() => handleNavigateClick("social")}
-      /> */}
-      {/* <EmailSignup /> */}
-      {/* <MoonCirclesPreview />
-      <MoonCircleScrollPreview /> */}
     </main>
   );
 }
