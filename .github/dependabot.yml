@@ -22,6 +22,13 @@ updates:
       # typescript-eslint does not support TypeScript 7 yet.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # Next 16.5 only accepts sass 1.x.
+      - dependency-name: sass
+        versions: ['2.x']
+      # framer-motion 15 works but adds about 272 KB (16%) of JavaScript and fixes nothing
+      # the site needs. 12 to 14 are listed too, or Dependabot would offer those instead.
+      - dependency-name: framer-motion
+        versions: ['12.x', '13.x', '14.x', '15.x']
   - package-ecosystem: github-actions
     directory: /
     schedule:
