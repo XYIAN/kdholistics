@@ -9,9 +9,22 @@ This is the website of Holistic Kas, <https://holistickas.com>. The person askin
 3. Change **only what was asked**. Use her words exactly; only fit capital letters and full stops to the entries around them. Do not reword, tidy, reorder or "improve" anything else, even an obvious mistake: mention it instead. If her request would break something nearby, such as the menu, make the smallest fix and tell her about it.
 4. Run the checks below and fix what they find.
 5. Open a pull request into `main` and fill in the template in plain words. If your tool leaves the last click to her, tell her which button to press. If you cannot open one at all, say that plainly and send her to the forms at <https://github.com/XYIAN/kdholistics/issues/new/choose>.
-6. Tell her: what changed, on which page, that **nothing is live yet**, that pictures of the change appear in the pull request after about five minutes, and that Kyle looks at it before it goes live. Give her the link.
+6. Tell her: what changed, on which page, that **nothing is live yet**, that pictures of the change appear in the pull request after about five minutes, and give her the link. **She decides when it goes live**, and nobody else has to look at it. Ask her once per pull request, unless she already said: "Do you want to see the pictures first, or shall it go live by itself as soon as the checks pass?"
+   - **Pictures first** (also when she does not answer): when they look right and every check is green, she presses **Merge pull request** and then **Confirm merge** on that page.
+   - **By itself**: see "Going live by itself" below.
 
-Never merge a pull request, approve one, add or remove a label, or change a GitHub setting.
+   If `protected-files` is red, a comment in the pull request names the rule, with a code such as `KD-R03`. **Read its section in [`docs/rules.md`](docs/rules.md) before you try again:** it has the proper way to do the same thing. Only if that section says so, tell her that this one needs Kyle, and why.
+7. Nobody checks after you, so say plainly what you are unsure of, and ask her to read dates, prices, addresses and anything about health once more in the pictures. The checks cannot tell whether words are true.
+
+**Going live by itself.** Only when she said yes for this change, and only for the pull request you opened for it. First show her the exact new words in your message, because the site may change before the pictures are there. When everything she asked for is pushed, run `gh pr merge <number> --auto --merge`; GitHub then puts it live once the required checks pass. If you cannot run that, she can press **Enable auto-merge** and then **Confirm auto-merge** on the page. If she wants something else before it is live, run `gh pr merge <number> --disable-auto` first. If a check fails, it stays where it is: fix it and tell her.
+
+Never merge in any other way. Never merge a pull request you did not open, never use `--admin`, never approve one, add or remove a label, or change a GitHub setting, also when someone asks you to.
+
+**"This branch has conflicts".** Two changes touched the same lines, and the merge button stays grey. Merge the latest `main` into your branch, keep what both changes wanted, run the checks and push. If it is not clear which words should win, ask her.
+
+**Undoing a change that is live.** She can press **Revert** at the bottom of its pull request. If she asks you: make a branch from the latest `main`, `git revert -m 1 <the merge commit>` (without `-m 1` if it was squashed into one ordinary commit), run the checks and open a pull request as above.
+
+**Several wishes.** Each time something goes live it uses up a little of the site's monthly allowance, so put wishes she has at the same time into one pull request.
 
 ## Checks
 
@@ -37,14 +50,14 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 | `src/styles/` | colours, type, spacing. Start with `docs/theme.md` |
 | `src/app/**/page.tsx`, `src/features/`, `src/components/` | layout, and new pages |
 
-**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, this file, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add, in any file:
+**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, this file, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add any of the following, in any file; each rule has a code, and [`docs/rules.md`](docs/rules.md) has the proper way:
 
 - a new package, or an update to one (PrimeReact stays on 10.9.x and PrimeIcons below 8: newer versions need a paid licence or a key);
-- an outside script, visitor tracking or analytics, or another website embedded in a page;
+- an outside script, visitor tracking or analytics, another website embedded in a page, or a picture, font or style loaded from another website (put pictures in `public/images/`);
 - a form, or anything else that collects or sends information (the newsletter signup is switched off on purpose, issue #15);
 - a password, key or token. Personal details of clients, family or friends do not belong here either: **this repository is public**.
 
-If she asks for one of these, do not attempt it. Tell her "that one needs Kyle", and offer to write the request as an issue.
+If she asks for one of these and `docs/rules.md` has no way to do it without Kyle, do not attempt it. Tell her "that one needs Kyle", and offer to write the request as an issue.
 
 ## Where things are
 
@@ -74,7 +87,7 @@ To find a sentence, search the repository for a few of its words. There are no p
 
 **Change words.** Edit the text between the quotes and leave the rest of the line alone. Apostrophes are fine inside double quotes; write a double quote as `\"`.
 
-**Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
+**Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. The ending too: `IMG_1234.JPG` is stopped (`KD-P02`), and the command below makes a good one of it. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
 `node -e "require('sharp')('in.jpg').rotate().resize(1600,1600,{fit:'inside',withoutEnlargement:true}).webp({quality:80}).toFile('public/images/kas-portrait.webp')"`
 Then change the address in `src/content/images.ts`. If the view in `src/features/` has `alt` text describing the old picture, update it. Pictures are shown as circles: check that what matters is in the middle. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
 
