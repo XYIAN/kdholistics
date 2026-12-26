@@ -69,7 +69,7 @@ If she asks for one of these, do not attempt it. Tell her "that one needs Kyle",
 | Energy Work, Holistic Healing, Wellness Coaching | `src/content/services.ts` |
 | Both Moon Circles service pages | `src/content/moon-circles.ts` |
 | Credentials page | `src/content/credentials.ts` |
-| Contact page: words, booking calendar link, cards | `src/content/contact.ts` |
+| Contact page: words, booking calendar, row of links | `src/content/contact.ts` |
 | Get in Touch page (`/social`) | `src/content/social.ts` |
 | Links page heading; its list of links | `src/content/links.ts`; `src/constants/socialLinks.ts` |
 | Events; the heading above them | `src/constants/events.ts`; `src/content/events-page.ts` |
