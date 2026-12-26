@@ -1,3 +1,10 @@
+/** Everything that can be said. A fixed list, so that nothing a visitor typed gets in by accident. */
+type Happening = "calendar shown" | "calendar script missing" | "calendar gave up";
+interface Details {
+  height?: number;
+  heard?: boolean;
+}
+
 /** Switched on by hand in one's own browser, to look for a fault: docs/code-style.md. */
 const isOn = () => {
   try {
@@ -7,7 +14,7 @@ const isOn = () => {
   }
 };
 
-/** Says what happened, to whoever switched it on. Takes numbers and yes or no, never text: it could be a visitor's. */
-export function log(place: string, event: string, details: Record<string, number | boolean> = {}): void {
-  if (isOn()) console.info(`[${place}] ${event}`, details);
+/** Says what happened to whoever switched it on, and to nobody else. */
+export function log(happening: Happening, details: Details = {}): void {
+  if (isOn()) console.info(`[site] ${happening}`, details);
 }

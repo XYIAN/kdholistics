@@ -59,7 +59,7 @@ A shared part gets its words from the page that uses it: `<Section heading={...}
 localStorage.setItem("site-log", "on")
 ```
 
-For example `log("calendar gave up", { heard: false })`. The events and their details are a fixed list in that file, numbers and yes or no, so nothing a visitor typed can end up in it. It stays in that browser. Nothing on this site reports to anyone.
+For example `log("calendar gave up", { heard: false })`. The events and their details are a fixed list in that file, numbers and yes or no, so nothing a visitor typed ends up in it by accident. It stays in that browser. Nothing on this site reports to anyone.
 
 ## Who checks what
 
