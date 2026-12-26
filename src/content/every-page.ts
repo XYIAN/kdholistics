@@ -6,7 +6,6 @@ export const siteName = "Holistic Kas";
 export const siteLine = "Nurturing Mind, Body, and Spirit";
 
 export const controls = {
-  colors: "Colors",
   stopMotion: "Stop all motion",
   allowMotion: "Turn motion on",
   // Only heard by screen readers, for buttons that are just an icon.

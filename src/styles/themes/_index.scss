@@ -1,9 +1,5 @@
-@use "palettes/moonlit-dark";
-@use "palettes/moonlit-light";
-@use "palettes/honey-light";
-@use "palettes/honey-dark";
-@use "palettes/sage-light";
-@use "palettes/sage-dark";
+@use "palettes/linen-light";
+@use "palettes/linen-dark";
 
 @mixin colours($palette) {
   @each $name, $value in $palette {
@@ -16,7 +12,6 @@
   @include colours($palette);
   --if-dark: inline;
   --if-light: none;
-  --stars: 0.55;
 }
 
 @mixin light($palette) {
@@ -24,36 +19,25 @@
   @include colours($palette);
   --if-dark: none;
   --if-light: inline;
-  --stars: 0;
 }
 
-// What a visitor sees who has not picked a theme.
+// Until someone chooses, the site goes by the device.
 :root {
-  @include dark(moonlit-dark.$palette);
+  @include light(linen-light.$palette);
 }
 
-:root[data-theme="moonlit-dark"] {
-  @include dark(moonlit-dark.$palette);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark(linen-dark.$palette);
+  }
 }
 
-:root[data-theme="moonlit-light"] {
-  @include light(moonlit-light.$palette);
+:root[data-theme="linen-light"] {
+  @include light(linen-light.$palette);
 }
 
-:root[data-theme="honey-light"] {
-  @include light(honey-light.$palette);
-}
-
-:root[data-theme="honey-dark"] {
-  @include dark(honey-dark.$palette);
-}
-
-:root[data-theme="sage-light"] {
-  @include light(sage-light.$palette);
-}
-
-:root[data-theme="sage-dark"] {
-  @include dark(sage-dark.$palette);
+:root[data-theme="linen-dark"] {
+  @include dark(linen-dark.$palette);
 }
 
 .when-dark {

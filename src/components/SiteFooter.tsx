@@ -1,6 +1,5 @@
 import MenuLinks from "@/components/MenuLinks";
 import MotionButton from "@/components/MotionButton";
-import ThemePicker from "@/components/ThemePicker";
 import { siteLine, siteName } from "@/content/every-page";
 
 export default function SiteFooter() {
@@ -15,10 +14,7 @@ export default function SiteFooter() {
             <MenuLinks />
           </nav>
         </div>
-        <div className="choices">
-          <ThemePicker />
-          <MotionButton />
-        </div>
+        <MotionButton />
       </div>
     </footer>
   );

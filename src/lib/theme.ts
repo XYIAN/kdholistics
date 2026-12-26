@@ -7,10 +7,10 @@ const first = themes[0].id;
 /** Runs in <head>, before anything is painted, so a remembered theme never flashes another one. */
 export const themeScript = `try{var t=localStorage.getItem("${KEY}");if(${JSON.stringify(ids)}.indexOf(t)>=0)document.documentElement.dataset.theme=t}catch(e){}`;
 
-export const firstTheme = () => first;
-export const currentTheme = () => document.documentElement.dataset.theme ?? first;
+/** The chosen one, or else the one the device is set to, as in src/styles/themes/_index.scss. */
+const currentTheme = () => document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? first.replace(/light$/, "dark") : first);
 
-export function chooseTheme(id: string): void {
+function chooseTheme(id: string): void {
   document.documentElement.dataset.theme = id;
   try {
     localStorage.setItem(KEY, id);
@@ -45,11 +45,4 @@ export function followTheme(): () => void {
   // It may have changed after the script in <head> ran, and before anyone listened.
   follow();
   return () => removeEventListener("storage", otherTab);
-}
-
-/** Tells a control when the theme was changed by another one. */
-export function watchTheme(changed: () => void): () => void {
-  const observer = new MutationObserver(changed);
-  observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  return () => observer.disconnect();
 }

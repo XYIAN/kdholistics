@@ -44,7 +44,7 @@
 .site-name {
   margin-inline-end: auto;
   color: var(--text);
-  font: 600 1.5rem / 1.2 var(--font-heading);
+  font: 400 1.5rem / 1.2 var(--font-heading);
   text-decoration: none;
 }
 
@@ -53,7 +53,7 @@
   align-items: center;
   min-height: var(--control-size);
   color: var(--text-soft);
-  font-weight: 500;
+  font-weight: 400;
   text-decoration: none;
 
   &:hover {
@@ -116,7 +116,7 @@
     width: 100%;
     min-height: 3.5rem;
     border-bottom: 1px solid var(--edge);
-    font: 600 1.5rem / 1.2 var(--font-heading);
+    font: 400 1.5rem / 1.2 var(--font-heading);
   }
 }
 
