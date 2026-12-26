@@ -9,6 +9,7 @@ import { Card } from "primereact/card";
 // import MoonCirclesPreview from "@/features/home/MoonCirclesPreview";
 // import MoonCircleScrollPreview from "@/features/home/MoonCircleScrollPreview";
 import { homeCopy, homeServices } from "@/content/home";
+import { siteImages } from "@/content/images";
 import "@/styles/_homePage.scss";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -33,7 +34,7 @@ export default function Home() {
         >
           <div className="relative mb-8">
             <Image
-              src="/images/hk-icon.webp"
+              src={siteImages.logo}
               alt="Holistic Kas Icon"
               width={200}
               height={200}

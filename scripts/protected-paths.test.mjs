@@ -1,0 +1,48 @@
+// Run with: npm test
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { APPROVAL_LABEL, findProtectedChanges, isApproved, isProtected } from "./protected-paths.mjs";
+
+const file = (filename, added = "", extra = {}) => ({ filename, changes: 1, patch: `@@ -1 +1 @@\n+${added}`, ...extra });
+
+test("words, pictures, styles and pages are open", () => {
+  for (const f of ["src/content/home.ts", "src/constants/events.ts", "public/images/new.webp", "src/styles/theme.scss", "src/app/page.tsx", "src/app/services/sound-baths/page.tsx"]) assert.equal(isProtected(f), false, f);
+});
+
+test("packages, checks, settings, rules and unknown files are protected", () => {
+  for (const f of ["package.json", "package-lock.json", ".github/workflows/ci.yml", ".github/CODEOWNERS", "scripts/known-a11y.json", "netlify.toml", "next.config.js", "AGENTS.md", "docs/for-kas.md", "src/app/layout.tsx", "src/app/api/route.ts", "src/features/home/EmailSignup.tsx", ".env", "public/images/evil.svg", "public/_headers", "something-new"]) assert.equal(isProtected(f), true, f);
+});
+
+test("renaming a protected file into an open folder is still caught", () => {
+  assert.equal(findProtectedChanges([file("src/content/x.ts", "", { previous_filename: "netlify.toml" })]).length, 1);
+});
+
+test("a normal change passes", () => {
+  assert.deepEqual(findProtectedChanges([file("src/content/home.ts", 'title: "Fetch some calm (from the script of life)",'), file("src/app/page.tsx", 'import { motion } from "framer-motion";')]), []);
+});
+
+test("scripts, tracking, forms, embeds, keys and new packages are caught in open files", () => {
+  for (const line of ['<script src="https://x.example/a.js">', 'import Script from "next/script";', 'gtag("config")', "process.env.SECRET", '<iframe src="https://x.example">', 'await fetch("https://x.example")', "<form>", `const k = "${"ghp_" + "a".repeat(36)}"`, 'import x from "lodash";'])
+    assert.equal(findProtectedChanges([file("src/app/page.tsx", line)]).length > 0, true, line);
+});
+
+test("removing a risky line is fine, and a change too large to read is not", () => {
+  assert.deepEqual(findProtectedChanges([{ filename: "src/app/page.tsx", changes: 1, patch: "@@ -1 +0 @@\n-<iframe>" }]), []);
+  assert.equal(findProtectedChanges([{ filename: "src/content/home.ts", changes: 9000 }]).length, 1);
+});
+
+test("a new picture has no text to check and passes", () => {
+  assert.deepEqual(findProtectedChanges([{ filename: "public/images/a.webp", changes: 0 }]), []);
+});
+
+const labelled = (actor, at) => ({ event: "labeled", label: APPROVAL_LABEL, actor, at });
+const approved = (over) => isApproved({ labels: [APPROVAL_LABEL], owner: "XYIAN", pushedAt: "2026-01-01T10:00:00Z", events: [labelled("XYIAN", "2026-01-01T11:00:00Z")], ...over });
+
+test("the label counts only from the maintainer, after the latest push, and while it is on", () => {
+  assert.equal(approved({}), true);
+  assert.equal(approved({ events: [labelled("someone-else", "2026-01-01T11:00:00Z")] }), false);
+  assert.equal(approved({ events: [labelled("XYIAN", "2026-01-01T09:00:00Z")] }), false);
+  assert.equal(approved({ events: [labelled("XYIAN", "2026-01-01T11:00:00Z"), labelled("someone-else", "2026-01-01T12:00:00Z")] }), false);
+  assert.equal(approved({ labels: [] }), false);
+  assert.equal(approved({ pushedAt: undefined }), false);
+});

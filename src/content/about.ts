@@ -18,18 +18,18 @@ export const aboutSections = [
     title: "My Mission",
     content: "My mission is to empower others to embrace their authentic selves through holistic healing, education, and community.",
     icon: "pi pi-compass",
-    color: "#b08968",
+    color: "var(--color-primary-dark)",
   },
   {
     title: "Holistic Kas",
     content: "I created Holistic Kas as a safe and supportive space where individuals can grow spiritually and personally. With a passion for both modern medicine and ancient healing practices, I integrate my knowledge to guide you on a journey of wellness and self-discovery.",
     icon: "pi pi-globe",
-    color: "#8b5e34",
+    color: "var(--color-primary-text)",
   },
   {
     title: "Join Me",
     content: "Join me as we explore the transformative power of holistic health and learn to embrace the natural flow of life, healing, and spiritual growth.",
     icon: "pi pi-users",
-    color: "#6b4423",
+    color: "var(--color-primary-text-dark)",
   },
 ];

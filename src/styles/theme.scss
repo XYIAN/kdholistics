@@ -1,7 +1,9 @@
-// Theme variables
+// The look of the whole site: colours, type sizes, spacing, corners and shadows.
+// Change a value here and every place that uses it follows. What each name does: docs/theme.md
 :root {
-  // Colors
+  // Main palette, lightest to darkest
   --color-primary-light: #faf6f0;
+  --color-primary-soft: #f5e6d3;
   --color-primary-main: #d4a373;
   --color-primary-dark: #b08968;
   --color-primary-text: #8b5e34;
@@ -10,17 +12,27 @@
     --color-primary-text-dark
   ); // Using the same brown as header
 
+  // Cards
+  --color-card: #fff;
+  --color-card-tint: #fdf8f3;
+
   // Lavender accent used on the Moon Circle sections
   --color-accent: #cfa9ff;
   --color-accent-soft: #e0d0ff;
   --color-accent-mid: #d0b8ff;
   --color-accent-pale: #f3ecff;
   --color-accent-strong: #9b6dff;
+  --color-accent-deep: #6b4db3;
+
+  // Moon Circle event page, and the Moon Circle panel that is switched off on the home page
+  --color-moon-heading: #4a2b7a;
+  --gradient-moon-page: linear-gradient(135deg, #f3e9ff 0%, #e6e0ff 100%);
+  --gradient-moon-panel: linear-gradient(135deg, #f8f4ff 0%, #eee6ff 100%);
 
   // Gradients
-  --gradient-primary: linear-gradient(135deg, #faf6f0 0%, #f5e6d3 100%);
-  --gradient-card: linear-gradient(135deg, #fff 0%, #fdf8f3 100%);
-  --gradient-button: linear-gradient(135deg, #d4a373 0%, #b08968 100%);
+  --gradient-primary: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary-soft) 100%);
+  --gradient-card: linear-gradient(135deg, var(--color-card) 0%, var(--color-card-tint) 100%);
+  --gradient-button: linear-gradient(135deg, var(--color-primary-main) 0%, var(--color-primary-dark) 100%);
 
   // Effects
   --color-sparkle-light: rgba(212, 163, 115, 0.2);

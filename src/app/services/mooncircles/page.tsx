@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { Button } from "primereact/button";
 import { useRouter } from "next/navigation";
-import { Image } from "primereact/image";
 
 export default function MoonCirclesPage() {
   const router = useRouter();
@@ -27,21 +26,6 @@ export default function MoonCirclesPage() {
       </motion.div>
 
       <div className="service-details-content">
-        <motion.div
-          className="service-image-container"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <Image
-            src="/images/moon-circle.jpg"
-            alt="Moon Circle Gathering"
-            width="100%"
-            height="400"
-            className="service-image"
-          />
-        </motion.div>
-
         <motion.div
           className="service-description"
           initial={{ opacity: 0, y: 20 }}

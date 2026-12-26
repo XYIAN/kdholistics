@@ -1,0 +1,59 @@
+# Runs beside CI on every pull request, always from the copy of this file on main, so a pull request
+# cannot change it. That is also why it may write (a check result, a comment, pictures) while the
+# workflows that run a pull request's own code may only read. It never runs code from a pull request.
+name: PR helper
+
+on:
+  workflow_run:
+    workflows: [CI, Label changed]
+    types: [requested, completed]
+
+permissions: {}
+
+jobs:
+  protected-files:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.action == 'requested'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      actions: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Check for protected files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: node scripts/guard-pr.mjs "$GITHUB_REPOSITORY" "$SHA" "$HEAD_OWNER" "$HEAD_BRANCH"
+
+  show-pictures:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' && github.event.action == 'completed'
+      && github.event.workflow_run.name == 'CI'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # pushes the pictures to a pr-pictures/<number> branch
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Show the changed pages in the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: node scripts/post-pictures.mjs "$GITHUB_REPOSITORY" "$RUN_ID" "$SHA" "$HEAD_OWNER" "$HEAD_BRANCH"

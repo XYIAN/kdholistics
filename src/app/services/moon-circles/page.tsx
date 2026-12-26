@@ -6,6 +6,7 @@ import { Button } from "primereact/button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { moonCircles } from "@/content/moon-circles";
+import { siteImages } from "@/content/images";
 import "@/styles/_servicePage.scss";
 
 const content = moonCircles;
@@ -17,7 +18,7 @@ export default function MoonCirclesPage() {
     <main className="service-page">
       <div className="bg-overlay"></div>
       <Image
-        src="/images/star-bg1.jpg"
+        src={siteImages.nightSky}
         alt="Moon Circles Background"
         fill
         className="background-image"

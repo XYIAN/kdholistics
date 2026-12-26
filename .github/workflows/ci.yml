@@ -12,6 +12,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Only the checks use these; the site itself does not, so they are not in package.json.
+  BROWSER_TOOLS: playwright@1.66.1 @axe-core/playwright@4.14.1 pixelmatch@8.0.0 pngjs@7.0.0
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -35,8 +39,8 @@ jobs:
           path: out
           retention-days: 3
 
-  screenshots:
-    # Pictures of every page, so a change can be reviewed without a Netlify deploy preview.
+  accessibility:
+    # Fails only when a change makes something worse than scripts/known-a11y.json records.
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -49,11 +53,46 @@ jobs:
         with:
           name: site
           path: out
-      - run: npm install --no-save --no-package-lock playwright
+      - run: npm install --no-save --no-package-lock $BROWSER_TOOLS
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/screenshots.mjs screenshots
+      - run: node scripts/check-a11y.mjs
+
+  screenshots:
+    # Pictures of every page, plus before/after pairs of the ones that changed, so a change can be
+    # reviewed without a Netlify deploy preview. pr-helper.yml shows the pairs in the pull request.
+    needs: verify
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before-site
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: out
+      - name: Build the site as it is now
+        working-directory: before-site
+        run: npm ci && npm run build
+      - run: npm install --no-save --no-package-lock $BROWSER_TOOLS
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/screenshots.mjs pictures/before before-site/out
+      - run: node scripts/screenshots.mjs pictures/after out
+      - run: node scripts/compare-pictures.mjs pictures/before pictures/after pictures/changed
       - uses: actions/upload-artifact@v7
         with:
           name: page-screenshots
-          path: screenshots
+          path: pictures/after
+          retention-days: 14
+      - uses: actions/upload-artifact@v7
+        with:
+          name: changed-pictures
+          path: pictures/changed
           retention-days: 14
