@@ -1,0 +1,45 @@
+.photo-top {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: min(100% - 2 * var(--page-edge), var(--page-width));
+  height: clamp(26rem, 78vh, 46rem);
+  height: clamp(26rem, 78svh, 46rem);
+  margin: var(--space-1) auto var(--space-5);
+  overflow: hidden;
+
+  // What has to stay in view when the photo is cut to fit: the face.
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 56% 30%;
+  }
+
+  // The words stand on a shade that runs out above them. scripts/theme.test.mjs checks that it is dark enough.
+  .words {
+    position: relative;
+    width: 100%;
+    padding: 8rem var(--page-edge) var(--space-4);
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--photo-shade) 82%, transparent),
+      color-mix(in srgb, var(--photo-shade) 64%, transparent) calc(100% - 7rem),
+      transparent
+    );
+  }
+
+  h1 {
+    max-width: 15em;
+    color: var(--on-photo);
+    font-size: clamp(2.375rem, 1.5rem + 3.6vw, 4.25rem);
+  }
+
+  @media (min-width: 48rem) {
+    .words {
+      padding-inline: var(--space-4);
+    }
+  }
+}

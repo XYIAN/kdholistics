@@ -6,6 +6,11 @@ export const servicesOverview = {
   title: "Our Services",
   tagline: "Discover our range of holistic wellness services",
   learnMore: "Learn More",
+  /** Pages that are not in the menu. */
+  more: [
+    { label: "Events", path: "/events" },
+    { label: "Credentials", path: "/credentials" },
+  ],
   /** The cards, in this order. */
   services: [olderMoonCircles, energyWork, holisticHealing, wellnessCoaching],
 };

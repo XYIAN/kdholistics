@@ -21,6 +21,11 @@ body {
   font: var(--text-body) / 1.6 var(--font);
 }
 
+// While the menu fills the screen.
+.menu-open {
+  overflow: hidden;
+}
+
 main {
   flex: 1;
 

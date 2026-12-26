@@ -2,7 +2,7 @@
 // The entries of the menu are in menu.ts.
 
 export const siteName = "Holistic Kas";
-/** Under the title of the home page, in the menu on phones, and in the footer. */
+/** In the footer. */
 export const siteLine = "Nurturing Mind, Body, and Spirit";
 
 export const controls = {
@@ -11,8 +11,7 @@ export const controls = {
   // Only heard by screen readers, for buttons that are just an icon.
   toLight: "Switch to light colors",
   toDark: "Switch to dark colors",
-  openMenu: "Open menu",
-  closeMenu: "Close menu",
+  menu: "Menu",
 };
 
 export const notFoundCopy = {

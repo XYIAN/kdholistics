@@ -1,11 +1,10 @@
-// The menu at the top of every page, in the slide-out menu on phones, and in the footer.
+// `menuItems`: the menu at the top of every page, and behind the two lines on phones. Short on purpose.
+// `footerItems`: the end of every page, which also leads to what is not in the menu.
 // `label` is the word people see; `path` is the page's address and must start with "/".
-// There is room for seven short entries. Phones and tablets show a menu button instead.
 
 export const menuItems = [
   { label: "About", path: "/about" },
-  { label: "Services", path: "/services" },
-  { label: "Events", path: "/events" },
-  { label: "Credentials", path: "/credentials" },
-  { label: "Contact Kas", path: "/contact" },
+  { label: "Contact", path: "/contact" },
 ];
+
+export const footerItems = [...menuItems, { label: "Services", path: "/services" }];

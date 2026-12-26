@@ -1,3 +1,4 @@
+import ButtonLink from "@/components/ButtonLink";
 import Card, { Cards } from "@/components/Card";
 import PageTop from "@/components/PageTop";
 import Section from "@/components/Section";
@@ -13,6 +14,11 @@ export default function ServicesOverviewPage() {
             <Card key={slug} level={2} title={title} text={onServices ?? tagline} icon={icon} href={`/services/${slug}`} action={servicesOverview.learnMore} />
           ))}
         </Cards>
+        <div className="with-button side-by-side-buttons">
+          {servicesOverview.more.map(({ label, path }) => (
+            <ButtonLink key={path} quiet label={label} href={path} />
+          ))}
+        </div>
       </Section>
     </>
   );

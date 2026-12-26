@@ -1,14 +1,13 @@
 // Text for the home page. Layout lives in src/features/home/HomePage.tsx.
 // The words of the services are in services.ts and moon-circles.ts.
-import { siteLine, siteName } from "@/content/every-page";
 import { moonCircles } from "@/content/moon-circles";
 import { energyWork, holisticHealing, wellnessCoaching } from "@/content/services";
 
 export const homeCopy = {
-  title: siteName,
-  line1: "Holistic Health & Wellness",
-  line2: siteLine,
-  heroButton: "Schedule a Session",
+  /** On the photo. */
+  title: "Reconnect With the Wisdom Within You.",
+  /** The name of the page in search results and on the browser's tab. */
+  pageName: "Holistic Health & Wellness",
   servicesHeading: "Our Services",
   learnMore: "Learn More",
   aboutHeading: "About Us",

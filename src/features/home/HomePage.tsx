@@ -1,16 +1,14 @@
 import ButtonLink from "@/components/ButtonLink";
 import Card, { Cards } from "@/components/Card";
-import PageTop from "@/components/PageTop";
 import Section from "@/components/Section";
 import { homeCopy, homeServices } from "@/content/home";
 import { siteImages } from "@/content/images";
+import PhotoTop from "./PhotoTop";
 
 export default function HomePage() {
   return (
     <>
-      <PageTop title={homeCopy.title} lead={[homeCopy.line1, homeCopy.line2]} picture={siteImages.logo}>
-        <ButtonLink label={homeCopy.heroButton} icon="pi pi-calendar-plus" href="/contact" />
-      </PageTop>
+      <PhotoTop title={homeCopy.title} photo={siteImages.home} />
 
       <Section heading={homeCopy.servicesHeading}>
         <Cards layout="fours">

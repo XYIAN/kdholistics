@@ -1,72 +1,66 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MenuLinks from "@/components/MenuLinks";
 import ThemeButton from "@/components/ThemeButton";
-import { controls, siteLine, siteName } from "@/content/every-page";
+import { controls, siteName } from "@/content/every-page";
+import { menuItems } from "@/content/menu";
 
 export default function SiteHeader() {
-  // The browser's own dialog keeps the focus inside, closes on Escape and gives the focus back.
-  const menu = useRef<HTMLDialogElement>(null);
-  const closeMenu = () => menu.current?.open && menu.current.close();
-
-  // Browsers from before 2022 have no such dialog. They go to the same menu at the end of the page.
-  const openMenu = () => {
-    if (typeof menu.current?.showModal === "function") menu.current.showModal();
-    else document.getElementById("footer-menu")?.scrollIntoView();
-  };
-
-  // The browser's Back button changes the page without a click in the menu.
   const pathname = usePathname();
-  useEffect(() => {
-    if (menu.current?.open) menu.current.close();
-  }, [pathname]);
+  // The page the menu was opened on. On any other page it is closed, also after the browser's Back button.
+  const [openOn, setOpenOn] = useState<string>();
+  const open = openOn === pathname;
+  const close = () => setOpenOn(undefined);
+  const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLElement>(null);
 
-  // A tablet turned on its side can become wide enough for the full menu.
   useEffect(() => {
-    const wide = matchMedia("(min-width: 60rem)");
-    const onWide = () => wide.matches && menu.current?.open && menu.current.close();
-    wide.addEventListener("change", onWide);
-    return () => wide.removeEventListener("change", onWide);
-  }, []);
+    if (!open) return;
+    // The page behind the menu cannot be scrolled, read out or reached with the keyboard.
+    const behind = document.querySelectorAll<HTMLElement>(".skip-link, main, .site-footer");
+    behind.forEach((part) => (part.inert = true));
+    document.documentElement.classList.add("menu-open");
+    menu.current?.querySelector("a")?.focus();
+
+    const onKey = ({ key }: KeyboardEvent) => {
+      if (key !== "Escape") return;
+      close();
+      button.current?.focus();
+    };
+    // A tablet turned on its side can become wide enough for the menu in the header.
+    const wide = matchMedia("(min-width: 50rem)");
+    addEventListener("keydown", onKey);
+    wide.addEventListener("change", close);
+    return () => {
+      behind.forEach((part) => (part.inert = false));
+      document.documentElement.classList.remove("menu-open");
+      removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", close);
+    };
+  }, [open]);
 
   return (
     <header className="site-header">
       <div className="inside">
-        <Link href="/" className="site-name">
+        <Link href="/" className="site-name" onClick={close}>
           {siteName}
         </Link>
         <nav className="wide-menu" aria-label="Main">
-          <MenuLinks />
+          <MenuLinks items={menuItems} />
         </nav>
         <ThemeButton />
-        <button type="button" className="button-icon menu-button needs-script" aria-haspopup="dialog" onClick={openMenu}>
-          <i className="pi pi-bars" aria-hidden="true" />
-          <span className="only-heard">{controls.openMenu}</span>
+        <button ref={button} type="button" className="menu-button needs-script" aria-expanded={open} aria-controls="menu" onClick={() => setOpenOn(open ? undefined : pathname)}>
+          <span className="line" />
+          <span className="line" />
+          <span className="only-heard">{controls.menu}</span>
         </button>
       </div>
-
-      {/* A click on the dialog itself, not on what is in it, is a click on the backdrop. Keys have Escape and the Close button. */}
-      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
-      <dialog ref={menu} className="sheet" aria-label="Menu" onClick={(event) => event.target === event.currentTarget && closeMenu()}>
-        <div>
-          <div className="sheet-top">
-            <Link href="/" className="site-name" onClick={closeMenu}>
-              {siteName}
-            </Link>
-            <button type="button" className="button-icon" onClick={closeMenu}>
-              <i className="pi pi-times" aria-hidden="true" />
-              <span className="only-heard">{controls.closeMenu}</span>
-            </button>
-          </div>
-          <p>{siteLine}</p>
-          <nav aria-label="Menu">
-            <MenuLinks onFollow={closeMenu} />
-          </nav>
-        </div>
-      </dialog>
+      <nav ref={menu} id="menu" className={`full-menu ${open ? "is-open" : ""}`} aria-label="Menu">
+        <MenuLinks items={menuItems} onFollow={close} />
+      </nav>
     </header>
   );
 }
