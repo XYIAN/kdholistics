@@ -9,7 +9,7 @@ const reduced = "(prefers-reduced-motion: reduce)";
 export const motionScript = `(function(){var m;try{m=localStorage.getItem("${KEY}")}catch(e){}document.documentElement.dataset.motion=m==="still"||m==="full"?m:matchMedia("${reduced}").matches?"still":"full"})()`;
 
 /** Ask this before a script moves anything. */
-export const motionAllowed = () => document.documentElement.dataset.motion === "full";
+const motionAllowed = () => document.documentElement.dataset.motion === "full";
 
 export function toggleMotion(): void {
   const next = motionAllowed() ? "still" : "full";
