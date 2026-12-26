@@ -1,6 +1,6 @@
 # Rules for AI assistants (Claude, ChatGPT, Codex, Copilot, Cursor)
 
-This is the website of Holistic Kas, <https://holistickas.com>. The person asking you is probably the owner. She decides how the site looks and what it says, and she is **not a developer**. Do the technical part yourself and talk to her in plain words: say "your change is ready to look at", not "I pushed a commit". Never ask her to run a command, edit a file or read an error message.
+This is the website of HolisticKas, <https://holistickas.com>. The person asking you is probably the owner. She decides how the site looks and what it says, and she is **not a developer**. Do the technical part yourself and talk to her in plain words: say "your change is ready to look at", not "I pushed a commit". Never ask her to run a command, edit a file or read an error message.
 
 ## Every change goes like this
 
@@ -102,7 +102,7 @@ More in [`docs/security.md`](docs/security.md).
 | Links page: words, which links | `src/content/links.ts` |
 | Events, and the words around them | `src/content/events.ts` |
 | Menu, on computers and phones | `src/content/menu.ts` |
-| The name of the site, the line in the footer, the words on buttons every page has, the "not found" page | `src/content/every-page.ts` |
+| The name of the site, the words on buttons every page has, the "not found" page | `src/content/every-page.ts` |
 | Which pictures are used, and what they show for people who cannot see them | `src/content/images.ts` |
 | Colours | the palettes in `src/styles/themes/palettes/`; `docs/theme.md` says how |
 | Type sizes, spacing, corners | `src/styles/base/_tokens.scss` |
@@ -120,7 +120,7 @@ Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `ad
 
 **Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. The ending too: `IMG_1234.JPG` is stopped (`KD-P02`), and the command below makes a good one of it. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
 `node -e "require('sharp')('in.jpg').rotate().resize(1600,1600,{fit:'inside',withoutEnlargement:true}).webp({quality:80}).toFile('public/images/kas-portrait.webp')"`
-Then change the address in `src/content/images.ts`, and `alt` beside it if it describes the old picture. Pictures are shown as circles: check that what matters is in the middle. Only the photo on the home page is not; it has two cuts, `wide` (1600 pixels) and `tall` (900, for phones), and the title covers its lower third, so keep the face above that. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
+Then change the address in `src/content/images.ts`, and `alt` beside it if it describes the old picture. Pictures on the older pages are shown as circles: check that what matters is in the middle. On the home page the photos are whole: the row above her Instagram button takes upright ones (640 by 800 pixels), and the large one at the top has two cuts, `wide` (1600 pixels) and `tall` (900, for phones), and the title covers its lower third, so keep the face above that. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
 
 **Add an event.** Copy a whole `{ ... },` entry in `src/content/events.ts` and fill in her title, date, time and description. Write the date as year-month-day, `"2027-01-03"`; the page shows "January 3rd, 2027". For more than one day, add `lastDay: "2027-01-05"`. The button goes to the Contact page; add `link` only if she gives another address. The page puts events in order by itself, soonest first, and moves an event to "Past events" the day after. Remove one only if she asks.
 

@@ -70,7 +70,7 @@ Parts of a page rise into place as they are scrolled to. This is in the styleshe
 
 ## Pictures
 
-[`src/content/images.ts`](../src/content/images.ts) says which pictures are used. They are shown as circles, so what matters has to be in the middle. The photo on the home page is the exception: two cuts, one for computers and one for phones, with the title over the lower third. Files go in `public/images/`: JPEG, PNG, WebP or AVIF, under 500 KB (under 300 KB is better). The moon on the Moon Circles pages is drawn by the stylesheet in the colours of the theme.
+[`src/content/images.ts`](../src/content/images.ts) says which pictures are used. On the older pages they are shown as circles, so what matters has to be in the middle. The photo on the home page is the exception: two cuts, one for computers and one for phones, with the title over the lower third. Files go in `public/images/`: JPEG, PNG, WebP or AVIF, under 500 KB (under 300 KB is better). The moon on the Moon Circles pages is drawn by the stylesheet in the colours of the theme.
 
 ## What the tests check
 

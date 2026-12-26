@@ -88,3 +88,19 @@ test("every reading has a price, a photo with words for it, and a place where it
     ...slugs.filter((slug, i) => slugs.indexOf(slug) !== i || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)).map((slug) => `src/content/readings.ts: the slug "${slug}" must be small letters, numbers and dashes, and not be used twice.`),
   ]);
 });
+
+test("every photo on the home page says what is in it, and none is there twice", () => {
+  const { siteImages } = content.find(([file]) => file === "src/content/images.ts")[1];
+  const { readings } = content.find(([file]) => file === "src/content/readings.ts")[1];
+  const photos = [siteImages.heart, ...(siteImages.social ?? []), ...readings.map(({ photo }) => photo)].filter(Boolean);
+  assert.equal(photos.length, 7, "src/content/images.ts: one photo for \"heart\", three for \"social\"");
+  none([
+    ...photos.filter(({ alt }) => alt.length < 10).map(({ src }) => `${src}: "alt" must say what is in the photo, for people who cannot see it.`),
+    ...photos.filter(({ src }, i) => photos.findIndex((other) => other.src === src) !== i).map(({ src }) => `${src} is on the home page twice.`),
+  ]);
+});
+
+test("the end of every page leads to her Instagram", () => {
+  const { channels } = content.find(([file]) => file === "src/content/contact-details.ts")[1];
+  assert.ok(footerItems.some(({ path }) => path === channels.instagram.link), "src/content/menu.ts: footerItems has no Instagram");
+});
