@@ -98,16 +98,13 @@
   }
 }
 
-// No picture file: it takes the colours of the theme. Light from the upper left, a soft shadow on the other side.
+// No picture file: a crescent in the colours of the theme, with the rest of the moon just visible beside it.
 .drawn-moon {
-  --mark: color-mix(in srgb, var(--glow) 82%, var(--text-soft));
   position: relative;
   width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 36% 32%, transparent 52%, color-mix(in srgb, var(--on-accent) 62%, transparent) 100%),
-    radial-gradient(ellipse 13% 11% at 62% 30%, var(--mark) 55%, transparent), radial-gradient(ellipse 19% 16% at 38% 60%, var(--mark) 50%, transparent),
-    radial-gradient(ellipse 9% 9% at 66% 62%, var(--mark) 50%, transparent), radial-gradient(ellipse 11% 8% at 30% 32%, var(--mark) 45%, transparent),
-    radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--glow) 30%, white), var(--glow) 85%);
+    radial-gradient(ellipse 45% 45% at 62% 43%, color-mix(in srgb, var(--glow) 16%, var(--page)) 97.5%, transparent 100%),
+    radial-gradient(circle at 20% 70%, color-mix(in srgb, var(--glow) 35%, white), var(--glow) 75%);
 }
