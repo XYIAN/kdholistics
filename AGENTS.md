@@ -89,7 +89,7 @@ More in [`docs/security.md`](docs/security.md).
 
 | To change | Edit |
 |---|---|
-| Home page words and buttons; which services it shows | `src/content/home.ts` |
+| Home page words and buttons | `src/content/home.ts` |
 | About page | `src/content/about.ts` |
 | Numerology readings: prices, words, what each includes, where the button leads; the page and its card | `src/content/readings.ts` |
 | Services list page: its words; which services it shows | `src/content/services-overview.ts` |
@@ -135,17 +135,19 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 **Change the menu.** `src/content/menu.ts`. `menuItems` is the menu, `footerItems` the end of every page, which also leads to what is not in the menu. The menu is short on purpose, like on her own site; up to five short entries fit. Phones show a button with two lines instead, which turn into an X.
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
-1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. `slug` becomes its address, `/services/<slug>`: small letters, numbers and dashes. Leave out `ctaHeading` and `ctaText` if she gave none, and `onHome` or `onServices` if she gave no sentence for that card: it then shows the line under the title. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file.
+1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. `slug` becomes its address, `/services/<slug>`: small letters, numbers and dashes. Leave out `ctaHeading` and `ctaText` if she gave none, and `onServices` if she gave no sentence for that card: it then shows the line under the title. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file.
 2. Add the new name to `servicePages` at the end of that file. That makes the page. There is no page file to write.
-3. Link to it, or nobody will find it: add the name to `services` in `src/content/services-overview.ts` and, if she wants, to `homeServices` in `src/content/home.ts`, or add an entry to the menu. Put it last unless she says otherwise. Ask her which if she did not say. `npm test` fails when nothing leads to it.
+3. Link to it, or nobody will find it: add the name to `services` in `src/content/services-overview.ts`, or add an entry to `footerItems` or `menuItems` in `src/content/menu.ts`. Put it last unless she says otherwise. Ask her which if she did not say. `npm test` fails when nothing leads to it.
 4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
 5. Never invent services, credentials, health claims or prices.
+
+**Change or add a reading.** One block in `src/content/readings.ts` makes the card on the home page and the page `/readings/<slug>`. A new one needs its own product in her Squarespace shop first, because the button leads there, and a photo.
 
 **Remove a page.** You can take its cards and its menu entry away alone. Tell her that the page is then out of sight, but still there for anyone who has its address or finds it in a search. Removing it for good needs Kyle, because `check-site.mjs` has a list of the pages that must exist: offer to write that as an issue.
 
 ## Traps
 
-- `/services/moon-circles` (linked from Home) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
+- `/services/moon-circles` (no page leads to it at the moment) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
 - `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp` and `hk-bg-lg2.webp` are the originals of pictures in use or used before; keep them all.
 - `npm test` reads everything in `src/content/` and says in plain words what is wrong: an empty text, a link that is none, a made-up number, a date that does not exist, a service without a card.
 - All pages share the same parts, so a change to a card or a button shows everywhere. Look at the pictures of all pages, not only yours.

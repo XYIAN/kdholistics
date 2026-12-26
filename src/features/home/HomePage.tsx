@@ -1,21 +1,18 @@
 import ButtonLink from "@/components/ButtonLink";
-import Card, { Cards } from "@/components/Card";
 import Section from "@/components/Section";
-import { homeCopy, homeServices } from "@/content/home";
+import { homeCopy } from "@/content/home";
 import { siteImages } from "@/content/images";
+import { readingsCopy } from "@/content/readings";
 import PhotoTop from "./PhotoTop";
+import ReadingCards from "./ReadingCards";
 
 export default function HomePage() {
   return (
     <>
       <PhotoTop title={homeCopy.title} photo={siteImages.home} />
 
-      <Section heading={homeCopy.servicesHeading}>
-        <Cards layout="fours">
-          {homeServices.map(({ slug, title, tagline, onHome, icon }) => (
-            <Card key={slug} title={title} text={onHome ?? tagline} icon={icon} href={`/services/${slug}`} action={homeCopy.learnMore} />
-          ))}
-        </Cards>
+      <Section id="readings" centred heading={readingsCopy.heading} text={readingsCopy.text}>
+        <ReadingCards />
       </Section>
 
       <Section band sideBySide heading={homeCopy.aboutHeading} text={homeCopy.aboutText}>

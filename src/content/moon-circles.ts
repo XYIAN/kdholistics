@@ -5,7 +5,6 @@ import type { ServiceContent } from "@/content/services";
 export const moonCircles: ServiceContent = {
   slug: "moon-circles",
   icon: "pi pi-moon",
-  onHome: "Sacred gatherings for spiritual growth and connection",
   picture: "moon",
   title: "Moon Circles",
   tagline: "Connect with lunar wisdom and community in sacred gathering spaces",
