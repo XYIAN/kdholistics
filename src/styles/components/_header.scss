@@ -81,11 +81,17 @@
   height: 100dvh;
   max-height: none;
   margin: 0 0 0 auto;
-  padding: 0.875rem var(--page-edge) var(--space-4);
+  padding: 0;
   border: 0;
   border-left: 1px solid var(--edge);
   background: var(--page);
   color: var(--text);
+
+  // Fills the panel, so that a tap outside this box is always a tap beside the menu.
+  > div {
+    min-height: 100%;
+    padding: 0.875rem var(--page-edge) var(--space-4);
+  }
 
   &[open] {
     animation: slide-in 260ms ease-out;

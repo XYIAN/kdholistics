@@ -44,7 +44,7 @@ export const energyWork: ServiceContent = {
   ],
   ctaHeading: "Experience Energy Healing",
   ctaText:
-    "Ready to restore your energy balance? Schedule a session to begin your healing journey.",
+    "Ready to restore your energy balance? Book a session to begin your healing journey.",
   ctaButton: "Schedule a Session",
 };
 

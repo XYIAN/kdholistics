@@ -17,6 +17,11 @@ test("renaming a protected file into an open folder is still caught", () => {
   assert.equal(findProtectedChanges([file("src/content/x.ts", "", { previous_filename: "netlify.toml" })]).length, 1);
 });
 
+test("a palette is open, the choice of the first theme is not", () => {
+  assert.equal(findProtectedChanges([file("src/styles/themes/palettes/_sage-light.scss", "x")]).length, 0);
+  assert.equal(findProtectedChanges([file("src/styles/themes/_index.scss", "x")]).length, 1);
+});
+
 test("a normal change passes", () => {
   assert.deepEqual(findProtectedChanges([file("src/content/home.ts", 'title: "Fetch some calm (from the script of life)",'), file("src/app/page.tsx", 'import { Button } from "primereact/button";')]), []);
 });
