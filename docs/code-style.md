@@ -51,7 +51,7 @@ A shared part gets its words from the page that uses it: `<Section heading={...}
 
 **While building,** a check says which file, which entry, and what to do: `src/content/events.ts: "New Year Circle" has the date "2027-13-01". Write it as year-month-day, like "2027-01-03".` A message that only says what is wrong is not finished.
 
-**In a visitor's browser,** the page helps itself and tells the visitor what they can do. The booking calendar shows a sentence and a button when it cannot load.
+**In a visitor's browser,** the page helps itself and tells the visitor what they can do. A page that breaks says so and offers to try again (`src/app/error.tsx`).
 
 **To find out why,** there is `log` in `src/lib/log.ts`. It is silent for visitors. Whoever looks for a fault switches it on in their own browser, types this in its console and loads the page again:
 
@@ -59,7 +59,7 @@ A shared part gets its words from the page that uses it: `<Section heading={...}
 localStorage.setItem("site-log", "on")
 ```
 
-For example `log("calendar gave up", { heard: false })`. The events and their details are a fixed list in that file, numbers and yes or no, so nothing a visitor typed ends up in it by accident. It stays in that browser. Nothing on this site reports to anyone.
+For example `log("page broke", { path: "/about/" })`. The events and their details are a fixed list in that file: numbers, yes or no, and the address of the page, so nothing a visitor typed ends up in it by accident. It stays in that browser. Nothing on this site reports to anyone.
 
 ## Who checks what
 
