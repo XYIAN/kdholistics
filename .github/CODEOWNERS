@@ -7,6 +7,8 @@
 /.github/ @XYIAN
 /scripts/ @XYIAN
 /docs/ @XYIAN
+/.claude/ @XYIAN
+/src/themes.ts @XYIAN
 /AGENTS.md @XYIAN
 /CLAUDE.md @XYIAN
 /package.json @XYIAN

@@ -21,7 +21,7 @@ npm run lint         # no errors
 npm run typecheck
 npm run build        # an "Invalid media query" warning is known
 npm test
-node scripts/check-site.mjs   # dead links, missing or oversized pictures, missing pages
+node scripts/check-site.mjs   # dead links, missing or oversized pictures, missing or heavy pages
 ```
 
 The site is built with Node 26 (`nvm install 26`; 24 also works). If you cannot run commands, open the pull request anyway and say so in it: GitHub runs the same checks, plus an accessibility check and pictures of every page. You do not need to run those two yourself, but after a change to styles look at the pictures in the pull request, or tell her what to look for in them.
@@ -72,6 +72,8 @@ To find a sentence, search the repository for a few of its words. There are no p
 
 ## Recipes
 
+Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `add-page`, `add-event` and `what-is-allowed`.
+
 **Change words.** Edit the text between the quotes and leave the rest of the line alone. Apostrophes are fine inside double quotes; write a double quote as `\"`.
 
 **Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
@@ -94,10 +96,9 @@ Then change the address in `src/content/images.ts`. If the view in `src/features
 ## Traps
 
 - `/services/moon-circles` (linked from Home) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
-- `src/features/home/EmailSignup.tsx` is switched off and not shown anywhere (issue #15). `public/images/2.png` and `3.png` are Holistic Kas logos no page uses; keep them.
+- `src/features/home/EmailSignup.tsx` is switched off and not shown anywhere (issue #15). `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp` and `hk-bg-lg2.webp` are the originals of pictures in use or used before; keep them all.
 - All pages share the same parts, so a change to a card or a button shows everywhere. Look at the pictures of all pages, not only yours.
 - A colour written anywhere but in a palette fails `npm test`. So does `var()` inside `@media (...)`, where it never works.
-- `public/images/hk-bg-lg2.webp` is the background of the first version of the site. No page uses it now; keep it.
 - Every page needs its title, description and main heading in the built HTML, or `check-site.mjs` fails: search engines read that, not the finished page.
 - Anything that goes somewhere is a link: use `ButtonLink`, or a `Card` with `href`, from `src/components/`, never a button or a box with a click handler. The accessibility check finds a box that only a mouse can press.
 - Letter case matters in addresses: a link is `/events/moonCircles`, like its folder. Only the address in its `page.tsx` is in lower case, because the live site sends visitors on to that.

@@ -47,6 +47,8 @@ Then open <http://localhost:3000>.
 | `npm run build` | Static export to `out/` |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generates Next types, then `tsc --noEmit` |
+| `npm test` | Tests of the checks, and the contrast of every theme |
+| `node scripts/check-site.mjs` | After a build: dead links, pictures, page titles and page weight |
 
 No environment variables are needed.
 
@@ -76,7 +78,7 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and
 ## Changing the site
 
 - For the owner: [`docs/for-kas.md`](docs/for-kas.md)
-- For AI assistants: [`AGENTS.md`](AGENTS.md)
+- For AI assistants: [`AGENTS.md`](AGENTS.md), and skills for Claude Code in [`.claude/skills`](.claude/skills)
 - Colours, type and pictures: [`docs/theme.md`](docs/theme.md)
 - How changes are proposed, checked and approved: [`docs/collaboration.md`](docs/collaboration.md)
 
