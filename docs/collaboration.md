@@ -1,6 +1,6 @@
 # How Kas and Kyle work on this site together
 
-Kas decides how the site looks and what it says. Kyle hosts it and keeps the code sound. She works through an AI assistant and never needs to see code; he looks at a small, already-checked proposal and says yes. This page is the design and the reasons. Her guide is [for-kas.md](for-kas.md); the assistants' rules are [`AGENTS.md`](../AGENTS.md).
+Kas decides how the site looks and what it says. Kyle hosts it and keeps the code sound. She works through an AI assistant, never needs to see code, and puts her own changes live. He is asked only when a change touches how the site is built, checked or hosted. This page is the design and the reasons. Her guide is [for-kas.md](for-kas.md); the assistants' rules are [`AGENTS.md`](../AGENTS.md).
 
 Product facts were checked against the vendors' documentation on 2026-12-23. They change often.
 
@@ -10,7 +10,7 @@ Product facts were checked against the vendors' documentation on 2026-12-23. The
 2. The assistant works on a branch and opens a pull request.
 3. GitHub checks it: build, lint, types, tests, links, pictures, accessibility, protected files.
 4. A comment on the pull request shows each page that looks different, now and after, on computer, tablet and phone.
-5. Kyle, or his Claude first and then Kyle, reviews and merges.
+5. Kas looks at the pictures and presses **Merge pull request** when every check is green. If the change touches a protected file, GitHub asks for Kyle's approval first.
 6. Netlify publishes `main`. This is the only step that costs a build.
 
 ## How she makes changes
@@ -32,19 +32,20 @@ Not settled by the documentation, so try it together the first time: whether a p
 
 | Risk | What stops it |
 |---|---|
-| A change goes live by accident | `main` accepts only pull requests with Kyle's approval (the ruleset below) |
+| A change goes live by accident | `main` accepts only pull requests with green checks (the ruleset below), assistants are told never to press Merge, and a change that is live can be undone with **Revert** |
 | The site breaks | `verify`: lint, types, build, tests, dead links, missing pictures, missing pages |
 | A huge photo slows the site | `verify` fails any new picture over 500 KB |
 | Text becomes hard to read | a contrast test on the theme colours in `verify`, and `accessibility`, which opens every page and fails on any kind of problem not listed in [`known-a11y.json`](../scripts/known-a11y.json) |
-| The assistant changes packages, checks, settings or its own rules | `protected-files` fails until Kyle adds the `kyle-approved` label |
+| The assistant changes packages, checks, settings or its own rules | GitHub asks for Kyle's approval, because these files are his in `CODEOWNERS`, and `protected-files` fails until he adds the `kyle-approved` label |
 | It adds tracking, an outside script, a form or a key | the same check reads the added lines |
-| It rewrites more than she asked | pictures of every changed page, the pull request template, and review |
+| It rewrites more than she asked | pictures of every changed page, the pull request template, and Kas herself |
+| Words that are not true: a date, a price, a health claim | nothing but Kas. Her guide and `AGENTS.md` both ask her to read them again |
 
 ### What an assistant may touch
 
 Open: `src/content`, `src/constants`, `src/styles`, page files, `src/features`, `src/components`, and pictures in `public/images`. Everything else is protected, including any new kind of file, because the list says what is open rather than what is closed. The list itself is [`scripts/protected-paths.mjs`](../scripts/protected-paths.mjs); `AGENTS.md` and `CODEOWNERS` repeat it.
 
-Page files are open because "add a page" and "move this above that" need them. They are where review matters most.
+Page files are open because "add a page" and "move this above that" need them. Nobody reads that code before it is live; the checks and the pictures are what stands in between. That is the price of not having to wait for Kyle, and he chose it on 2026-12-26.
 
 ### How `protected-files` works
 
@@ -56,19 +57,19 @@ The label counts only if the repository's owner added it, and only for what was 
 gh pr edit <number> --repo XYIAN/kdholistics --add-label kyle-approved
 ```
 
-**Its limit.** It is made to stop an assistant that wanders, not someone who sets out to cheat: a person with write access could write a workflow that reports a false result. What protects against that is Kyle's approval, which nobody else can give.
+**Its limit.** It is made to stop an assistant that wanders, not someone who sets out to cheat: a person with write access could write a workflow that reports a false result. What protects against that is GitHub itself: workflows, scripts and settings belong to Kyle in `CODEOWNERS`, and the ruleset asks for his approval on every file that does. Text that looks risky in an *open* file, such as a form or an outside script, is caught by `protected-files` alone.
 
-## Settings for Kyle to approve
+## Settings
 
-Nothing here has been changed. Do them in this order, **after** the pull request that adds these files is merged, because `protected-files` runs only from `main` and the ruleset would otherwise wait for it for ever.
+What is set on GitHub, and why. A change to the ruleset goes in at the same moment as the text that describes it, so that Kas is never told to press a button that refuses.
 
-1. **Create the label** `kyle-approved`.
-2. **Add a ruleset on `main`**, ready to import from [`.github/rulesets/main.json`](../.github/rulesets/main.json) (Settings, Rules, Rulesets, New ruleset, Import):
-   - changes only through a pull request, with **1 approval**, from a **code owner** (Kyle), withdrawn when something new is pushed;
+1. **The label** `kyle-approved`.
+2. **A ruleset on `main`**, a copy of which is in [`.github/rulesets/main.json`](../.github/rulesets/main.json) (Settings, Rules, Rulesets):
+   - changes only through a pull request, with **no approval in general** (required approvals: 0) but **a code owner's approval** for files that have one, withdrawn when something new is pushed. [`CODEOWNERS`](../.github/CODEOWNERS) gives everything to Kyle and then leaves the open files without an owner. ([rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), [code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners));
    - `verify`, `accessibility` and `protected-files` must pass, reported by GitHub Actions;
    - no force pushes, no deleting `main`;
    - **bypass: repository admins, for pull requests only.** Kyle needs this because GitHub does not let anyone approve their own pull request. He still has to open one.
-3. **Invite Kas as a collaborator.** On a repository owned by a personal account there is [only one level](https://docs.github.com/en/account-and-profile/reference/permission-levels-for-a-personal-account-repository): she can push branches, use labels and merge what the ruleset allows. The ruleset is what makes that safe, so it comes first. After Kyle approves, she or her assistant could press Merge; approving therefore means "this may go live".
+3. **Kas is a collaborator.** On a repository owned by a personal account there is [only one level](https://docs.github.com/en/account-and-profile/reference/permission-levels-for-a-personal-account-repository): she can push branches, use labels and merge what the ruleset allows. The ruleset is what makes that safe. For her own changes that is all it takes. When Kyle approves one with protected files, she can merge it too, so his approval means "this may go live".
    - *Finer roles* (Triage, for example) exist only if the repository moves to an organization. That would also mean reconnecting Netlify, and an assistant needs to push branches anyway. Not worth it now.
    - *No access at all* also works, through a fork, but adds steps she would have to understand.
 
@@ -86,7 +87,7 @@ What pictures cannot show: movement, menus opening, the booking calendar working
 - *Newer plans, counted in credits:* a preview deploy costs nothing, visits to it cost a little, and a production deploy costs 15 credits ([credits](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/how-credits-work)). Moving to such a plan [cannot be undone](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans).
 - Previews are switched per site (Project configuration, Developer settings, Continuous deployment, Branches and deploy contexts), so other sites can stay off.
 
-Recommendation: start with pictures. Turn previews on for this site alone if she finds herself approving things she could not judge.
+Recommendation: start with pictures. Turn previews on for this site alone if she finds herself putting things live that she could not judge.
 
 ## Design freedom
 
@@ -96,13 +97,15 @@ Recommendation: start with pictures. Turn previews on for this site alone if she
 - the typefaces are in `src/styles/fonts.ts`, the site's pictures in `src/content/images.ts` and the menu in `src/content/menu.ts`;
 - [theme.md](theme.md) translates feelings into names, and tests keep text readable whatever is chosen.
 
-## Reviewing one of her changes
+## Looking at one of her changes
+
+Not needed for it to go live. Worth doing now and then, before or after, and always when GitHub asks for Kyle:
 
 1. Look at the pictures. Do they show what she asked for, and nothing else?
 2. Read the changed files. Words and theme values take a minute; look longer at page files.
 3. Check that new claims about health, credentials or prices are hers, not the assistant's.
 4. If `protected-files` failed, decide whether that part belongs in the change at all before adding the label.
 5. For a new page, add its address to `requiredPages` in `scripts/known-issues.json`, so it cannot disappear unnoticed.
-6. Merge when it suits: each merge is one production build, so small changes can wait for each other.
+6. Each merge is one production build. If they become many, ask her to put small wishes together.
 
 To undo something that is live, press **Revert** on its pull request and merge that, or publish an earlier deploy again in Netlify, which needs no build.

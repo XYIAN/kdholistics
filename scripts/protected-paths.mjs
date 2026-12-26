@@ -1,6 +1,7 @@
 // What a site-owner change may touch without the maintainer's approval label.
 // Anything NOT listed in OPEN is protected, so a new kind of file is protected by default.
-// Explained in docs/collaboration.md; AGENTS.md carries the same list in words.
+// Explained in docs/collaboration.md; AGENTS.md carries the same list in words, and .github/CODEOWNERS
+// carries it for GitHub itself, which asks for Kyle's approval on everything that is not open.
 
 export const APPROVAL_LABEL = "kyle-approved";
 

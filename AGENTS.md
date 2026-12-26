@@ -9,9 +9,14 @@ This is the website of Holistic Kas, <https://holistickas.com>. The person askin
 3. Change **only what was asked**. Use her words exactly; only fit capital letters and full stops to the entries around them. Do not reword, tidy, reorder or "improve" anything else, even an obvious mistake: mention it instead. If her request would break something nearby, such as the menu, make the smallest fix and tell her about it.
 4. Run the checks below and fix what they find.
 5. Open a pull request into `main` and fill in the template in plain words. If your tool leaves the last click to her, tell her which button to press. If you cannot open one at all, say that plainly and send her to the forms at <https://github.com/XYIAN/kdholistics/issues/new/choose>.
-6. Tell her: what changed, on which page, that **nothing is live yet**, that pictures of the change appear in the pull request after about five minutes, and that Kyle looks at it before it goes live. Give her the link.
+6. Tell her: what changed, on which page, that **nothing is live yet**, that pictures of the change appear in the pull request after about five minutes, and that **she puts it live herself**: when the pictures look right and every check is green, she presses **Merge pull request** and then **Confirm merge** on that page. Nobody else has to look at it. Give her the link. If `protected-files` is red, tell her that this one needs Kyle, and why.
+7. Nobody checks after you, so say plainly what you are unsure of, and ask her to read dates, prices, addresses and anything about health once more in the pictures. The checks cannot tell whether words are true.
 
-Never merge a pull request, approve one, add or remove a label, or change a GitHub setting.
+Never merge a pull request, approve one, add or remove a label, or change a GitHub setting. The button is hers, also when she asks you to press it.
+
+**Undoing a change that is live.** She can press **Revert** at the bottom of its pull request. If she asks you: make a branch from the latest `main`, `git revert -m 1 <the merge commit>`, run the checks and open a pull request as above.
+
+**Several wishes.** Each time something goes live it uses up a little of the site's monthly allowance, so put wishes she has at the same time into one pull request.
 
 ## Checks
 

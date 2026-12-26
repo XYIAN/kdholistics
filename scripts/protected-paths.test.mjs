@@ -1,6 +1,9 @@
 // Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { matchesGlob } from "node:path";
 import { APPROVAL_LABEL, findProtectedChanges, isApproved, isProtected } from "./protected-paths.mjs";
 
 const file = (filename, added = "", extra = {}) => ({ filename, changes: 1, patch: `@@ -1 +1 @@\n+${added}`, ...extra });
@@ -20,6 +23,17 @@ test("renaming a protected file into an open folder is still caught", () => {
 test("a palette is open, the choice of the first theme is not", () => {
   assert.equal(findProtectedChanges([file("src/styles/themes/palettes/_sage-light.scss", "x")]).length, 0);
   assert.equal(findProtectedChanges([file("src/styles/themes/_index.scss", "x")]).length, 1);
+});
+
+test("CODEOWNERS asks for Kyle on exactly the protected files", () => {
+  const root = new URL("..", import.meta.url).pathname;
+  const lines = readFileSync(`${root}.github/CODEOWNERS`, "utf8").split("\n").filter((l) => l && !l.startsWith("#")).map((l) => l.split(/\s+/));
+  const matches = (pattern, file) => pattern === "*" || (pattern.endsWith("/") ? file.startsWith(pattern.slice(1)) : matchesGlob(file, pattern.slice(1)));
+  const hasOwner = (file) => Boolean(lines.filter(([pattern]) => matches(pattern, file)).at(-1)?.[1]);
+  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).trim().split("\n");
+  assert.ok(files.length > 50);
+  for (const file of [...files, "public/images/new.webp", "public/other.webp", "public/images/deep/new.webp", "src/app/new/page.tsx", "src/app/new/layout.tsx", "src/lib/new.ts", "new.config.js", ".github/workflows/new.yml"])
+    assert.equal(hasOwner(file), isProtected(file), file);
 });
 
 test("a normal change passes", () => {

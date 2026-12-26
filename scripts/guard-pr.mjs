@@ -32,7 +32,7 @@ if (reasons.length) {
   if (isApproved({ labels: detail.labels.map((l) => l.name), events, owner: repo.split("/")[0], pushedAt })) description = "Protected files changed, approved by the maintainer.";
   else {
     state = "failure";
-    description = `Needs the maintainer's "${APPROVAL_LABEL}" label: ${reasons[0]}${reasons.length > 1 ? ` (+${reasons.length - 1} more)` : ""}`.slice(0, 140);
+    description = `Needs Kyle ("${APPROVAL_LABEL}" label): ${reasons[0]}${reasons.length > 1 ? ` (+${reasons.length - 1} more)` : ""}`.slice(0, 140);
   }
 }
 

@@ -1,19 +1,26 @@
-# Who must approve a change before it can go live. The last matching line wins.
-# GitHub reads this from main, so a pull request cannot change its own reviewer.
+# Whose approval a change needs before it can go live. The last matching line wins, and a line without a
+# name needs nobody. GitHub reads this from main, so a pull request cannot change its own reviewer.
+# Everything belongs to Kyle, also any new kind of file ...
 * @XYIAN
 
-# Also behind the "protected-files" check (scripts/protected-paths.mjs). Listed separately so that if
-# someone else is ever made an owner of the content, these stay with the maintainer.
-/.github/ @XYIAN
-/scripts/ @XYIAN
-/docs/ @XYIAN
-/.claude/ @XYIAN
-/src/themes.ts @XYIAN
-/AGENTS.md @XYIAN
-/CLAUDE.md @XYIAN
-/package.json @XYIAN
-/package-lock.json @XYIAN
-/next.config.js @XYIAN
-/netlify.toml @XYIAN
-/src/app/layout.tsx @XYIAN
+# ... except what Kas and her assistant change by themselves. The same list as OPEN in
+# scripts/protected-paths.mjs; a test keeps the two alike. Capital letters matter here.
+/src/content/
+/src/constants/
+/src/styles/
+/src/features/
+/src/components/
+/src/app/page.tsx
+/src/app/**/page.tsx
+/src/app/page.module.css
+/src/app/**/page.module.css
+/public/images/*.jpg
+/public/images/*.jpeg
+/public/images/*.png
+/public/images/*.webp
+/public/images/*.avif
+
+# Inside those folders, but Kyle's: a form that collects email addresses and is switched off on purpose,
+# and which themes there are.
 /src/features/home/EmailSignup.tsx @XYIAN
+/src/styles/themes/_index.scss @XYIAN
