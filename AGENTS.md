@@ -123,7 +123,7 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
 5. Never invent services, credentials, health claims or prices.
 
-**Remove a page.** Taking its cards and menu entry away hides it, and you can do that alone. The page itself needs Kyle, because `check-site.mjs` has a list of the pages that must exist: offer to write that as an issue.
+**Remove a page.** You can take its cards and its menu entry away alone. Tell her that the page is then out of sight, but still there for anyone who has its address or finds it in a search. Removing it for good needs Kyle, because `check-site.mjs` has a list of the pages that must exist: offer to write that as an issue.
 
 ## Traps
 
