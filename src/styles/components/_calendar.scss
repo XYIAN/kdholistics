@@ -1,5 +1,6 @@
-// The booking calendar is another company's page, white in every theme.
+// The booking calendar is another company's page. BookingCalendar.tsx gives it the colours of the theme.
 .calendar {
+  position: relative;
   height: 44rem;
   overflow: hidden;
   border: 1px solid var(--edge);
@@ -10,4 +11,35 @@
     display: block;
     border: 0;
   }
+
+  // Calendly's own three dots. The note below says it in words.
+  .calendly-spinner {
+    display: none;
+  }
+
+  &:not([data-state="shown"]) {
+    height: 20rem;
+  }
+}
+
+.calendar-page {
+  height: 100%;
+
+  [data-state="failed"] > & {
+    visibility: hidden;
+  }
+}
+
+.calendar-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-3);
+  text-align: center;
+  pointer-events: none;
 }

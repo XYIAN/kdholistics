@@ -41,7 +41,7 @@ Attach the photo to the same message; any size is fine. If Claude says it cannot
 **Add an event**
 > Add an event: Full Moon Circle, January 3rd, 2027, 7:00 PM to 9:30 PM. Description: "Join us to welcome the new year under the full moon."
 
-Say if older events should come off.
+The page puts events in order by itself. When one is over, it moves to "Past events" the next day. Ask if you want it gone altogether.
 
 **Change the colours**
 > Make the whole site feel a little warmer, more like honey and terracotta. Keep the text easy to read.

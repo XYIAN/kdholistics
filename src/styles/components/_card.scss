@@ -145,3 +145,17 @@
     transform: translateX(4px);
   }
 }
+
+// Where cards will be, once there is something to show.
+.nothing-yet {
+  display: grid;
+  justify-items: center;
+  padding: var(--space-4) var(--space-3);
+  border: 1px dashed var(--edge);
+  border-radius: var(--radius);
+  text-align: center;
+
+  .button {
+    margin-top: var(--space-3);
+  }
+}

@@ -1,5 +1,6 @@
-import Card, { Cards } from "@/components/Card";
+import Link from "next/link";
 import ButtonLink from "@/components/ButtonLink";
+import IconLinks from "@/components/IconLinks";
 import PageTop from "@/components/PageTop";
 import Section from "@/components/Section";
 import { contactCopy, contactLinks } from "@/content/contact";
@@ -8,23 +9,18 @@ import BookingCalendar from "./BookingCalendar";
 export default function ContactPage() {
   return (
     <>
-      <PageTop title={contactCopy.title} lead={contactCopy.intro}>
-        <ButtonLink quiet label={contactCopy.socialLinksButton} icon="pi pi-share-alt" href="/links" />
-      </PageTop>
+      <PageTop title={contactCopy.title} lead={contactCopy.intro} />
       <Section>
         <BookingCalendar url={contactCopy.calendlyUrl} />
-        <p>
-          <a href={contactCopy.calendlyUrl.split("?")[0]} target="_blank" rel="noopener noreferrer">
-            {contactCopy.calendarLink}
-          </a>
-        </p>
+        <div className="with-button">
+          <ButtonLink quiet label={contactCopy.calendarLink} icon="pi pi-external-link" href={contactCopy.calendlyUrl.split("?")[0]} />
+        </div>
       </Section>
-      <Section>
-        <Cards>
-          {contactLinks.map(({ title, description, icon, link, action }) => (
-            <Card key={title} level={2} title={title} text={description} icon={icon} href={link} action={action} />
-          ))}
-        </Cards>
+      <Section band heading={contactCopy.linksHeading}>
+        <IconLinks links={contactLinks} />
+        <p>
+          <Link href="/links">{contactCopy.socialLinksButton}</Link>
+        </p>
       </Section>
     </>
   );

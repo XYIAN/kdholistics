@@ -85,7 +85,7 @@ Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `ad
 `node -e "require('sharp')('in.jpg').rotate().resize(1600,1600,{fit:'inside',withoutEnlargement:true}).webp({quality:80}).toFile('public/images/kas-portrait.webp')"`
 Then change the address in `src/content/images.ts`. If the view in `src/features/` has `alt` text describing the old picture, update it. Pictures are shown as circles: check that what matters is in the middle. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
 
-**Add an event.** Copy a whole `{ ... },` entry in `src/constants/events.ts`. Give it the next `id`, a new `eventId`, and her title, date, time and description. Write the date the way the others are written, with the year. Leave `link: CALENDLY_URL` unless she gives another address. Events are shown in the order of the list and stay until someone removes them: put events still to come at the top, soonest first, above any that are over. If older entries have already happened, point that out and ask before removing them.
+**Add an event.** Copy a whole `{ ... },` entry in `src/constants/events.ts`. Give it the next `id`, a new `eventId`, and her title, date, time and description. Write the date the way the others are written, with the year: the page reads it, and `npm test` fails when it cannot. Leave `link: CALENDLY_URL` unless she gives another address. The page puts events in order by itself, soonest first, and moves an event to "Past events" the day after. Remove one only if she asks.
 
 **Change colours or the overall feel.** Follow `docs/theme.md`. Change values in the palettes, not in components or pages.
 
