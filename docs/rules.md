@@ -1,6 +1,6 @@
 # When a rule stops a change
 
-The check named `protected-files` reads every pull request. When something in it is against a rule, the check turns red and a comment names the rule with a code. Find the code here: what the rule is for, the proper way to do the same thing, and whether it needs Kyle.
+The check named `protected-files` reads every pull request. When something in it is against a rule, the check turns red and a comment names the rule with a code. [KD-P05](#kd-p05) comes from the check named `verify` instead. Find the code here: what the rule is for, the proper way to do the same thing, and whether it needs Kyle.
 
 **For assistants:** read the section before you try again. Change your work, never the rule. Do not look for a spelling that the check does not notice: the rule is about what the change does. If the section says Kyle is needed, take that part out so that the rest can go live, and offer to write the part down as an issue.
 
@@ -53,6 +53,16 @@ Then remove the original from the change, and use the new address in `src/conten
 **The proper way:** split the change. Nearly always a folder got in that does not belong here, such as `node_modules` or `out`.
 
 **Needs Kyle?** Only when it cannot be split.
+
+### KD-P05
+
+**A picture says where it was taken.**
+
+**Why:** phones write the exact place into every photo. On a public website anyone can read it, and it may be somebody's home.
+
+**The proper way:** run the command in [KD-P02](#kd-p02): the picture it makes no longer has the place in it. Remove the original. If it was already pushed and shows a private place, tell Kyle: it can still be found in the history.
+
+**Needs Kyle?** Only if a private place was already pushed.
 
 ## What a file says
 
@@ -137,7 +147,7 @@ A plain link to another website is fine and is not stopped.
 
 **Why:** this repository is public. Programs search GitHub for keys all day and use them within minutes.
 
-**The proper way:** the site needs no keys at all, so take it out. **Taking it out is not enough:** what was pushed stays in the history. Tell Kyle at once, and whoever owns the key must switch it off where it was made. Never paste the key into a comment, an issue or a chat.
+**The proper way:** the site needs no keys at all, so take it out ([security.md](security.md)). **Taking it out is not enough:** what was pushed stays in the history. Tell Kyle at once, and whoever owns the key must switch it off where it was made. Never paste the key into a comment, an issue or a chat.
 
 **Needs Kyle?** Yes, at once.
 

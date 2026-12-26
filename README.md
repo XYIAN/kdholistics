@@ -79,6 +79,10 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and
 - Colours, type and pictures: [`docs/theme.md`](docs/theme.md)
 - How changes are proposed, checked and approved: [`docs/collaboration.md`](docs/collaboration.md)
 
+## Security
+
+How to report a problem: [`SECURITY.md`](SECURITY.md). What must never go into this public repository, and what guards it: [`docs/security.md`](docs/security.md).
+
 ## Known gaps
 
 - The newsletter signup component exists but is switched off; it has no backend yet ([#15](https://github.com/XYIAN/kdholistics/issues/15)).

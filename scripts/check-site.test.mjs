@@ -6,11 +6,12 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 
 const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "check-site.mjs");
 
-function run(source, { menuPath = "/events/moonCircles", cardPath = "energy-work" } = {}) {
+function run(source, { menuPath = "/events/moonCircles", cardPath = "energy-work", photo } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-site-"));
   const write = (file, text) => {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -24,6 +25,7 @@ function run(source, { menuPath = "/events/moonCircles", cardPath = "energy-work
   write("out/index.html", "<html></html>");
   write("out/events/moonCircles/index.html", "<html></html>");
   write("public/images/Logo.png", "x");
+  if (photo) write("public/images/photo.webp", photo);
   const result = spawnSync(process.execPath, [script], { cwd: dir, encoding: "utf8" });
   fs.rmSync(dir, { recursive: true, force: true });
   return result;
@@ -57,4 +59,15 @@ test("an image with the wrong letter case fails", () => {
 test("a menu entry or a service card that leads nowhere fails", () => {
   assert.match(run("", { menuPath: "/evnts" }).stdout, /ERROR\s+link \/evnts \(in src\/content\/menu\.ts\)/);
   assert.match(run("", { cardPath: "energy-wrok" }).stdout, /ERROR\s+link \/services\/energy-wrok/);
+});
+
+test("a photo that says where it was taken fails, also in another format, and one without passes", async () => {
+  const plain = () => sharp({ create: { width: 8, height: 8, channels: 3, background: "white" } });
+  const gps = { IFD0: { Make: "Phone" }, IFD3: { GPSLatitudeRef: "N", GPSLatitude: "1/1 2/1 3/1" } };
+  for (const format of ["jpeg", "webp"]) {
+    const { stdout, status } = run("", { photo: await plain()[format]().withExif(gps).toBuffer() });
+    assert.equal(status, 1, stdout);
+    assert.match(stdout, /ERROR\s+public\/images\/photo\.webp says where it was taken \(KD-P05/);
+  }
+  assert.equal(run("", { photo: await plain().jpeg().withExif({ IFD0: { Make: "Phone" } }).toBuffer() }).status, 0);
 });

@@ -37,6 +37,7 @@ Not settled by the documentation, so try it together the first time: whether a p
 | A huge photo slows the site | `verify` fails any new picture over 500 KB |
 | Text becomes hard to read | a contrast test on the theme colours in `verify`, and `accessibility`, which opens every page and fails on any kind of problem not listed in [`known-a11y.json`](../scripts/known-a11y.json) |
 | The assistant changes packages, checks, settings or its own rules | GitHub asks for Kyle's approval, because these files are his in `CODEOWNERS`, and `protected-files` fails until he adds the `kyle-approved` label |
+| A password, a key or a private detail gets into the public repository | GitHub refuses keys it knows, `protected-files` looks for more, `verify` finds pictures that say where they were taken. What nothing can catch is in [security.md](security.md) |
 | It adds tracking, an outside script, a form or a key | the same check reads the added lines |
 | It rewrites more than she asked | pictures of every changed page, the pull request template, and Kas herself |
 | Words that are not true: a date, a price, a health claim | nothing but Kas. Her guide and `AGENTS.md` both ask her to read them again |
