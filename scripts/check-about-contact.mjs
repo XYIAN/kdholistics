@@ -1,15 +1,16 @@
 // Checks the About and the Contact page of the built site in a browser: Kas's words are there without a script,
-// writing to her is by email only, and nothing is too wide or too pale, on a phone and in every theme.
+// Instagram is the way to reach her and no page of the site shows an email address, and nothing is too wide or too pale, on a phone and in every theme.
 // Usage, after `npm run build`: node scripts/check-about-contact.mjs [about|contact]
 // Needs `npm install --no-save playwright`.
 import fs from "node:fs";
+import path from "node:path";
 import { chromium } from "playwright";
 import { themes } from "../src/themes.ts";
 import { allContent } from "./lib/content.mjs";
-import { openSettled, pool, serve } from "./lib/site.mjs";
+import { findRoutes, openSettled, pool, serve } from "./lib/site.mjs";
 
 const content = Object.fromEntries(await allContent());
-const { channels } = content["src/content/contact-details.ts"];
+const INSTAGRAM = "https://instagram.com/holistickas";
 const pages = {
   about: { words: content["src/content/about.ts"], title: "Heart of HolisticKas", band: true },
   contact: { words: content["src/content/contact.ts"], title: "Connect", band: false },
@@ -21,6 +22,13 @@ const problems = [];
 const plain = (text) => text.replace(/\*/g, "").replace(/\s+/g, " ").trim();
 /** Every sentence in a content file; an address or a channel's name is not one. */
 const texts = (value) => (typeof value === "string" ? [value] : value && typeof value === "object" ? Object.entries(value).flatMap(([key, inside]) => (["src", "channel"].includes(key) ? [] : texts(inside))) : []);
+
+// Kas has not said which address is right, so there is none for now, on any page (issue #52).
+for (const route of findRoutes("out")) {
+  const html = fs.readFileSync(path.join("out", route, "index.html"), "utf8");
+  const [address] = html.match(/mailto:[^"\\]*|[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}/i) ?? [];
+  if (address) problems.push(`${route} shows an email address: ${address}`);
+}
 
 const site = await serve("out");
 const browser = await chromium.launch();
@@ -39,8 +47,12 @@ for (const name of chosen) {
   for (const text of texts(words)) expect([read, head, ...described].some((place) => place.includes(plain(text))), `the page does not show "${text.slice(0, 70)}"`);
   const titles = await still.locator("h1").allInnerTexts();
   expect(titles.length === 1 && titles[0] === title, `the main heading is ${JSON.stringify(titles)}, not only "${title}"`);
-  expect((await still.locator(`main a[href="${channels.email.link}"]`).count()) === 1, `there is not exactly one link to ${channels.email.link}`);
-  expect((await still.locator('main a[href^="mailto:"]').count()) === 1, "there is not exactly one email address");
+  const reach = still.locator(`main a[href="${INSTAGRAM}"]`);
+  expect((await reach.count()) === 1, `there is not exactly one link to ${INSTAGRAM}`);
+  if (await reach.count()) {
+    expect((await reach.first().getAttribute("target")) === "_blank" && /noopener/.test(await reach.first().getAttribute("rel")), "the link to Instagram does not open safely in a new tab");
+    expect(/Instagram/.test(await reach.first().textContent()), "the link to Instagram does not say where it goes");
+  }
   expect((await still.locator("main :is(form, input, textarea, iframe, .calendar)").count()) === 0, "there is a form or a calendar");
   expect(described.length === 1 && described[0] !== "", "there is not exactly one picture with a description");
   await quiet.close();
@@ -71,6 +83,7 @@ for (const name of chosen) {
           tooWide: document.documentElement.scrollWidth - innerWidth,
           outside: [...document.querySelectorAll("main :is(h1, h2, p, a, img)")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1).map((e) => e.tagName),
           missing: [...document.querySelectorAll("main img")].filter((e) => !e.naturalWidth).length,
+          reach: [...document.querySelectorAll("main a.button")].filter((e) => e.checkVisibility() && e.getBoundingClientRect().width > 0).length,
           small: [...document.querySelectorAll("main a.button, main a.button-quiet")].filter((e) => e.getBoundingClientRect().height < 44).length,
           band: band && {
             words: Math.min(...[...band.querySelectorAll("h2, p")].map((e) => contrast(colour(e, "color"), colour(band, "backgroundColor")))),
@@ -81,6 +94,7 @@ for (const name of chosen) {
       });
       expect(seen.tooWide <= 0 && !seen.outside.length, `${where}: something is wider than the screen (${seen.outside.join(", ") || `${seen.tooWide} px`})`);
       expect(!seen.missing, `${where}: the picture does not load`);
+      expect(seen.reach === 1, `${where}: there is not exactly one filled button, the way to reach her`);
       expect(!seen.small, `${where}: a button is too small for a finger`);
       if (band) {
         expect(seen.band, `${where}: the darker band is missing`);
