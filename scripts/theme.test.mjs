@@ -23,6 +23,9 @@ const contrast = (a, b) => {
   return (high + 0.05) / (low + 0.05);
 };
 
+const COLOUR_NAMES =
+  "aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyan|(?:dark|light|medium)?(?:blue|cyan|goldenrod|goldenrodyellow|gr[ae]y|green|pink|coral|salmon|orchid|purple|turquoise|yellow)|darkkhaki|darkmagenta|darkolivegreen|darkorange|darkred|(?:dark|medium)?(?:sea|spring)green|lightseagreen|(?:dark|light|medium)?slate(?:blue|gr[ae]y)|darkviolet|deeppink|(?:deep|light)?skyblue|dimgr[ae]y|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|greenyellow|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lavenderblush|lawngreen|lemonchiffon|lightsteelblue|lime|limegreen|linen|magenta|maroon|mediumaquamarine|mediumvioletred|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|palegoldenrod|palegreen|paleturquoise|palevioletred|papayawhip|peachpuff|peru|plum|powderblue|rebeccapurple|red|rosybrown|royalblue|saddlebrown|sandybrown|seashell|sienna|silver|snow|steelblue|tan|teal|thistle|tomato|violet|wheat|white|whitesmoke|yellowgreen";
+
 /** WCAG AA: 4.5 for text, 3 for the edges of controls and the focus ring. */
 const PAIRS = [
   ["text", "band", 4.5],
@@ -77,12 +80,14 @@ test("every palette is a theme, and all have the same colours", () => {
 /** The light behind the top of a page, where it is strongest: see _page-top.scss. */
 const mix = (a, b, part) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * part + parseInt(b.slice(i, i + 2), 16) * (1 - part)).toString(16).padStart(2, "0")).join("")}`;
 
+const strongest = Number(css.match(/\.page-top\s*{[^}]*color-mix\(in srgb, var\(--glow\) (\d+)%/)[1]) / 100;
+
 PAIRS.push(["text", "lit", 4.5], ["text-soft", "lit", 4.5], ["link", "lit", 4.5], ["control-edge", "lit", 3], ["focus", "lit", 3]);
 
 for (const [id, colours] of Object.entries(themes))
   test(`${id}: every pair of colours can be read`, (t) => {
     for (const [front, back, least] of PAIRS) {
-      const ratio = contrast(colours[front], back === "lit" ? mix(colours.glow, colours.page, 0.16) : colours[back]);
+      const ratio = contrast(colours[front], back === "lit" ? mix(colours.glow, colours.page, strongest) : colours[back]);
       t.diagnostic(`${id}, ${front} on ${back}: ${ratio.toFixed(2)}, needs ${least}`);
       assert.ok(ratio >= least, `${front} on ${back}: ${ratio.toFixed(2)}, needs ${least}`);
     }
@@ -92,9 +97,32 @@ test("colours are written in the palettes and nowhere else", () => {
   const files = globSync("src/**/*.{scss,css,ts,tsx}", { cwd: root }).filter((f) => !f.includes("palettes") && !f.startsWith("src/content/")); // "Suite #200" is no colour.
   assert.ok(files.length > 10);
   for (const file of files) {
-    const found = readFileSync(root + file, "utf8").match(/#[0-9a-f]{3,8}\b(?=[;,"'\s)])|\b(rgb|hsl|oklch|oklab|lab|lch)a?\(/gi);
+    const found = readFileSync(root + file, "utf8").match(/#[0-9a-f]{3,8}\b(?=[;,"'\s)}])|\b(rgb|hsl|oklch|oklab|lab|lch)a?\(/gi);
     assert.equal(found, null, `${file}: ${found}`);
   }
+});
+
+test("no colour is written by its name", () => {
+  const names = new RegExp(`(?<![\\w-])(${COLOUR_NAMES})(?![\\w-])`, "i");
+  assert.match("0 0 1px hotpink", names);
+  assert.doesNotMatch("var(--red) white-space", names);
+  for (const [line, property, value] of css.matchAll(/([\w-]+):\s*([^;{}]+)[;}]/g)) if (!/^(--font|font|content|grid|animation)/.test(property)) assert.doesNotMatch(value, names, line);
+  for (const file of globSync("src/**/*.tsx", { cwd: root }))
+    for (const [line, value] of readFileSync(root + file, "utf8").matchAll(/(?:color|background|fill|stroke)\w*\s*[:=]\s*{?["'`]([^"'`]*)/gi)) assert.doesNotMatch(value, names, `${file}: ${line}`);
+});
+
+test("visitors who have not picked a theme see the first one in the list", () => {
+  const declared = (selector) => css.match(new RegExp(`(?:^|})\\s*${selector}\\s*{([^}]*--page:[^}]*)}`))?.[1].replace(/\s+/g, " ").trim();
+  const first = declared(`:root\\[data-theme="?${listed[0].id}"?\\]`);
+  assert.ok(first);
+  assert.equal(declared(":root"), first);
+});
+
+test("every icon that is used exists", () => {
+  const drawn = new Set([...readFileSync(`${root}node_modules/primeicons/primeicons.css`, "utf8").matchAll(/\.(pi-[\w-]+):+before/g)].map((m) => m[1]));
+  const used = globSync("src/**/*.{ts,tsx}", { cwd: root }).flatMap((file) => [...readFileSync(root + file, "utf8").matchAll(/\bpi (pi-[\w-]+)/g)].map((m) => [file, m[1]]));
+  assert.ok(drawn.size > 200 && used.length > 10);
+  for (const [file, icon] of used) assert.ok(drawn.has(icon), `${file}: there is no icon ${icon}, so nothing would show`);
 });
 
 test("every custom property that is used exists", () => {

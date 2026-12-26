@@ -11,7 +11,7 @@ export default function SiteFooter() {
           <p>
             {homeCopy.title}. {homeCopy.line2}.
           </p>
-          <nav aria-label="Footer">
+          <nav id="footer-menu" aria-label="Footer">
             <MenuLinks />
           </nav>
         </div>

@@ -64,6 +64,7 @@ const EmailSignup = () => {
             <div className="input-group">
               <InputText
                 type="email"
+                aria-label="Email"
                 placeholder="Enter your email"
                 {...register("email", {
                   required: "Email is required",

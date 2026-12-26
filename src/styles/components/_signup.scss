@@ -1,6 +1,6 @@
 // The newsletter signup, which is switched off (issue #15).
 .signup {
-  form {
+  .input-group {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1);
@@ -16,5 +16,10 @@
     background: var(--page);
     color: var(--text);
     font: inherit;
+  }
+
+  .success-message,
+  .error-message {
+    margin-top: var(--space-2);
   }
 }

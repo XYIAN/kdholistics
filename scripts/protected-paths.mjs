@@ -16,6 +16,7 @@ const OPEN = [
 ];
 
 const PROTECTED_INSIDE_OPEN = [
+  /^src\/styles\/themes\/_index\.scss$/, // which themes there are, and which one visitors see first
   /^src\/features\/home\/EmailSignup\.tsx$/, // switched off on purpose, collects email addresses
 ];
 

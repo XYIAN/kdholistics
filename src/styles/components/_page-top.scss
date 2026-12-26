@@ -23,8 +23,7 @@
     gap: var(--space-4);
     align-items: center;
     padding-block: clamp(2.5rem, 1rem + 6vw, 6rem) var(--space-5);
-    // It only moves: words that fade in count as not there yet, and make a page slow.
-    animation: settle var(--slow) ease-out;
+    animation: rise var(--slow) ease-out;
   }
 
   .lead {
@@ -35,12 +34,6 @@
     &.with-picture > .inside {
       grid-template-columns: 1.3fr 1fr;
     }
-  }
-}
-
-@keyframes settle {
-  from {
-    transform: translateY(1.25rem);
   }
 }
 
@@ -98,16 +91,18 @@
   }
 }
 
-// No picture file: it takes the colours of the theme. Light from the upper left, a soft shadow on the other side.
+// No picture file: a crescent in the colours of the theme, with the rest of the moon just visible beside it.
 .drawn-moon {
-  --mark: color-mix(in srgb, var(--glow) 82%, var(--text-soft));
   position: relative;
   width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 36% 32%, transparent 52%, color-mix(in srgb, var(--on-accent) 62%, transparent) 100%),
-    radial-gradient(ellipse 13% 11% at 62% 30%, var(--mark) 55%, transparent), radial-gradient(ellipse 19% 16% at 38% 60%, var(--mark) 50%, transparent),
-    radial-gradient(ellipse 9% 9% at 66% 62%, var(--mark) 50%, transparent), radial-gradient(ellipse 11% 8% at 30% 32%, var(--mark) 45%, transparent),
-    radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--glow) 30%, white), var(--glow) 85%);
+    radial-gradient(ellipse 45% 45% at 62% 43%, color-mix(in srgb, var(--glow) 16%, var(--page)) 97.5%, transparent 100%),
+    radial-gradient(circle at 20% 70%, var(--glow), color-mix(in srgb, var(--glow) 72%, var(--page)) 75%);
+
+  // Browsers from before 2023 cannot mix colours. They show a full moon.
+  @supports not (color: color-mix(in srgb, currentcolor, currentcolor)) {
+    background: var(--glow);
+  }
 }

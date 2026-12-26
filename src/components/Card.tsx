@@ -1,9 +1,11 @@
+import { Children } from "react";
 import Link from "next/link";
 import { outsideLink } from "@/components/ButtonLink";
 
-/** `fours`: 1, 2 or 4 beside each other. `pairs`: 1 or 2. Otherwise as many as fit. */
+/** `fours`: 1, 2 or 4 beside each other, if that leaves none over. `pairs`: 1 or 2. Otherwise as many as fit. */
 export function Cards({ layout, children }: { layout?: "pairs" | "fours"; children: React.ReactNode }) {
-  return <ul className={`cards ${layout ? `in-${layout}` : ""}`}>{children}</ul>;
+  const fits = layout !== "fours" || Children.count(children) % 4 === 0;
+  return <ul className={`cards ${layout && fits ? `in-${layout}` : ""}`}>{children}</ul>;
 }
 
 interface CardProps {

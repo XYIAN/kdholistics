@@ -44,6 +44,7 @@
 .p-toggleable-content {
   display: grid;
   grid-template-rows: 0fr;
+  max-height: none; // PrimeReact sets it to 0 as soon as a topic closes, which skips the movement
   visibility: hidden;
   transition:
     grid-template-rows 300ms ease-out,
