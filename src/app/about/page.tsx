@@ -1,13 +1,9 @@
-"use client";
+import { aboutCopy } from "@/content/about";
 import AboutPage from "@/features/about/AboutPage";
-import React from "react";
+import { pageMetadata } from "@/lib/metadata";
 
-const About = () => {
-  return (
-    <div>
-      <AboutPage />
-    </div>
-  );
-};
+export const metadata = pageMetadata("/about/", aboutCopy.title, aboutCopy.tagline);
 
-export default About;
+export default function Page() {
+  return <AboutPage />;
+}

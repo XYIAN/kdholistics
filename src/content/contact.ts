@@ -1,4 +1,4 @@
-// Text and links for the Contact page. Layout lives in src/app/contact/page.tsx.
+// Text and links for the Contact page. Layout lives in src/features/contact/ContactPage.tsx.
 
 export const contactCopy = {
   title: "Schedule with Kas",

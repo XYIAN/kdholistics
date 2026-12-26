@@ -10,7 +10,9 @@ import { fileURLToPath } from "node:url";
 
 const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "check-site.mjs");
 
-function run(source, { menuPath = "/events/moonCircles", cardPath = "energy-work" } = {}) {
+const filled = '<html><head><title>T</title><meta name="description" content="D"/></head><body><h1 class="x">H</h1></body></html>';
+
+function run(source, { home = filled, menuPath = "/events/moonCircles", cardPath = "energy-work" } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-site-"));
   const write = (file, text) => {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -19,10 +21,10 @@ function run(source, { menuPath = "/events/moonCircles", cardPath = "energy-work
   write("scripts/known-issues.json", JSON.stringify({ requiredPages: ["/events/moonCircles"] }));
   write("src/content/menu.ts", `export const menuItems = [{ label: "Events", path: "${menuPath}" }];`);
   write("src/content/services-overview.ts", `export const cards = [{ path: "${cardPath}" }];`);
-  write("out/services/energy-work/index.html", "<html></html>");
+  write("out/services/energy-work/index.html", filled);
   write("src/page.tsx", source);
-  write("out/index.html", "<html></html>");
-  write("out/events/moonCircles/index.html", "<html></html>");
+  write("out/index.html", home);
+  write("out/events/moonCircles/index.html", filled);
   write("public/images/Logo.png", "x");
   const result = spawnSync(process.execPath, [script], { cwd: dir, encoding: "utf8" });
   fs.rmSync(dir, { recursive: true, force: true });
@@ -57,4 +59,10 @@ test("an image with the wrong letter case fails", () => {
 test("a menu entry or a service card that leads nowhere fails", () => {
   assert.match(run("", { menuPath: "/evnts" }).stdout, /ERROR\s+link \/evnts \(in src\/content\/menu\.ts\)/);
   assert.match(run("", { cardPath: "energy-wrok" }).stdout, /ERROR\s+link \/services\/energy-wrok/);
+});
+
+test("a page without its words in the HTML fails, also when only a script holds them", () => {
+  const r = run("", { home: '<html><body><p>Loading</p><script>"<h1>H</h1><title>T</title>"</script></body></html>' });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  for (const what of ["title", "description", "heading"]) assert.match(r.stdout, new RegExp(`ERROR\\s+page / has no ${what}`));
 });

@@ -1,4 +1,4 @@
-// Text for the Moon Circles service page (/services/moon-circles). Layout lives in src/app/services/moon-circles/page.tsx.
+// Text for the Moon Circles service page (/services/moon-circles). Layout lives in src/features/services/MoonCirclesServicePage.tsx.
 // `icon` is a PrimeIcons class.
 
 export const moonCircles = {
@@ -29,4 +29,17 @@ export const moonCircles = {
   ctaText:
     "Ready to experience the magic of Moon Circles? Reserve your space for our next gathering.",
   ctaButton: "Reserve Your Space",
+};
+
+/** Top of the older Moon Circles page (/services/mooncircles). The rest of its words are in src/features/services/OlderMoonCirclesPage.tsx. */
+export const olderMoonCircles = {
+  title: "Moon Circles",
+  tagline: "Connect with the lunar energy",
+};
+
+/** Top of the Moon Circle event page (/events/moonCircles). The rest of its words are in src/features/events/moonCircles/. */
+export const moonCircleCeremonies = {
+  title: "Moon Circle Ceremonies",
+  intro:
+    "Join us for a sacred gathering where we honor the lunar cycles, connect with our inner wisdom, and share in the collective energy of community healing and transformation.",
 };
