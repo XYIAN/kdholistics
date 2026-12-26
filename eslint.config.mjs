@@ -20,6 +20,9 @@ export default defineConfig([
   layer(["src/content/**"], "**/lib/*", "**/components/*", "**/features/*", "**/app/*"),
   layer(["src/lib/**"], "**/components/*", "**/features/*", "**/app/*"),
   layer(["src/components/**"], "**/features/*", "**/app/*"),
-  layer(["src/features/**"], "**/features/*", "**/app/*", "../*"),
+  {
+    files: ["src/features/**"],
+    rules: { "no-restricted-imports": ["error", { patterns: [{ group: ["**/features/*", "**/app/*", "../*"], message: "A page uses only its own folder, as './Name', and what is shared, as '@/components/Name': docs/code-style.md." }] }] },
+  },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".claude/worktrees/**"]),
 ]);

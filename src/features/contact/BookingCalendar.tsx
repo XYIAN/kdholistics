@@ -22,7 +22,7 @@ export default function BookingCalendar({ url }: { url: string }) {
   }, [url]);
 
   const fail = () => {
-    log("calendar", "script blocked or missing");
+    log("calendar script missing");
     setState("failed");
   };
 
@@ -30,19 +30,22 @@ export default function BookingCalendar({ url }: { url: string }) {
     // Calendly says how tall its page is, each time it changes. Only then is it really there:
     // a frame also counts as loaded when all it shows is an error.
     let heard = false;
+    let shown = false;
     const listen = ({ origin, data }: MessageEvent) => {
       if (origin !== "https://calendly.com" || !String(data?.event).startsWith("calendly.")) return;
       heard = true;
       const tall = data.event === "calendly.page_height" ? parseInt(data.payload?.height) : 0;
       if (!(tall > 0)) return;
-      log("calendar", "shown", { height: tall });
+      if (!shown) log("calendar shown", { height: tall });
+      shown = true;
       setHeight(Math.min(Math.max(tall, 320), 1400));
       setState("shown");
     };
     window.addEventListener("message", listen);
     const giveUp = setTimeout(() => {
-      log("calendar", "waited long enough", { heard });
-      setState((now) => (now !== "loading" ? now : heard ? "shown" : "failed"));
+      if (shown) return;
+      log("calendar gave up", { heard });
+      setState(heard ? "shown" : "failed");
     }, PATIENCE);
     return () => {
       window.removeEventListener("message", listen);

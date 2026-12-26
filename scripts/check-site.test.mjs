@@ -83,6 +83,11 @@ test("a link in a built page that leads nowhere fails, wherever its address came
   assert.match(run("", { home: filled.replace("</body>", '<a class="b" href="/contcat/">x</a></body>') }).stdout, /ERROR\s+link \/contcat\/ \(on page \/\)/);
 });
 
+test("a link without an address fails", () => {
+  for (const nowhere of ["", "#"]) assert.match(run("", { home: filled.replace("</body>", `<a class="b" href="${nowhere}">x</a></body>`) }).stdout, /ERROR\s+page \/ has a link that goes nowhere/, `"${nowhere}"`);
+  assert.equal(run("", { home: filled.replace("</body>", '<a href="#content">x</a></body>') }).status, 0);
+});
+
 test("a page that is heavy to load fails, although no single picture is too big", () => {
   const pictures = [1, 2].map((n) => `<img alt="" src="/images/big-${n}.webp"/>`).join("");
   const r = run("", { home: filled.replace("</body>", `${pictures}</body>`), big: 300 * 1024 });
