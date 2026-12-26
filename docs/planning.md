@@ -10,8 +10,8 @@ Take the smallest size that fits. When in doubt, start small: a wish can always 
 
 | Size | For example | First | Then |
 |---|---|---|---|
-| **Small** | a word, a date, a photo, an event | nothing to write down | one pull request |
-| **Medium** | a new page, a new part of a page, another kind of event | one issue | one pull request that closes it |
+| **Small** | a word, a date, a photo, an event, a page like one that exists | nothing to write down | one pull request |
+| **Medium** | another kind of page, a new part of a page, another kind of event | one issue | one pull request that closes it |
 | **Large** | a shop, a blog, a new look | an issue with the label `idea`, then a milestone with small issues | one pull request for each small issue |
 
 An **issue** is a page for one wish. A **milestone** is a folder of issues that belong together. A **pull request** is a proposed change to the site.
@@ -28,15 +28,17 @@ Write the issue before anything is built. Three short parts are enough:
 - **Right when:** how she will see that it is right, such as "the page is in the menu and I can book from it".
 - **Not now:** what came up and can wait. Leave it out if nothing did.
 
-The guide or the words come first, then a check that fails without the change if there can be one, then the change.
+The issue comes before the change, and "Right when" is how both are checked. Kyle's own work goes further: guide, then a test that fails, then the change. An assistant that works for Kas leaves guides and tests alone, because those are protected files. If the change makes one of them wrong, it says so in the pull request.
+
+A page like the ones that exist, with all its words ready, needs no issue: it counts as small.
 
 ### Large
 
 1. **Collect.** One issue with the label `idea` (the form "Idea to think about" adds it). Think together there, for as long as it takes. Nothing has to come of it.
-2. **Decide.** When she says yes, make a milestone with the name of the plan, and link the idea issue in it.
+2. **Decide.** Look at [rules.md](rules.md) first: payments, forms, new packages and outside services need Kyle. Say which parts those are before she decides. When she says yes, make a milestone with the name of the plan, and link the idea issue in it.
 3. **Slice.** Write small issues in the milestone, each like a medium one. A good slice goes through everything once and can go live by itself: "one product with a picture and a link to Etsy", not "all pictures" first and "all links" later.
 4. **Build the thinnest slice first,** put it live, look at it, and only then the next. What she sees will change the plan; change the issues with it.
-5. Close the idea issue when the milestone is made, with a link to it.
+5. The idea issue stays open until the whole plan is live. It is where decisions and the next step are written down.
 
 ## When a conversation stops
 
@@ -67,4 +69,4 @@ If she came with a wish of her own, do that. Mention what is waiting in one sent
 
 The issues are what counts; the board only shows them. An assistant that cannot open the board goes by the issues and says so, and nothing is lost.
 
-An assistant may write and edit issues, add the label `idea`, make milestones and move cards. It never adds or removes the label `kyle-approved`, and it closes an issue only when the change is live or she says so.
+An assistant may write and edit issues, add the label `idea`, make milestones and move cards. It never adds or removes the label `kyle-approved`, and it closes an issue only when its change is live or she says so.
