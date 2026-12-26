@@ -63,7 +63,7 @@ It takes a place, an event, and numbers or yes and no: `log("calendar", "gave up
 
 | Rule | Checked by |
 |---|---|
-| Layers, no circles, order of imports, no `console` outside `log.ts` | `npm run lint` |
+| Layers, no two files that need each other, no `console` outside `log.ts` | `npm run lint` |
 | Pictures, buttons and links work for people who cannot see or use a mouse | `npm run lint`, then the accessibility check in a browser |
 | A list may be empty, and a value may be missing | `npm run typecheck` |
 | No file, export, style or package that nothing uses | `npm test` |
