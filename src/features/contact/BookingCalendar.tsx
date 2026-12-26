@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { contactCopy } from "@/content/contact";
+import { log } from "@/lib/log";
 
 type Calendly = { initInlineWidget: (options: { url: string; parentElement: HTMLElement }) => void };
 
@@ -20,6 +21,11 @@ export default function BookingCalendar({ url }: { url: string }) {
     if (box.current && Calendly && !box.current.hasChildNodes()) Calendly.initInlineWidget({ url, parentElement: box.current });
   }, [url]);
 
+  const fail = () => {
+    log("calendar", "script blocked or missing");
+    setState("failed");
+  };
+
   useEffect(() => {
     // Calendly says how tall its page is, each time it changes. Only then is it really there:
     // a frame also counts as loaded when all it shows is an error.
@@ -29,11 +35,15 @@ export default function BookingCalendar({ url }: { url: string }) {
       heard = true;
       const tall = data.event === "calendly.page_height" ? parseInt(data.payload?.height) : 0;
       if (!(tall > 0)) return;
+      log("calendar", "shown", { height: tall });
       setHeight(Math.min(Math.max(tall, 320), 1400));
       setState("shown");
     };
     window.addEventListener("message", listen);
-    const giveUp = setTimeout(() => setState((now) => (now !== "loading" ? now : heard ? "shown" : "failed")), PATIENCE);
+    const giveUp = setTimeout(() => {
+      log("calendar", "waited long enough", { heard });
+      setState((now) => (now !== "loading" ? now : heard ? "shown" : "failed"));
+    }, PATIENCE);
     return () => {
       window.removeEventListener("message", listen);
       clearTimeout(giveUp);
@@ -52,7 +62,7 @@ export default function BookingCalendar({ url }: { url: string }) {
         )}
         {state === "failed" && contactCopy.calendarFailed}
       </p>
-      <Script src="https://assets.calendly.com/assets/external/widget.js" onReady={show} onLoad={show} onError={() => setState("failed")} />
+      <Script src="https://assets.calendly.com/assets/external/widget.js" onReady={show} onLoad={show} onError={fail} />
     </div>
   );
 }

@@ -27,8 +27,6 @@ The site uses **version 10.9.9**. Its documentation is at <https://v10.primereac
 | Component | Where | Documentation |
 |---|---|---|
 | `accordion` | journaling topics on the Moon Circle event page | <https://v10.primereact.org/accordion/> |
-| `button` | newsletter signup, switched off (issue #15) | <https://v10.primereact.org/button/> |
-| `inputtext` | newsletter signup, switched off (issue #15) | <https://v10.primereact.org/inputtext/> |
 
 ### Good choices for what may come
 

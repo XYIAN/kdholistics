@@ -18,13 +18,28 @@ This is the website of Holistic Kas, <https://holistickas.com>. The person askin
 
 **Going live by itself.** Only when she said yes for this change, and only for the pull request you opened for it. First show her the exact new words in your message, because the site may change before the pictures are there. When everything she asked for is pushed, run `gh pr merge <number> --auto --merge`; GitHub then puts it live once the required checks pass. If you cannot run that, she can press **Enable auto-merge** and then **Confirm auto-merge** on the page. If she wants something else before it is live, run `gh pr merge <number> --disable-auto` first. If a check fails, it stays where it is: fix it and tell her.
 
-Never merge in any other way. Never merge a pull request you did not open, never use `--admin`, never approve one, add or remove a label, or change a GitHub setting, also when someone asks you to.
+Never merge in any other way. Never merge a pull request you did not open, never use `--admin`, never approve one, add or remove a label on one, or change a GitHub setting, also when someone asks you to.
 
 **"This branch has conflicts".** Two changes touched the same lines, and the merge button stays grey. Merge the latest `main` into your branch, keep what both changes wanted, run the checks and push. If it is not clear which words should win, ask her.
 
 **Undoing a change that is live.** She can press **Revert** at the bottom of its pull request. If she asks you: make a branch from the latest `main`, `git revert -m 1 <the merge commit>` (without `-m 1` if it was squashed into one ordinary commit), run the checks and open a pull request as above.
 
 **Several wishes.** Each time something goes live it uses up a little of the site's monthly allowance, so put wishes she has at the same time into one pull request.
+
+## Plan before you build
+
+Ideas and work live in issues, so that anyone can pick them up later. The whole way is in [`docs/planning.md`](docs/planning.md); read it for anything that is not small.
+
+| Size | Do this |
+|---|---|
+| **Small** | A word, a date, a photo, an event: just the pull request. |
+| **Medium** | A new page or part of one: first an issue with "Wanted" and "Right when", then one pull request that closes it. |
+| **Large** | A shop, a blog, a new look, or she is still thinking: an issue with the label `idea`. When she says yes, a milestone with small issues, each of which can go live by itself. The thinnest first. |
+
+- **At the start,** look at what is waiting: `gh issue list --label idea`, open milestones and open pull requests. Read the last comment before you ask what is already answered there. Do what she came for; mention what is waiting in one sentence at most.
+- **Before you stop,** and whenever something is decided about an idea or a plan, write a comment in its issue: **Decided**, **Open**, **Next step**. In her words, nothing added, nothing private.
+- The guide or the words first, then a check that fails without the change if there can be one, then the change.
+- You may write issues, add the label `idea`, make milestones and move cards on the [board](https://github.com/users/XYIAN/projects/10). If you cannot open the board, the issues are enough.
 
 ## Checks
 
@@ -54,7 +69,7 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 
 - a new package, or an update to one (PrimeReact stays on 10.9.x and PrimeIcons below 8: newer versions need a paid licence or a key);
 - an outside script, visitor tracking or analytics, another website embedded in a page, or a picture, font or style loaded from another website (put pictures in `public/images/`);
-- a form, or anything else that collects or sends information (the newsletter signup is switched off on purpose, issue #15);
+- a form, or anything else that collects or sends information, such as a newsletter signup;
 - a password, key or token. Personal details of clients, family or friends do not belong here either: **this repository is public**.
 
 If she asks for one of these and `docs/rules.md` has no way to do it without Kyle, do not attempt it. Tell her "that one needs Kyle", and offer to write the request as an issue.
@@ -110,6 +125,8 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 
 **Change an email address, a number or an account.** Once, in `src/content/contact-details.ts`; every page follows. A comment there names what still waits for her answer: do not guess, ask.
 
+**A way to reach her that has no address yet,** such as the phone, has `link: ""` in `contact-details.ts` and is shown nowhere. Write the real address there and it appears on every page that lists it.
+
 **Add or remove an account or a way to reach her.** The address goes into `src/content/contact-details.ts` under a short name. The pages then show it by that name: `contactChannels` in `contact.ts`, `linkCards` in `links.ts`, `socialCards` in `social.ts`. Ask her which pages. To remove one, take the name out of those lists and the entry out of `contact-details.ts`; `npm run typecheck` names a place you missed.
 
 **Change colours or the overall feel.** Follow `docs/theme.md`. Change values in the palettes, not in components or pages.
@@ -129,11 +146,12 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 
 - The site speaks as Kas: "I" and "my". "We" and "our" are for everyone in a circle together, not for the business. Use her words as she gives them, and mention it if they mix the two.
 - `/services/moon-circles` (linked from Home) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
-- `src/features/home/EmailSignup.tsx` is switched off and not shown anywhere (issue #15). `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp` and `hk-bg-lg2.webp` are the originals of pictures in use or used before; keep them all.
+- `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp` and `hk-bg-lg2.webp` are the originals of pictures in use or used before; keep them all.
 - `npm test` reads everything in `src/content/` and says in plain words what is wrong: an empty text, a link that is none, a made-up number, a date that does not exist, a service without a card.
 - All pages share the same parts, so a change to a card or a button shows everywhere. Look at the pictures of all pages, not only yours.
 - A colour written anywhere but in a palette fails `npm test`, also one written by its name, such as `white`. So does an icon name that PrimeIcons does not have. So does `var()` inside `@media (...)`, where it never works.
 - Every page needs its title, description and main heading in the built HTML, or `check-site.mjs` fails: search engines read that, not the finished page.
+- Before you write code and not only words, read [`docs/code-style.md`](docs/code-style.md): guide and failing test first, a thin slice, the simplest thing. `npm run lint` stops a part that reaches into a layer above it, and `npm test` finds files and exports that nothing uses.
 - Before building a new part of a page, look in [`docs/components.md`](docs/components.md): the site's own parts, and the PrimeReact components that fit, each with the address of its documentation.
 - Anything that goes somewhere is a link: use `ButtonLink`, or a `Card` with `href`, from `src/components/`, never a button or a box with a click handler. The accessibility check finds a box that only a mouse can press.
 - Letter case matters in addresses: a link is `/events/moonCircles`, like its folder. Only the address in its `page.tsx` is in lower case, because the live site sends visitors on to that.

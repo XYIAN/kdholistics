@@ -7,7 +7,7 @@ export default function EventsPage() {
   return (
     <>
       <PageTop title={eventsCopy.title} lead={eventsCopy.tagline} />
-      <EventLists builtOn={today()} />
+      <EventLists builtOn={today(new Date())} />
     </>
   );
 }

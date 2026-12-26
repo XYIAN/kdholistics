@@ -2,8 +2,24 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
+// Next brings these plugins along and switches on a few of their rules. docs/code-style.md says what the rest is for.
+const accessibility = nextVitals.find(({ plugins }) => plugins?.["jsx-a11y"]).plugins["jsx-a11y"].configs.recommended.rules;
+
+/** Which layer may not be used from where. */
+const layer = (files, ...above) => ({
+  files,
+  rules: { "no-restricted-imports": ["error", { patterns: [{ group: above, message: "A layer uses only what is below it: docs/code-style.md." }] }] },
+});
+
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
+  { rules: { "import/no-cycle": "error", "import/no-duplicates": "error" } },
+  { files: ["src/**/*.{ts,tsx}"], rules: { ...accessibility, "no-console": "error", "@typescript-eslint/consistent-type-imports": ["error", { fixStyle: "inline-type-imports" }] } },
+  { files: ["src/lib/log.ts"], rules: { "no-console": "off" } },
+  layer(["src/content/**"], "**/lib/*", "**/components/*", "**/features/*", "**/app/*"),
+  layer(["src/lib/**"], "**/components/*", "**/features/*", "**/app/*"),
+  layer(["src/components/**"], "**/features/*", "**/app/*"),
+  layer(["src/features/**"], "**/features/*", "**/app/*", "../*"),
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".claude/worktrees/**"]),
 ]);

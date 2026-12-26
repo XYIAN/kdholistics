@@ -11,8 +11,7 @@ const { servicePages } = content.find(([file]) => file === "src/content/services
 const { homeServices } = content.find(([file]) => file === "src/content/home.ts")[1];
 const { servicesOverview } = content.find(([file]) => file === "src/content/services-overview.ts")[1];
 const { menuItems } = content.find(([file]) => file === "src/content/menu.ts")[1];
-/** Leftovers that wait for an answer from Kas: https://github.com/XYIAN/kdholistics/issues/52 */
-const { placeholders, requiredPages } = JSON.parse(readFileSync(`${root}scripts/known-issues.json`, "utf8"));
+const { requiredPages } = JSON.parse(readFileSync(`${root}scripts/known-issues.json`, "utf8"));
 
 /** Every piece of text in a file, with the way to it: ["contactCopy.title", "Schedule with Kas"], or ['events "Full Moon Circle".time', "7:00 PM"]. */
 function* texts(value, at = "") {
@@ -22,6 +21,8 @@ function* texts(value, at = "") {
     yield* texts(inside, name ? `${at} "${name}"` : at ? `${at}.${key}` : key);
   }
 }
+/** An address that is not known yet; such a channel is shown nowhere (src/lib/channels.ts). */
+const isWaiting = ({ at, text }) => /^channels\.\w+\.link$/.test(at) && text === "";
 const all = content.flatMap(([file, parts]) => [...texts(parts)].map(([at, text]) => ({ file, at, text })));
 
 /** Reports every slip at once, so that nobody has to fix them one by one. */
@@ -30,12 +31,12 @@ const none = (slips) => assert.equal(slips.length, 0, `\n${[...new Set(slips)].j
 test("the content is found", () => assert.ok(all.length > 200 && content.length > 10));
 
 test("nothing is empty", () => {
-  none(all.filter(({ at, text }) => !text.trim() && !at.endsWith(".alt")).map(({ file, at }) => `${file}: ${at} is empty. Write the words, or take the whole line out.`));
+  none(all.filter((one) => !one.text.trim() && !one.at.endsWith(".alt") && !isWaiting(one)).map(({ file, at }) => `${file}: ${at} is empty. Write the words, or take the whole line out.`));
 });
 
 test("every link looks like one", () => {
   const good = /^(\/|https:\/\/[\w-]+(\.[\w-]+)+(\/|\?|$)|mailto:[^\s@?]+@[\w-]+(\.[\w-]+)+(\?|$)|(tel|sms):\+\d{8,15}$)/;
-  const links = all.filter(({ at }) => /(^|\.)(link|href|url|path|bookingCalendar)$/.test(at));
+  const links = all.filter((one) => !isWaiting(one) && /(^|\.)(link|href|url|path|bookingCalendar)$/.test(one.at));
   assert.ok(links.length > 15);
   none(
     links
@@ -49,12 +50,10 @@ test("the booking calendar is one at Calendly", () => {
   assert.match(bookingCalendar, /^https:\/\/calendly\.com\/[\w-]+(\/[\w-]+)?\/?$/, "src/content/contact-details.ts: bookingCalendar is shown inside the Contact page, so it must be an address at https://calendly.com/. Another service needs Kyle.");
 });
 
-test("no made-up words or addresses are left", (t) => {
+test("no made-up words or addresses are left", () => {
   const notes = /\b(TODO|FIXME|XXX)\b/; // in capitals only: "todo" is a word in Spanish
   const madeUp = /lorem ipsum|example\.(com|org)|your-?(name|email|link)|\+?1?234567890|\b555-?\d{4}\b/i;
-  none(all.filter(({ text }) => (notes.test(text) || madeUp.test(text)) && !placeholders.includes(text)).map(({ file, at, text }) => `${file}: ${at} is "${text}", which looks made up. Ask for the real one, or leave it out.`));
-  // Good news must not stop anyone, so this is only a note.
-  for (const text of placeholders) if (!all.some((one) => one.text === text)) t.diagnostic(`"${text}" is gone from the site. Kyle can take it out of scripts/known-issues.json.`);
+  none(all.filter(({ text }) => notes.test(text) || madeUp.test(text)).map(({ file, at, text }) => `${file}: ${at} is "${text}", which looks made up. Ask for the real one, or leave it out.`));
 });
 
 test("every service has an address of its own, and a way to it", () => {

@@ -14,5 +14,12 @@ export const contactCopy = {
   linksHeading: "Connect with Me",
 };
 
-/** The row of links under the calendar, in this order. The names are those in contact-details.ts. */
-export const contactChannels: ChannelName[] = ["instagram", "etsy", "email", "phone", "facebook", "youtube"];
+/** The row of links under the calendar, in this order. `channel` is a name in contact-details.ts, where the addresses are. */
+export const contactChannels: { channel: ChannelName }[] = [
+  { channel: "instagram" },
+  { channel: "etsy" },
+  { channel: "email" },
+  { channel: "phone" },
+  { channel: "facebook" },
+  { channel: "youtube" },
+];

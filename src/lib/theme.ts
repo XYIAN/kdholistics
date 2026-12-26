@@ -2,7 +2,7 @@ import { themes } from "@/themes";
 
 const KEY = "theme";
 const ids = themes.map(({ id }) => id);
-const first = ids[0];
+const first = themes[0].id;
 
 /** Runs in <head>, before anything is painted, so a remembered theme never flashes another one. */
 export const themeScript = `try{var t=localStorage.getItem("${KEY}");if(${JSON.stringify(ids)}.indexOf(t)>=0)document.documentElement.dataset.theme=t}catch(e){}`;

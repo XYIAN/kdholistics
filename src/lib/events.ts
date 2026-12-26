@@ -20,8 +20,8 @@ export function dayInWords(date: string, lastDay = date) {
   return `${from.month} ${from.number} to ${from.month === to.month ? "" : `${to.month} `}${end}`;
 }
 
-/** Today where the events are held, whatever the clock of the visitor says. */
-export function today(now = new Date()) {
+/** The day it is where the events are held, whatever the clock of the visitor says. */
+export function today(now: Date) {
   const found = new Map(inCalifornia.formatToParts(now).map(({ type, value }) => [type, value]));
   return `${found.get("year")}-${found.get("month")}-${found.get("day")}`;
 }

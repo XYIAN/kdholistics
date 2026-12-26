@@ -25,7 +25,7 @@ const Facts = ({ date, lastDay, time }: Event) => (
 
 /** The page is built once and visited for months, so the visitor's browser looks at the date again. */
 export default function EventLists({ builtOn }: { builtOn: string }) {
-  const now = useSyncExternalStore(never, () => today(), () => builtOn);
+  const now = useSyncExternalStore(never, () => today(new Date()), () => builtOn);
   const { upcoming, past } = sortEvents(events, now);
   return (
     <>
