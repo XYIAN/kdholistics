@@ -24,8 +24,26 @@ body {
 }
 
 a {
-  color: inherit;
   text-decoration: none;
+}
+
+/* A link that looks like a button keeps the button's own colour. :where() keeps this rule as weak as a plain "a". */
+a:where(:not(.p-button)) {
+  color: inherit;
+}
+
+/* PrimeReact adds these only on pages that have one of its own components, and only once its code runs. */
+.p-button {
+  display: inline-flex;
+  align-items: center;
+}
+
+.p-button-icon-only {
+  justify-content: center;
+}
+
+.p-button-label {
+  flex: 1 1 auto;
 }
 
 /* Global button styles */

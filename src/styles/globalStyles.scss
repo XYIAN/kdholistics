@@ -48,4 +48,36 @@ body {
 main {
   position: relative;
   z-index: 2;
+
+  // It takes the focus only so that reading goes on from there.
+  &:focus {
+    outline: none;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-primary-text);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-card);
+  color: var(--color-primary-text-dark);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+// The page behind the open phone menu stays where it is.
+html:has(dialog[open]) {
+  overflow: hidden;
 }

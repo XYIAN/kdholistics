@@ -18,17 +18,7 @@
   "missing-image": [
     "/images/moon-circle.webp"
   ],
-  "missing-link": [
-    "/resources/moon-calendar",
-    "/resources/journaling",
-    "/community",
-    "/courses",
-    "/services/consultations"
-  ],
   "big-image": [
-    "/images/hk-bg-sideb.png",
-    "/images/lotus_grey.png",
-    "/images/lotus_light.png",
     "/images/star-bg1.jpg"
   ]
 }

@@ -8,9 +8,9 @@ export default function ServicesLayout({
   children: React.ReactNode;
 }) {
   return (
-    <main className="services-container">
+    <div className="services-container">
       <div className="animated-background"></div>
       {children}
-    </main>
+    </div>
   );
 }

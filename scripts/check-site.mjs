@@ -4,7 +4,10 @@
 //   2. an image path in the code that has no file
 //   3. a new oversized image
 //   4. a page that disappeared from the build
-//   5. a picture that says where it was taken
+//   5. a page whose HTML has no title, description or heading, so search engines find it empty,
+//      or that names another page as its own address, as a copied page file does
+//   6. a link in the built pages that goes nowhere, however its address was put together
+//   7. a picture that says where it was taken
 // Known problems that already existed are listed in scripts/known-issues.json so the check
 // passes today but fails on anything new. Remove an entry when the problem is fixed.
 import fs from "node:fs";
@@ -86,12 +89,32 @@ for (const f of walk(path.join(root, "public")).filter((f) => /\.(png|jpe?g|webp
 for (const route of known.requiredPages)
   if (!exists(route)) problems.push({ kind: "missing-page", key: route, msg: `page ${route} is not in the build` });
 
+const checked = new Set(linkRefs.keys());
+for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) === "index.html" && !/\/(404|_not-found)\//.test(rel(f)))) {
+  const html = fs.readFileSync(file, "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
+  const route = rel(path.dirname(file)).replace(/^out/, "") || "/";
+  for (const [what, pattern] of [["title", /<title>[^<]+<\/title>/], ["description", /<meta name="description" content="[^"]+"/], ["heading", /<h1[^>]*>\s*[^<\s]/]])
+    if (!pattern.test(html)) problems.push({ kind: "empty-page", key: `${route} ${what}`, msg: `page ${route} has no ${what} in its HTML` });
+  // Without a title of its own a page gets the site's name, which only the Links page is called.
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
+  if (title === "Holistic Kas" && route !== "/links") problems.push({ kind: "empty-page", key: `${route} own title`, msg: `page ${route} has no title of its own` });
+  // The host serves addresses in lower case, so a difference in capitals is right.
+  const own = html.match(/<link rel="canonical" href="https?:\/\/[^/"]+([^"]*)"/)?.[1];
+  if (own !== undefined && own.toLowerCase().replace(/\/$/, "") !== route.toLowerCase().replace(/\/$/, ""))
+    problems.push({ kind: "wrong-address", key: route, msg: `page ${route} says its address is ${own}: change the address in its page.tsx` });
+  for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="(\/[^"#?]*)/g)) {
+    if (checked.has(href) || checked.has(href.replace(/\/$/, ""))) continue;
+    checked.add(href);
+    if (!exists(href)) problems.push({ kind: "missing-link", key: href.replace(/\/$/, ""), msg: `link ${href} (on page ${route}) has no page` });
+  }
+}
+
 const isKnown = (p) => (known[p.kind] ?? []).includes(p.key);
 const fresh = problems.filter((p) => !isKnown(p));
 const stillKnown = problems.filter(isKnown);
 const stale = Object.entries(known).filter(([k]) => k !== "requiredPages").flatMap(([k, list]) => list.filter((key) => !problems.some((p) => p.kind === k && p.key === key)).map((key) => `${k}: ${key}`));
 
-console.log(`Checked ${linkRefs.size} links, ${imageRefs.size} image references.`);
+console.log(`Checked ${checked.size} links, ${imageRefs.size} image references.`);
 for (const p of stillKnown) console.log(`known   ${p.msg}`);
 for (const s of stale) console.log(`fixed?  ${s} is in scripts/known-issues.json but no longer a problem; remove it`);
 for (const p of fresh) console.log(`ERROR   ${p.msg}`);

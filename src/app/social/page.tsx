@@ -1,13 +1,9 @@
-"use client";
+import { socialCopy } from "@/content/social";
 import SocialPage from "@/features/social/SocialPage";
-import React from "react";
+import { pageMetadata } from "@/lib/metadata";
 
-const page = () => {
-  return (
-    <div>
-      <SocialPage />
-    </div>
-  );
-};
+export const metadata = pageMetadata("/social/", socialCopy.title, socialCopy.subtitle);
 
-export default page;
+export default function Page() {
+  return <SocialPage />;
+}
