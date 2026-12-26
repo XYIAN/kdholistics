@@ -77,6 +77,7 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and
 - For the owner: [`docs/for-kas.md`](docs/for-kas.md)
 - For AI assistants: [`AGENTS.md`](AGENTS.md)
 - Colours, type and pictures: [`docs/theme.md`](docs/theme.md)
+- How ideas and work are planned: [`docs/planning.md`](docs/planning.md)
 - How changes are proposed, checked and approved: [`docs/collaboration.md`](docs/collaboration.md)
 
 ## Security

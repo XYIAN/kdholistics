@@ -1,0 +1,23 @@
+name: "Idea to think about"
+description: "Something bigger, or not clear yet: a shop, a blog, a new offer. Nothing gets built until you say so."
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is the idea?
+      description: "As rough as you like. Anyone can read this, so no client names, private addresses, phone numbers or passwords."
+      placeholder: I would like people to be able to buy my candles.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would be better with it?
+      placeholder: People ask me at every circle where they can get them.
+  - type: textarea
+    id: open
+    attributes:
+      label: What are you not sure about yet?
+      placeholder: Whether prices belong on the site.
