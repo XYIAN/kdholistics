@@ -14,19 +14,20 @@ export default function BookingCalendar({ url }: { url: string }) {
   const [state, setState] = useState<"loading" | "shown" | "failed">("loading");
   const [height, setHeight] = useState<number>();
 
-  // Also runs when a visitor comes back to this page, when the script itself does nothing any more.
+  // onReady and onLoad both call this: next/script leaves one of them out when a visitor comes back to this page.
   const show = useCallback(() => {
     const { Calendly } = window as typeof window & { Calendly?: Calendly };
-    if (!box.current || !Calendly || box.current.hasChildNodes()) return;
-    Calendly.initInlineWidget({ url, parentElement: box.current });
-    box.current.querySelector("iframe")?.addEventListener("load", () => setState("shown"));
+    if (box.current && Calendly && !box.current.hasChildNodes()) Calendly.initInlineWidget({ url, parentElement: box.current });
   }, [url]);
 
   useEffect(() => {
-    // Calendly says how tall its page is, each time it changes.
+    // Calendly says how tall its page is, each time it changes. Only then is it really there:
+    // a frame also counts as loaded when all it shows is an error.
     const listen = ({ origin, data }: MessageEvent) => {
       const tall = origin === "https://calendly.com" && data?.event === "calendly.page_height" ? parseInt(data.payload?.height) : 0;
-      if (tall > 0) setHeight(Math.min(Math.max(tall, 320), 1400));
+      if (!(tall > 0)) return;
+      setHeight(Math.min(Math.max(tall, 320), 1400));
+      setState("shown");
     };
     window.addEventListener("message", listen);
     const giveUp = setTimeout(() => setState((now) => (now === "loading" ? "failed" : now)), PATIENCE);
@@ -48,7 +49,7 @@ export default function BookingCalendar({ url }: { url: string }) {
         )}
         {state === "failed" && contactCopy.calendarFailed}
       </p>
-      <Script src="https://assets.calendly.com/assets/external/widget.js" onReady={show} onError={() => setState("failed")} />
+      <Script src="https://assets.calendly.com/assets/external/widget.js" onReady={show} onLoad={show} onError={() => setState("failed")} />
     </div>
   );
 }
