@@ -10,8 +10,9 @@ import { menuItems } from "@/content/menu";
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  // The page the menu was opened on. On any other page it is closed, also after the browser's Back button.
+  // The page the menu was opened on. Leaving that page closes it, also with the browser's Back button.
   const [openOn, setOpenOn] = useState<string>();
+  if (openOn && openOn !== pathname) setOpenOn(undefined);
   const open = openOn === pathname;
   const close = () => setOpenOn(undefined);
   const button = useRef<HTMLButtonElement>(null);
@@ -19,11 +20,12 @@ export default function SiteHeader() {
 
   useEffect(() => {
     if (!open) return;
+    const entries = menu.current;
     // The page behind the menu cannot be scrolled, read out or reached with the keyboard.
     const behind = document.querySelectorAll<HTMLElement>(".skip-link, main, .site-footer");
     behind.forEach((part) => (part.inert = true));
     document.documentElement.classList.add("menu-open");
-    menu.current?.querySelector("a")?.focus();
+    entries?.querySelector("a")?.focus();
 
     const onKey = ({ key }: KeyboardEvent) => {
       if (key !== "Escape") return;
@@ -36,6 +38,8 @@ export default function SiteHeader() {
     wide.addEventListener("change", close);
     return () => {
       behind.forEach((part) => (part.inert = false));
+      // Escape has given the focus back to the button. Otherwise reading goes on with the page.
+      if (entries?.contains(document.activeElement)) document.getElementById("content")?.focus({ preventScroll: true });
       document.documentElement.classList.remove("menu-open");
       removeEventListener("keydown", onKey);
       wide.removeEventListener("change", close);

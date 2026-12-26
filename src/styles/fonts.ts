@@ -5,6 +5,6 @@ import { Almarai, Libre_Baskerville } from "next/font/google";
 /** All normal text. */
 const text = Almarai({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-text" });
 /** Headings and the "Holistic Kas" name in the menu. */
-const display = Libre_Baskerville({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-display" });
+const display = Libre_Baskerville({ subsets: ["latin"], weight: "400", variable: "--font-display" });
 
 export const fontVariables = `${text.variable} ${display.variable}`;

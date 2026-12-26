@@ -122,8 +122,12 @@ const bytesSent = (file) => {
 for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) === "index.html" && !/\/(404|_not-found)\//.test(rel(f)))) {
   // Everything the page itself asks for. noModule scripts are for browsers from before 2018.
   const html = fs.readFileSync(file, "utf8").replace(/<script[^>]*\snoModule[^>]*>/gi, "");
-  const parts = new Set([...html.matchAll(/<(?:img|script|link)\b[^>]*?\s(?:src|href)="(\/(?:_next|images)\/[^"?]+)/g)].map((m) => path.join(root, "out", m[1])).filter((f) => fs.existsSync(f)));
-  const total = [file, ...parts].reduce((sum, f) => sum + bytesSent(f), 0);
+  // Of a photo in several cuts, a visitor gets one. The heaviest counts.
+  const cuts = [...html.matchAll(/<picture>[\s\S]*?<\/picture>/g)].map(([photo]) =>
+    [...photo.matchAll(/\/images\/[^"'\s,?]+/g)].map(([file]) => path.join(root, "out", file)).filter((f) => fs.existsSync(f)).sort((a, b) => bytesSent(b) - bytesSent(a))[0],
+  );
+  const parts = new Set([...html.replace(/<picture>[\s\S]*?<\/picture>/g, "").matchAll(/<(?:img|script|link)\b[^>]*?\s(?:src|href)="(\/(?:_next|images)\/[^"?]+)/g)].map((m) => path.join(root, "out", m[1])).filter((f) => fs.existsSync(f)));
+  const total = [file, ...parts, ...cuts.filter(Boolean)].reduce((sum, f) => sum + bytesSent(f), 0);
   const route = rel(path.dirname(file)).replace(/^out/, "") || "/";
   heaviest = total > heaviest.total ? { route, total } : heaviest;
   if (total > MAX_PAGE_BYTES) problems.push({ kind: "heavy-page", key: route, msg: `page ${route} is ${(total / 1024).toFixed(0)} KB to load (limit ${MAX_PAGE_BYTES / 1024} KB): a new picture is the likely cause` });
