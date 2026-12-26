@@ -48,7 +48,8 @@ export default function SiteHeader() {
         </button>
       </div>
 
-      {/* A click on the dialog itself, not on what is in it, is a click on the backdrop. */}
+      {/* A click on the dialog itself, not on what is in it, is a click on the backdrop. Keys have Escape and the Close button. */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
       <dialog ref={menu} className="sheet" aria-label="Menu" onClick={(event) => event.target === event.currentTarget && closeMenu()}>
         <div>
           <div className="sheet-top">
