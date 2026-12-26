@@ -1,7 +1,8 @@
 import Image from "next/image";
 import ButtonLink from "@/components/ButtonLink";
 import { contactCopy, contactPhoto } from "@/content/contact";
-import { channels, emailAddress } from "@/content/contact-details";
+import { channels, waysToReach } from "@/content/contact-details";
+import { reachable } from "@/lib/channels";
 import "@/styles/components/_photo-beside.scss";
 
 export default function ContactPage() {
@@ -15,8 +16,9 @@ export default function ContactPage() {
           </p>
         ))}
         <div className="with-button side-by-side-buttons">
-          <ButtonLink label={emailAddress} icon={channels.email.icon} href={channels.email.link} />
-          <ButtonLink quiet label={contactCopy.instagramName} about={channels.instagram.name} icon={channels.instagram.icon} href={channels.instagram.link} />
+          {reachable(waysToReach, channels).map(({ channel, label, name, icon, link }, i) => (
+            <ButtonLink key={channel} quiet={i > 0} label={label} about={name} icon={icon} href={link} />
+          ))}
         </div>
       </div>
       <Image src={contactPhoto.src} alt={contactPhoto.alt} width={960} height={1280} priority />

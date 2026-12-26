@@ -2,7 +2,8 @@ import Image from "next/image";
 import ButtonLink from "@/components/ButtonLink";
 import Section from "@/components/Section";
 import { aboutContact, aboutCopy, aboutParts, aboutPhoto } from "@/content/about";
-import { channels, emailAddress } from "@/content/contact-details";
+import { channels, waysToReach } from "@/content/contact-details";
+import { reachable } from "@/lib/channels";
 import "@/styles/components/_photo-beside.scss";
 
 /** "work *with* them": what stands between stars is slanted. */
@@ -26,8 +27,10 @@ export default function AboutPage() {
         </div>
       </div>
       <Section band sideBySide heading={aboutContact.heading} text={aboutContact.text}>
-        <div className="with-button">
-          <ButtonLink label={emailAddress} icon={channels.email.icon} href={channels.email.link} />
+        <div className="with-button side-by-side-buttons">
+          {reachable(waysToReach, channels).map(({ channel, label, name, icon, link }, i) => (
+            <ButtonLink key={channel} quiet={i > 0} label={label} about={name} icon={icon} href={link} />
+          ))}
         </div>
       </Section>
     </>

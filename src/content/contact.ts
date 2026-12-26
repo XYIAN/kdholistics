@@ -1,5 +1,5 @@
 // Text for the Contact page, in Kas's own words. Layout lives in src/features/contact/ContactPage.tsx.
-// The buttons go to her email address and her Instagram account, which are in contact-details.ts.
+// Where the button goes is in contact-details.ts: `waysToReach`.
 
 export const contactCopy = {
   title: "Connect",
@@ -11,8 +11,6 @@ export const contactCopy = {
     "Feel free to reach out — I’m always happy to connect.",
     "Whether you’re looking for guidance, learning more about numerology, or exploring holistic offerings, this space is open.",
   ],
-  /** On the button to Instagram. */
-  instagramName: "@holistickas",
 };
 
 /** The photo beside the words. `alt` says what is in it, for people who cannot see it. */

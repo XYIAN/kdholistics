@@ -35,7 +35,7 @@ export const aboutParts = [
   },
 ];
 
-/** The darker band at the end. The button under it is her email address, from contact-details.ts. */
+/** The darker band at the end. Where the button under it goes is in contact-details.ts: `waysToReach`. */
 export const aboutContact = {
   heading: "Contact us",
   text: ["Interested in working together?", "We can’t wait to hear from you!"],

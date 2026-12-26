@@ -16,12 +16,13 @@ export const channels = {
   linkedin: { name: "LinkedIn", icon: "pi pi-linkedin", link: "https://linkedin.com/in/kasdilbeck" },
   spotify: { name: "Spotify", icon: "pi pi-headphones", link: "https://open.spotify.com/user/holistickas" },
 
-  // QUESTIONS FOR KAS (issue #52). Until she answers 2 and 3, the site shows what it always showed. Do not guess.
+  // QUESTIONS FOR KAS (issue #52). Until she answers, no email address is shown anywhere, and the shops are as they always were. Do not guess.
   // 1. What is the phone number, or should there be none? Written here as "tel:+1..." it appears on the Contact page.
   phone: { name: "Phone", icon: "pi pi-phone", link: "" },
-  // 2. Which email address is right? Then keep `email`, and remove `emailOnSocial` here and in social.ts.
-  email: { name: "Email", icon: "pi pi-envelope", link: "mailto:contact@kdholistics.com" },
-  emailOnSocial: { name: "Email", icon: "pi pi-envelope", link: "mailto:holistickas@gmail.com" },
+  // 2. Which email address is right? Written here as "mailto:..." in `email`, it can be shown again: see `waysToReach` below.
+  //    Then remove `emailOnSocial` here, and use `email` in social.ts.
+  email: { name: "Email", icon: "pi pi-envelope", link: "" },
+  emailOnSocial: { name: "Email", icon: "pi pi-envelope", link: "" },
   // 3. Which shop is right? Then keep `etsy`, and remove `etsyOnSocial` here and in social.ts.
   etsy: { name: "Etsy Shop", icon: "pi pi-shopping-bag", link: "https://etsy.com/shop/holistickas" },
   etsyOnSocial: { name: "Etsy", icon: "pi pi-shopping-bag", link: "https://kdsholisticgoods.etsy.com" },
@@ -29,8 +30,11 @@ export const channels = {
 
 export type ChannelName = keyof typeof channels;
 
-/** The email address as people read it. */
-export const emailAddress = channels.email.link.replace("mailto:", "");
+/**
+ * The buttons on the Contact page and in the darker band on the About page. The first one is the filled one.
+ * Another way to reach her is another line, such as { channel: "email", label: "Send an email" }.
+ */
+export const waysToReach: { channel: ChannelName; label: string }[] = [{ channel: "instagram", label: "@holistickas" }];
 
-/** The booking calendar. Shown nowhere for now: the Contact page is email only (issue #114). Kept here for when it comes back. */
+/** The booking calendar. Shown nowhere for now: the Contact page leads to Instagram (issue #114). Kept here for when it comes back. */
 export const bookingCalendar = "https://calendly.com/holistickas";
