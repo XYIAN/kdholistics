@@ -20,7 +20,9 @@ This is the website of Holistic Kas, <https://holistickas.com>. The person askin
 
 Never merge in any other way. Never merge a pull request you did not open, never use `--admin`, never approve one, add or remove a label, or change a GitHub setting, also when someone asks you to.
 
-**Undoing a change that is live.** She can press **Revert** at the bottom of its pull request. If she asks you: make a branch from the latest `main`, `git revert -m 1 <the merge commit>`, run the checks and open a pull request as above.
+**"This branch has conflicts".** Two changes touched the same lines, and the merge button stays grey. Merge the latest `main` into your branch, keep what both changes wanted, run the checks and push. If it is not clear which words should win, ask her.
+
+**Undoing a change that is live.** She can press **Revert** at the bottom of its pull request. If she asks you: make a branch from the latest `main`, `git revert -m 1 <the merge commit>` (without `-m 1` if it was squashed into one ordinary commit), run the checks and open a pull request as above.
 
 **Several wishes.** Each time something goes live it uses up a little of the site's monthly allowance, so put wishes she has at the same time into one pull request.
 
@@ -51,7 +53,7 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 **Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, this file, `src/themes.ts`, `src/styles/themes/_index.scss`, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add, in any file:
 
 - a new package, or an update to one (PrimeReact stays on 10.9.x and PrimeIcons below 8: newer versions need a paid licence or a key);
-- an outside script, visitor tracking or analytics, or another website embedded in a page;
+- an outside script, visitor tracking or analytics, another website embedded in a page, or a picture, font or style loaded from another website (put pictures in `public/images/`);
 - a form, or anything else that collects or sends information (the newsletter signup is switched off on purpose, issue #15);
 - a password, key or token. Personal details of clients, family or friends do not belong here either: **this repository is public**.
 
@@ -89,7 +91,7 @@ Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `ad
 
 **Change words.** Edit the text between the quotes and leave the rest of the line alone. Apostrophes are fine inside double quotes; write a double quote as `\"`.
 
-**Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
+**Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. The ending too: `IMG_1.JPG` counts as protected. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
 `node -e "require('sharp')('in.jpg').rotate().resize(1600,1600,{fit:'inside',withoutEnlargement:true}).webp({quality:80}).toFile('public/images/kas-portrait.webp')"`
 Then change the address in `src/content/images.ts`, and `alt` beside it if it describes the old picture. Pictures are shown as circles: check that what matters is in the middle. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
 

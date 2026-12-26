@@ -34,5 +34,5 @@ body:
   - type: input
     id: link
     attributes:
-      label: Where should the "Schedule Now" button go?
+      label: Where should the "Reserve Your Space" button go?
       description: Leave empty to send people to your Contact page, like the other events.
