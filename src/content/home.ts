@@ -5,7 +5,7 @@ export const homeCopy = {
   title: "Holistic Kas",
   line1: "Holistic Health & Wellness",
   line2: "Nurturing Mind, Body, and Spirit",
-  heroButton: "Schedule Your Session",
+  heroButton: "Schedule a Session",
   servicesHeading: "Our Services",
   learnMore: "Learn More",
   aboutHeading: "About Us",

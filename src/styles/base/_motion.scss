@@ -1,0 +1,53 @@
+// Stop all motion: see src/lib/motion.ts. Write transitions and animations as usual; this stills them.
+@mixin still {
+  :where(:root[data-motion="still"]) & {
+    @content;
+  }
+
+  // Without JavaScript there is no attribute, and the system decides.
+  @media (prefers-reduced-motion: reduce) {
+    :where(:root:not([data-motion])) & {
+      @content;
+    }
+  }
+}
+
+*,
+*::before,
+*::after,
+*::backdrop {
+  @include still {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.when-still,
+:root[data-motion="still"] .when-moving,
+:root:not([data-motion]) .needs-script {
+  display: none;
+}
+
+:root[data-motion="still"] .when-still {
+  display: inline;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+
+// Parts of a page rise into place as they are scrolled to. The browser ties this to the scroll position by
+// itself, so nothing ever waits for a script to become visible, and browsers that cannot do it just show the page.
+@supports (animation-timeline: view()) {
+  @media screen {
+    :root[data-motion="full"] .rises {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 14rem);
+    }
+  }
+}

@@ -1,0 +1,113 @@
+// The first thing on every page: a soft light, in the dark themes a few stars, the title and maybe a round picture.
+.page-top {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(60rem 34rem at 78% -10%, color-mix(in srgb, var(--glow) 16%, transparent), transparent 70%);
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 22%, var(--text), transparent), radial-gradient(1px 1px at 31% 68%, var(--text), transparent),
+      radial-gradient(1.5px 1.5px at 47% 14%, var(--glow), transparent), radial-gradient(1px 1px at 63% 44%, var(--text), transparent),
+      radial-gradient(2px 2px at 82% 74%, var(--glow), transparent), radial-gradient(1px 1px at 91% 18%, var(--text), transparent);
+    background-size: 26rem 22rem;
+    opacity: var(--stars);
+    content: "";
+    animation: twinkle 7s ease-in-out infinite alternate;
+  }
+
+  > .inside {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+    padding-block: clamp(2.5rem, 1rem + 6vw, 6rem) var(--space-5);
+    // It only moves: words that fade in count as not there yet, and make a page slow.
+    animation: settle var(--slow) ease-out;
+  }
+
+  .lead {
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 48rem) {
+    &.with-picture > .inside {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: calc(var(--stars) * 0.45);
+  }
+}
+
+.back {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: var(--control-size);
+}
+
+.moon {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 22rem);
+
+  img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &::before {
+    position: absolute;
+    inset: -12%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 55%, transparent) 60%, transparent);
+    content: "";
+    animation: breathe 9s ease-in-out infinite alternate;
+  }
+
+  @media (max-width: 47.99rem) {
+    order: -1;
+    justify-self: start;
+    width: 10rem;
+  }
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+
+// No picture file: it takes the colours of the theme. Light from the upper left, a soft shadow on the other side.
+.drawn-moon {
+  --mark: color-mix(in srgb, var(--glow) 82%, var(--text-soft));
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 32%, transparent 52%, color-mix(in srgb, var(--on-accent) 62%, transparent) 100%),
+    radial-gradient(ellipse 13% 11% at 62% 30%, var(--mark) 55%, transparent), radial-gradient(ellipse 19% 16% at 38% 60%, var(--mark) 50%, transparent),
+    radial-gradient(ellipse 9% 9% at 66% 62%, var(--mark) 50%, transparent), radial-gradient(ellipse 11% 8% at 30% 32%, var(--mark) 45%, transparent),
+    radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--glow) 30%, white), var(--glow) 85%);
+}

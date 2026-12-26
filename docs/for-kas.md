@@ -45,14 +45,14 @@ Say if older events should come off.
 **Change the colours**
 > Make the whole site feel a little warmer, more like honey and terracotta. Keep the text easy to read.
 
-Describe the feeling, or attach a picture you like. Expect to go back and forth once or twice.
+Visitors see the dark "Moonlit" colours first and can pick others at the bottom of every page, so say which one you mean if it is not that one. Describe the feeling, or attach a picture you like. Expect to go back and forth once or twice.
 
 **Add a page**
 > Add a page called Sound Baths that looks like the Energy Work page. Put it on the Services page too. Here are the words: …
 
 Give it a line for under the title, a paragraph about it, three or four things you offer with a sentence each, the benefits, what the button should say, and one sentence for its card on the Services page. If you like, add a heading and a sentence to go above the button.
 
-The menu at the top fits five entries comfortably. If you want a sixth, tablets will show the menu button that phones have.
+The menu at the top has room for seven short entries. Phones and tablets show a menu button instead.
 
 ## How long it takes
 

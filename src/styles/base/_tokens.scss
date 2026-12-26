@@ -1,0 +1,29 @@
+// Sizes. clamp(phone, in between, computer): they grow with the screen, so few rules need a screen width.
+:root {
+  // The two typefaces are in src/styles/fonts.ts
+  --font: var(--font-text), system-ui, sans-serif;
+  --font-heading: var(--font-display), Georgia, serif;
+
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-h1: clamp(2.375rem, 1.65rem + 3.2vw, 4rem);
+  --text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --text-h3: 1.3125rem;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  --measure: 40rem;
+  --page-width: 70rem;
+  --page-edge: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);
+  --radius: 1.25rem;
+  --radius-control: 1.5rem;
+  --control-size: 2.75rem;
+
+  --quick: 180ms;
+  --slow: 700ms;
+}

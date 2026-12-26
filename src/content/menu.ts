@@ -1,7 +1,6 @@
-// The menu at the top of every page, and the slide-out menu on phones.
+// The menu at the top of every page, in the slide-out menu on phones, and in the footer.
 // `label` is the word people see; `path` is the page's address and must start with "/".
-// There is room for five. A sixth is cut off on tablets unless the phone-style menu button takes over
-// there: change 768px to 1023px in src/components/Navigation/Navigation.module.css.
+// There is room for seven short entries. Phones and tablets show a menu button instead.
 
 export const menuItems = [
   { label: "About", path: "/about" },

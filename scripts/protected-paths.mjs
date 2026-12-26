@@ -29,7 +29,7 @@ const RISKY = [
   [/<iframe\b/i, "embeds another website"],
   [/\bfetch\(|XMLHttpRequest|sendBeacon|<form\b/i, "sends or collects data"],
   [/\bsk[-_](live|test|ant|proj)[-_]?\w{8,}|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_\w{20,}|\bAIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY/, "looks like a secret key"],
-  [/from\s+["'](?!\.|@\/|react["']|next\/(image|link|navigation|font\/google)["']|framer-motion["']|prime(react|icons|flex)\b)[^"']+["']/, "uses a package the site does not already use"],
+  [/from\s+["'](?!\.|@\/|react["']|next\/(image|link|navigation|font\/google)["']|prime(react|icons)\b)[^"']+["']/, "uses a package the site does not already use"],
 ];
 
 /** @param files entries of GitHub's "list pull request files" answer */

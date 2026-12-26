@@ -1,0 +1,13 @@
+// The booking calendar is another company's page, white in every theme.
+.calendar {
+  height: 44rem;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  iframe {
+    display: block;
+    border: 0;
+  }
+}

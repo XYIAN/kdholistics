@@ -6,7 +6,7 @@ import { APPROVAL_LABEL, findProtectedChanges, isApproved, isProtected } from ".
 const file = (filename, added = "", extra = {}) => ({ filename, changes: 1, patch: `@@ -1 +1 @@\n+${added}`, ...extra });
 
 test("words, pictures, styles and pages are open", () => {
-  for (const f of ["src/content/home.ts", "src/constants/events.ts", "public/images/new.webp", "src/styles/theme.scss", "src/app/page.tsx", "src/app/services/sound-baths/page.tsx"]) assert.equal(isProtected(f), false, f);
+  for (const f of ["src/content/home.ts", "src/constants/events.ts", "public/images/new.webp", "src/styles/themes/palettes/_moonlit-dark.scss", "src/app/page.tsx", "src/app/services/sound-baths/page.tsx"]) assert.equal(isProtected(f), false, f);
 });
 
 test("packages, checks, settings, rules and unknown files are protected", () => {
@@ -18,7 +18,7 @@ test("renaming a protected file into an open folder is still caught", () => {
 });
 
 test("a normal change passes", () => {
-  assert.deepEqual(findProtectedChanges([file("src/content/home.ts", 'title: "Fetch some calm (from the script of life)",'), file("src/app/page.tsx", 'import { motion } from "framer-motion";')]), []);
+  assert.deepEqual(findProtectedChanges([file("src/content/home.ts", 'title: "Fetch some calm (from the script of life)",'), file("src/app/page.tsx", 'import { Button } from "primereact/button";')]), []);
 });
 
 test("scripts, tracking, forms, embeds, keys and new packages are caught in open files", () => {

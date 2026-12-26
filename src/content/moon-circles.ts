@@ -1,7 +1,8 @@
-// Text for the Moon Circles service page (/services/moon-circles). Layout lives in src/features/services/MoonCirclesServicePage.tsx.
-// `icon` is a PrimeIcons class.
+// Text for the Moon Circles service page (/services/moon-circles). The layout is src/features/services/ServicePage.tsx.
+// `icon` is a PrimeIcons class. The Moon Circle event page (/events/moonCircles) is in moon-circle-event.ts.
+import type { ServiceContent } from "@/content/services";
 
-export const moonCircles = {
+export const moonCircles: ServiceContent = {
   title: "Moon Circles",
   tagline: "Connect with lunar wisdom and community in sacred gathering spaces",
   aboutHeading: "About Moon Circles",
@@ -31,15 +32,32 @@ export const moonCircles = {
   ctaButton: "Reserve Your Space",
 };
 
-/** Top of the older Moon Circles page (/services/mooncircles). The rest of its words are in src/features/services/OlderMoonCirclesPage.tsx. */
+/** The older Moon Circles page (/services/mooncircles). Layout: src/features/services/OlderMoonCirclesPage.tsx. */
 export const olderMoonCircles = {
+  back: "Back to Our Services",
   title: "Moon Circles",
   tagline: "Connect with the lunar energy",
-};
-
-/** Top of the Moon Circle event page (/events/moonCircles). The rest of its words are in src/features/events/moonCircles/. */
-export const moonCircleCeremonies = {
-  title: "Moon Circle Ceremonies",
-  intro:
-    "Join us for a sacred gathering where we honor the lunar cycles, connect with our inner wisdom, and share in the collective energy of community healing and transformation.",
+  aboutHeading: "About Moon Circles",
+  about:
+    "Moon Circles are sacred gatherings that honor the lunar cycles and provide a space for spiritual growth, connection, and healing. These intimate ceremonies combine ancient wisdom with modern practices to help you align with natural rhythms and tap into your inner power.",
+  expectHeading: "What to Expect",
+  expect: [
+    "Guided meditation and breathwork",
+    "Intention setting and manifestation practices",
+    "Energy healing and chakra balancing",
+    "Sacred sound healing",
+    "Community sharing and support",
+  ],
+  benefitsHeading: "Benefits",
+  benefits: [
+    "Deep spiritual connection and growth",
+    "Enhanced intuition and self-awareness",
+    "Emotional healing and release",
+    "Connection with like-minded individuals",
+    "Regular practice for personal transformation",
+  ],
+  ctaHeading: "Join Our Next Circle",
+  ctaText:
+    "Experience the transformative power of Moon Circles. Our gatherings are held monthly, aligned with the lunar cycles.",
+  ctaButton: "Reserve Your Space",
 };

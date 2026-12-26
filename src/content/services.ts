@@ -1,9 +1,12 @@
-// Text for the service pages. Edit the words here; the layout lives in src/features/services/.
+// Text for the service pages. Edit the words here; the layout, one for all of them, is src/features/services/ServicePage.tsx.
+
 export interface ServiceContent {
   title: string;
   tagline: string;
   aboutHeading: string;
   description: string;
+  /** Optional: a second paragraph. */
+  aboutExtra?: string;
   approachesHeading: string;
   /** `icon` is a PrimeIcons class, see node_modules/primeicons/primeicons.css for the names this version has */
   approaches: { title: string; description: string; icon: string }[];
@@ -13,6 +16,9 @@ export interface ServiceContent {
   ctaText?: string;
   ctaButton: string;
 }
+
+/** The same on every service page. */
+export const benefitsHeading = "Benefits";
 
 export const energyWork: ServiceContent = {
   title: "Energy Work",
@@ -38,7 +44,7 @@ export const energyWork: ServiceContent = {
   ],
   ctaHeading: "Experience Energy Healing",
   ctaText:
-    "Ready to restore your energy balance? Book a session to begin your healing journey.",
+    "Ready to restore your energy balance? Schedule a session to begin your healing journey.",
   ctaButton: "Schedule a Session",
 };
 
@@ -50,7 +56,7 @@ export const holisticHealing: ServiceContent = {
     "At Holistic Kas, we embrace a comprehensive approach to healing that addresses the physical, emotional, mental, and spiritual aspects of well-being. Our holistic healing services are designed to support your body's natural healing abilities while promoting balance and harmony in all areas of your life.",
   approachesHeading: "Our Approaches",
   approaches: [
-    { title: "Natural Remedies", description: "Using nature's healing power for optimal wellness", icon: "pi pi-leaf" },
+    { title: "Natural Remedies", description: "Using nature's healing power for optimal wellness", icon: "pi pi-sparkles" },
     { title: "Mind-Body Connection", description: "Integrating mental and physical well-being", icon: "pi pi-heart" },
     { title: "Energy Balance", description: "Harmonizing your body's energy systems", icon: "pi pi-sun" },
     { title: "Lifestyle Support", description: "Creating sustainable healthy habits", icon: "pi pi-compass" },

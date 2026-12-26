@@ -1,56 +1,34 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Event } from "@/types/events";
+import ButtonLink from "@/components/ButtonLink";
+import Card, { Cards } from "@/components/Card";
+import PageTop from "@/components/PageTop";
+import Section from "@/components/Section";
+import { EVENTS_LIST } from "@/constants/events";
 import { eventsCopy } from "@/content/events-page";
-import EventPreviewCard from "./EventpreviewCard";
-import "@/styles/_eventsPage.scss";
-import { Suspense } from "react";
 
-interface EventsPageProps {
-  events: Event[];
+export default function EventsPage() {
+  return (
+    <>
+      <PageTop title={eventsCopy.title} lead={eventsCopy.tagline} />
+      <Section>
+        <Cards layout="pairs">
+          {EVENTS_LIST.map((event) => (
+            <Card key={event.eventId} level={2} title={event.title}>
+              <ul className="card-facts">
+                <li>
+                  <i className="pi pi-calendar" aria-hidden="true" />
+                  {event.date}
+                </li>
+                <li>
+                  <i className="pi pi-clock" aria-hidden="true" />
+                  {event.time}
+                </li>
+              </ul>
+              <p>{event.description}</p>
+              <ButtonLink label={eventsCopy.button} about={event.title} icon="pi pi-calendar-plus" href={event.link} />
+            </Card>
+          ))}
+        </Cards>
+      </Section>
+    </>
+  );
 }
-
-const EventsPageContent = ({ events }: EventsPageProps) => {
-  return (
-    <div className="events-container">
-      <motion.section
-        className="events-header"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <h1>{eventsCopy.title}</h1>
-        <p>{eventsCopy.tagline}</p>
-      </motion.section>
-
-      <motion.div
-        className="events-grid"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-      >
-        {events.map((event, index) => (
-          <motion.div
-            key={event.id || index}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-          >
-            <EventPreviewCard event={event} />
-          </motion.div>
-        ))}
-      </motion.div>
-    </div>
-  );
-};
-
-const EventsPage = ({ events }: EventsPageProps) => {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <EventsPageContent events={events} />
-    </Suspense>
-  );
-};
-
-export default EventsPage;

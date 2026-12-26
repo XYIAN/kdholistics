@@ -2,5 +2,6 @@
 
 export const eventsCopy = {
   title: "Upcoming Events",
+  button: "Reserve Your Space",
   tagline: "Join our transformative gatherings and ceremonies",
 };

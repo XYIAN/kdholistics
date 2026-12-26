@@ -34,12 +34,12 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 |---|---|
 | `src/content/`, `src/constants/` | words, events, menu, links, which picture is used where |
 | `public/images/` | new pictures (JPEG, PNG, WebP or AVIF) |
-| `src/styles/` | colours, type, spacing. Start with `theme.scss`; see `docs/theme.md` |
+| `src/styles/` | colours, type, spacing. Start with `docs/theme.md` |
 | `src/app/**/page.tsx`, `src/features/`, `src/components/` | layout, and new pages |
 
 **Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, this file, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add, in any file:
 
-- a new package, or an update to one (PrimeReact stays on 10.9.x, PrimeIcons below 8, PrimeFlex on 3.x: newer versions are paid or break the colours);
+- a new package, or an update to one (PrimeReact stays on 10.9.x and PrimeIcons below 8: newer versions need a paid licence or a key);
 - an outside script, visitor tracking or analytics, or another website embedded in a page;
 - a form, or anything else that collects or sends information (the newsletter signup is switched off on purpose, issue #15);
 - a password, key or token. Personal details of clients, family or friends do not belong here either: **this repository is public**.
@@ -54,7 +54,7 @@ If she asks for one of these, do not attempt it. Tell her "that one needs Kyle",
 | About page | `src/content/about.ts` |
 | Services list page (its cards) | `src/content/services-overview.ts` |
 | Energy Work, Holistic Healing, Wellness Coaching | `src/content/services.ts` |
-| Moon Circles service page | `src/content/moon-circles.ts` |
+| Both Moon Circles service pages | `src/content/moon-circles.ts` |
 | Credentials page | `src/content/credentials.ts` |
 | Contact page: words, booking calendar link, cards | `src/content/contact.ts` |
 | Get in Touch page (`/social`) | `src/content/social.ts` |
@@ -62,10 +62,11 @@ If she asks for one of these, do not attempt it. Tell her "that one needs Kyle",
 | Events; the heading above them | `src/constants/events.ts`; `src/content/events-page.ts` |
 | Menu, on computers and phones | `src/content/menu.ts` |
 | Which pictures are used | `src/content/images.ts` |
-| Colours, type sizes, spacing, corners, shadows | `src/styles/theme.scss` |
+| Colours | the palettes in `src/styles/themes/palettes/`; `docs/theme.md` says how |
+| Type sizes, spacing, corners | `src/styles/base/_tokens.scss` |
 | The two typefaces | `src/styles/fonts.ts` |
-| Styles of one page | the partial in `src/styles/` that its view in `src/features/` imports |
-| Moon Circle event page (`/events/moonCircles`) | `src/features/events/moonCircles/` (its words are still inside these files) |
+| Styles of cards, buttons, the top of a page and so on | `src/styles/components/`, shared by all pages |
+| Moon Circle event page (`/events/moonCircles`) | `src/content/moon-circle-event.ts` |
 
 To find a sentence, search the repository for a few of its words. There are no prices on the site.
 
@@ -75,17 +76,17 @@ To find a sentence, search the repository for a few of its words. There are no p
 
 **Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
 `node -e "require('sharp')('in.jpg').rotate().resize(1600,1600,{fit:'inside',withoutEnlargement:true}).webp({quality:80}).toFile('public/images/kas-portrait.webp')"`
-Then change the address in `src/content/images.ts`. If the page file has `alt` text describing the old picture, update it. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
+Then change the address in `src/content/images.ts`. If the view in `src/features/` has `alt` text describing the old picture, update it. Pictures are shown as circles: check that what matters is in the middle. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
 
 **Add an event.** Copy a whole `{ ... },` entry in `src/constants/events.ts`. Give it the next `id`, a new `eventId`, and her title, date, time and description. Write the date the way the others are written, with the year. Leave `link: CALENDLY_URL` unless she gives another address. Events are shown in the order of the list, soonest first, and stay until someone removes them. If older entries have already happened, point that out and ask before removing them.
 
-**Change colours or the overall feel.** Follow `docs/theme.md`. Change values in `src/styles/theme.scss`, not in page files.
+**Change colours or the overall feel.** Follow `docs/theme.md`. Change values in the palettes, not in components or pages.
 
-**Change the menu.** `src/content/menu.ts`. The footer shows the same entries. It has room for five. With a sixth, tablets cut the last one off, so also change `768px` to `1023px` in `src/components/Navigation/Navigation.module.css`, and `769px` to `1024px` in `Navigation.tsx` beside it (tablets then get the phone's menu button) and tell her. More than seven will not fit on small computers.
+**Change the menu.** `src/content/menu.ts`. The footer shows the same entries. It has room for seven short entries; phones and tablets show a menu button instead.
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
 1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. Leave out `ctaHeading` and `ctaText` if she gave none. Head the paragraph "About <page name>". Pick `icon` names already used in the file.
-2. Copy `src/features/services/EnergyWorkPage.tsx` to a file named after the new page, and change the import, `const content = ...` and the function name to match. Then copy `src/app/services/energy-work/page.tsx` to `src/app/services/<new-name>/page.tsx` and change its two imports, the address and the names. The title and sentence in search results come from the words of step 1.
+2. Copy `src/app/services/energy-work/page.tsx` to `src/app/services/<new-name>/page.tsx`, and change `energyWork` to the name from step 1 and the address to the new one. The layout, and the title and sentence in search results, follow from the words.
 3. Link to it, or nobody will find it: a card in `src/content/services-overview.ts` (`path`; if she gave no sentence for it, use the line under the title) and, if she wants, one in `src/content/home.ts` (`path`) or an entry in the menu. Put it last unless she says otherwise. Ask her which if she did not say.
 4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
 5. Never invent services, credentials, health claims or prices.
@@ -94,8 +95,9 @@ Then change the address in `src/content/images.ts`. If the page file has `alt` t
 
 - `/services/moon-circles` (linked from Home) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
 - `src/features/home/EmailSignup.tsx` is switched off and not shown anywhere (issue #15). `public/images/2.png` and `3.png` are Holistic Kas logos no page uses; keep them.
-- Style files set the same properties at the same strength, so a rule added for one page can move things on another. Look at the pictures of all pages, not only yours.
-- `@media (max-width: var(--breakpoint-md))` never works. Write the number: `@media (max-width: 768px)`.
+- All pages share the same parts, so a change to a card or a button shows everywhere. Look at the pictures of all pages, not only yours.
+- A colour written anywhere but in a palette fails `npm test`. So does `var()` inside `@media (...)`, where it never works.
+- `public/images/hk-bg-lg2.webp` is the background of the first version of the site. No page uses it now; keep it.
 - Every page needs its title, description and main heading in the built HTML, or `check-site.mjs` fails: search engines read that, not the finished page.
-- Anything that goes somewhere is a link: use `ButtonLink` from `src/components/ButtonLink.tsx`, never a button or a box with a click handler. The accessibility check finds a box that only a mouse can press.
+- Anything that goes somewhere is a link: use `ButtonLink`, or a `Card` with `href`, from `src/components/`, never a button or a box with a click handler. The accessibility check finds a box that only a mouse can press.
 - Letter case matters in addresses: a link is `/events/moonCircles`, like its folder. Only the address in its `page.tsx` is in lower case, because the live site sends visitors on to that.

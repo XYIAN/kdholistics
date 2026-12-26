@@ -18,9 +18,9 @@ Live: <https://holistickas.com>
 | | |
 |---|---|
 | Framework | Next.js 16 (App Router), built as a static export (`output: "export"`) |
-| UI | React 19, PrimeReact 10, PrimeFlex, PrimeIcons |
-| Styling | SCSS partials in `src/styles`, CSS modules for the navigation and home page |
-| Animation | Framer Motion |
+| UI | React 19, PrimeReact 10, PrimeIcons 7 |
+| Styling | SCSS in `src/styles`: base, six themes, components |
+| Animation | CSS, tied to scrolling by the browser |
 | Booking | Calendly embed on `/contact` |
 | Hosting | Netlify, deployed from `main` |
 | Tooling | TypeScript 6, ESLint 10 (flat config), GitHub Actions, Dependabot |
@@ -62,8 +62,9 @@ src/features     the views themselves, and their parts
 src/components   header, footer and shared components
 src/content      the words, menu and list of pictures
 src/constants    events and social link data
-src/styles       SCSS partials and the theme tokens
-public           images and vectors
+src/styles       base (sizes), themes (colours) and components (layout)
+src/themes.ts    the themes a visitor can pick
+public           images
 ```
 
 ## Deployment

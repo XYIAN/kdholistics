@@ -1,4 +1,12 @@
-import { Event } from "@/types/events";
+export interface Event {
+  id: number;
+  eventId: string;
+  title: string;
+  date: string;
+  time: string;
+  description: string;
+  link: string;
+}
 
 const CALENDLY_URL = "/contact";
 

@@ -1,0 +1,92 @@
+// PrimeReact's Accordion brings its behaviour; its look comes from the theme.
+.p-accordion {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+}
+
+.p-accordion-tab {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.p-accordion-header {
+  font: inherit;
+}
+
+.p-accordion-header-link {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: var(--space-1) var(--space-3);
+  border-radius: inherit;
+  color: var(--text);
+  font: 600 var(--text-h3) / 1.3 var(--font-heading);
+  text-decoration: none;
+
+  // The topic below would cover part of a ring around the outside.
+  &:focus-visible {
+    outline-offset: -4px;
+  }
+
+  &:hover {
+    color: var(--link);
+  }
+}
+
+.p-accordion-toggle-icon {
+  color: var(--link);
+}
+
+// A closed topic is there, but takes no room and no focus, and is not read out.
+.p-toggleable-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 300ms ease-out,
+    visibility 300ms;
+
+  > .p-accordion-content {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .p-accordion-tab-active & {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  // Without JavaScript nothing opens, so everything is open.
+  :root:not([data-motion]) & {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+.p-accordion-content {
+  padding-inline: var(--space-3);
+
+  > :last-child {
+    padding-bottom: var(--space-3);
+  }
+
+  p {
+    margin-top: 0;
+    color: var(--text-soft);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+  }
+
+  li::marker {
+    color: var(--link);
+  }
+}

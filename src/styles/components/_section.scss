@@ -1,0 +1,82 @@
+.section {
+  padding-block: var(--space-5);
+
+  // Two parts of the same colour need the room between them once.
+  &:not(.band) + .section:not(.band) {
+    padding-top: 0;
+  }
+}
+
+.band {
+  background: var(--band);
+}
+
+.page-top + .section:not(.band) {
+  padding-top: var(--space-2);
+}
+
+.with-button {
+  margin-top: var(--space-3);
+}
+
+.section h3:not(.card *, .step *) {
+  margin-top: var(--space-4);
+}
+
+// Heading on the left, words on the right, where there is room.
+.side-by-side {
+  @media (min-width: 48rem) {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-4);
+
+    > :last-child > :first-child {
+      margin-top: 0;
+    }
+  }
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem var(--space-4);
+  margin-top: var(--space-3);
+
+  li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .pi {
+    color: var(--link);
+  }
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  li {
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--edge);
+    counter-increment: step;
+  }
+
+  li::before {
+    display: block;
+    color: var(--link);
+    font: 600 var(--text-h3) / 1.4 var(--font-heading);
+    content: counter(step);
+  }
+
+  p {
+    margin-top: var(--space-1);
+    color: var(--text-soft);
+  }
+}

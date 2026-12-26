@@ -1,140 +1,36 @@
-"use client";
-
-import { motion } from "framer-motion";
 import ButtonLink from "@/components/ButtonLink";
-import { Card } from "primereact/card";
+import Card, { Cards } from "@/components/Card";
+import PageTop from "@/components/PageTop";
+import Section from "@/components/Section";
 import { homeCopy, homeServices } from "@/content/home";
 import { siteImages } from "@/content/images";
-import "@/styles/_homePage.scss";
-import Image from "next/image";
-import { theme, commonStyles } from "@/styles/theme";
-import styles from "./HomePage.module.css";
 
-export default function Home() {
-    return (
-    <div className={styles.main}>
-      <section className={styles.hero}>
-        <motion.div
-          className={styles.heroContent}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="relative mb-8">
-            <Image
-              src={siteImages.logo}
-              alt="Holistic Kas Icon"
-              width={200}
-              height={200}
-              className="hero-image"
-              priority
-            />
-          </div>
-          <h1>{homeCopy.title}</h1>
-          <p>{homeCopy.line1}</p>
-          <p>{homeCopy.line2}</p>
-          <ButtonLink
-            label={homeCopy.heroButton}
-            icon="pi pi-calendar-plus"
-            className="p-button-rounded p-button-lg"
-            style={{
-              ...commonStyles.buttonBase,
-              padding: theme.components.button.padding.large,
-              fontSize: theme.components.button.fontSize.large,
-            }}
-            href="/contact"
-          />
-        </motion.div>
-      </section>
+export default function HomePage() {
+  return (
+    <>
+      <PageTop title={homeCopy.title} lead={[homeCopy.line1, homeCopy.line2]} picture={{ src: siteImages.logo, alt: "Holistic Kas Icon" }}>
+        <ButtonLink label={homeCopy.heroButton} icon="pi pi-calendar-plus" href="/contact" />
+      </PageTop>
 
-      <section className={styles.services}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className={styles.sectionContent}
-        >
-          <h2>{homeCopy.servicesHeading}</h2>
-          <div className={styles.serviceGrid}>
-            {homeServices.map((service, index) => (
-              <Card
-                key={index}
-                className={styles.serviceCard}
-                pt={{
-                  root: { className: styles.cardRoot },
-                  content: { className: styles.cardContent },
-                }}
-              >
-                <div className={styles.serviceIcon}>
-                  <i className={service.icon}></i>
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <ButtonLink
-                  label={homeCopy.learnMore}
-                  text
-                  className="mt-3"
-                  href={`/services/${service.path}`}
-                  style={{
-                    color: theme.colors.primary.text,
-                    fontSize: theme.typography.fontSizes.sm,
-                  }}
-                />
-              </Card>
-            ))}
-          </div>
-        </motion.div>
-      </section>
+      <Section heading={homeCopy.servicesHeading}>
+        <Cards layout="fours">
+          {homeServices.map(({ title, description, icon, path }) => (
+            <Card key={path} title={title} text={description} icon={icon} href={`/services/${path}`} action={homeCopy.learnMore} />
+          ))}
+        </Cards>
+      </Section>
 
-      <section className={styles.about}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className={styles.sectionContent}
-        >
-          <h2>{homeCopy.aboutHeading}</h2>
-          <p>{homeCopy.aboutText}</p>
-          <ButtonLink
-            label={homeCopy.aboutButton}
-            outlined
-            className="mt-4"
-            href="/about"
-            style={{
-              ...commonStyles.buttonBase,
-              background: "transparent",
-              border: `2px solid ${theme.colors.primary.main}`,
-              color: theme.colors.primary.text,
-            }}
-          />
-        </motion.div>
-      </section>
+      <Section band sideBySide heading={homeCopy.aboutHeading} text={homeCopy.aboutText}>
+        <div className="with-button">
+          <ButtonLink quiet label={homeCopy.aboutButton} about={homeCopy.aboutHeading} href="/about" />
+        </div>
+      </Section>
 
-      <section className={styles.contact}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className={styles.sectionContent}
-        >
-          <h2>{homeCopy.connectHeading}</h2>
-          <p>{homeCopy.connectText}</p>
-          <ButtonLink
-            label={homeCopy.connectButton}
-            className="mt-4"
-            href="/contact"
-            style={{
-              ...commonStyles.buttonBase,
-              background: theme.colors.gradients.button,
-            }}
-          />
-        </motion.div>
-      </section>
-
-      <div className="animated-background"></div>
-    </div>
+      <Section heading={homeCopy.connectHeading} text={homeCopy.connectText}>
+        <div className="with-button">
+          <ButtonLink label={homeCopy.connectButton} href="/contact" />
+        </div>
+      </Section>
+    </>
   );
 }

@@ -2,11 +2,8 @@
 
 import { useForm } from "react-hook-form";
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Button } from "primereact/button";
 import { InputText } from "primereact/inputtext";
-import "@/styles/_emailSignup.scss";
-import { theme, commonStyles } from "@/styles/theme";
 
 type FormData = {
   email: string;
@@ -51,13 +48,8 @@ const EmailSignup = () => {
   };
 
   return (
-    <section className="email-signup">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
+    <section className="section signup">
+      <div className="inside">
         <h2>Join Our Newsletter</h2>
         <p>
           Stay updated with the latest holistic health insights and upcoming
@@ -85,11 +77,7 @@ const EmailSignup = () => {
                 type="submit"
                 label={loading ? "Submitting..." : "Subscribe"}
                 disabled={loading}
-                style={{
-                  ...commonStyles.buttonBase,
-                  padding: theme.components.button.padding.default,
-                  fontSize: theme.components.button.fontSize.default,
-                }}
+                className="button"
               />
             </div>
             {errors.email && (
@@ -97,7 +85,7 @@ const EmailSignup = () => {
             )}
           </form>
         )}
-      </motion.div>
+      </div>
     </section>
   );
 };

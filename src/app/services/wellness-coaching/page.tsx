@@ -1,9 +1,9 @@
-import { wellnessCoaching } from "@/content/services";
-import WellnessCoachingPage from "@/features/services/WellnessCoachingPage";
+import { wellnessCoaching as content } from "@/content/services";
+import ServicePage from "@/features/services/ServicePage";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("/services/wellness-coaching/", wellnessCoaching.title, wellnessCoaching.tagline);
+export const metadata = pageMetadata("/services/wellness-coaching/", content.title, content.tagline);
 
 export default function Page() {
-  return <WellnessCoachingPage />;
+  return <ServicePage content={content} />;
 }

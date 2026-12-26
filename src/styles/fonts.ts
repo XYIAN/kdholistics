@@ -2,8 +2,9 @@
 // (https://fonts.google.com; spaces become underscores) here and in the import. Nothing else changes.
 import { Inter, Playfair_Display } from "next/font/google";
 
-/** All normal text and page headings. */
-export const bodyFont = Inter({ subsets: ["latin"] });
+/** All normal text. */
+const text = Inter({ subsets: ["latin"], variable: "--font-text" });
+/** Headings and the "Holistic Kas" name in the menu. */
+const display = Playfair_Display({ subsets: ["latin"], variable: "--font-display" });
 
-/** The "Holistic Kas" name in the menu. */
-export const brandFont = Playfair_Display({ subsets: ["latin"], display: "swap" });
+export const fontVariables = `${text.variable} ${display.variable}`;

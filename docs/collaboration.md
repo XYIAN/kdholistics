@@ -92,7 +92,7 @@ Recommendation: start with pictures. Turn previews on for this site alone if she
 
 "Make it warmer" should be three changed lines. So:
 
-- all colours, type sizes, spacing, corners and shadows have names in `src/styles/theme.scss`, and `theme.ts` points at them instead of repeating the values;
+- every theme is one short list of twelve colours in `src/styles/themes/palettes/`, and sizes and spaces have names in `src/styles/base/_tokens.scss`; nothing else names a colour;
 - the typefaces are in `src/styles/fonts.ts`, the site's pictures in `src/content/images.ts` and the menu in `src/content/menu.ts`;
 - [theme.md](theme.md) translates feelings into names, and tests keep text readable whatever is chosen.
 

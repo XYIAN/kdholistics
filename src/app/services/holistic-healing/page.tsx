@@ -1,9 +1,9 @@
-import { holisticHealing } from "@/content/services";
-import HolisticHealingPage from "@/features/services/HolisticHealingPage";
+import { holisticHealing as content } from "@/content/services";
+import ServicePage from "@/features/services/ServicePage";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("/services/holistic-healing/", holisticHealing.title, holisticHealing.tagline);
+export const metadata = pageMetadata("/services/holistic-healing/", content.title, content.tagline);
 
 export default function Page() {
-  return <HolisticHealingPage />;
+  return <ServicePage content={content} />;
 }
