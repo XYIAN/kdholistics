@@ -6,13 +6,10 @@ import { Button } from "primereact/button";
 import { Sidebar } from "primereact/sidebar";
 import { Image } from "primereact/image";
 import { classNames } from "primereact/utils";
-import { Playfair_Display } from "next/font/google";
+import { menuItems } from "@/content/menu";
+import { brandFont } from "@/styles/fonts";
 import styles from "./Navigation.module.css";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  display: "swap",
-});
+import { siteImages } from "@/content/images";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -29,14 +26,6 @@ const Navigation = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navItems = [
-    { label: "About", path: "/about" },
-    { label: "Services", path: "/services" },
-    { label: "Events", path: "/events" },
-    { label: "Credentials", path: "/credentials" },
-    { label: "Contact Kas", path: "/contact" },
-  ];
-
   const handleNavClick = (path: string) => {
     setShowSidebar(false);
     router.push(path);
@@ -44,7 +33,7 @@ const Navigation = () => {
 
   const renderNavLinks = () => (
     <>
-      {navItems
+      {menuItems
         .filter((item) => item.path !== pathname)
         .map((item) => (
           <button
@@ -63,7 +52,7 @@ const Navigation = () => {
       <div className={styles.container}>
         <button
           onClick={() => handleNavClick("/")}
-          className={classNames(styles.logo, playfair.className)}
+          className={classNames(styles.logo, brandFont.className)}
         >
           Holistic Kas
         </button>
@@ -90,7 +79,7 @@ const Navigation = () => {
         >
           <div className={styles.sidebarBackground}>
             <Image
-              src="/images/hk-bg-lg2.png"
+              src={siteImages.background}
               alt="Sidebar Background"
               width="100%"
               height="100%"
@@ -102,7 +91,7 @@ const Navigation = () => {
           <div className={styles.sidebarHeader}>
             <div className={styles.headerContent}>
               <div
-                className={classNames(styles.headerTitle, playfair.className)}
+                className={classNames(styles.headerTitle, brandFont.className)}
                 onClick={() => handleNavClick("/")}
               >
                 <h1>Holistic Kas</h1>

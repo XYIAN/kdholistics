@@ -158,6 +158,9 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--spacing-md);
+  // In front of .animated-background, which otherwise covers the whole page.
+  position: relative;
+  z-index: 2;
 }
 
 .service-details-header {
@@ -171,6 +174,12 @@
     top: 50%;
     transform: translateY(-50%);
     color: var(--color-primary-text);
+
+    // On a phone the line under the title is wide enough to run into the arrow.
+    @media (max-width: 768px) {
+      top: 0;
+      transform: translateY(-30%);
+    }
 
     &:hover {
       background: rgba(0, 0, 0, 0.05);

@@ -3,40 +3,11 @@
 import { motion } from "framer-motion";
 import { Card } from "primereact/card";
 import Image from "next/image";
+import { aboutCopy, aboutSections } from "@/content/about";
+import { siteImages } from "@/content/images";
 import "@/styles/_aboutPage.scss";
 
 const AboutPage = () => {
-  const sections = [
-    {
-      title: "My Journey",
-      content:
-        "My name is Kas, and I am a holistic health specialist currently in medical school. I specialize in naturopathy, Reiki, and CST.",
-      icon: "pi pi-heart",
-      color: "var(--color-primary-main)",
-    },
-    {
-      title: "My Mission",
-      content:
-        "My mission is to empower others to embrace their authentic selves through holistic healing, education, and community.",
-      icon: "pi pi-compass",
-      color: "#b08968",
-    },
-    {
-      title: "Holistic Kas",
-      content:
-        "I created Holistic Kas as a safe and supportive space where individuals can grow spiritually and personally. With a passion for both modern medicine and ancient healing practices, I integrate my knowledge to guide you on a journey of wellness and self-discovery.",
-      icon: "pi pi-globe",
-      color: "#8b5e34",
-    },
-    {
-      title: "Join Me",
-      content:
-        "Join me as we explore the transformative power of holistic health and learn to embrace the natural flow of life, healing, and spiritual growth.",
-      icon: "pi pi-users",
-      color: "#6b4423",
-    },
-  ];
-
   return (
     <main className="about-container">
       <motion.section
@@ -45,11 +16,8 @@ const AboutPage = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1>About Kas</h1>
-        <p>
-          Holistic Health Specialist | Doctor in Training | Empowering Authentic
-          Self-Care
-        </p>
+        <h1>{aboutCopy.title}</h1>
+        <p>{aboutCopy.tagline}</p>
       </motion.section>
 
       <section className="about-content">
@@ -62,7 +30,7 @@ const AboutPage = () => {
           <Card className="profile-card">
             <div className="profile-image-wrapper">
               <Image
-                src="/images/hk-bg-lg.png"
+                src={siteImages.about}
                 alt="Holistic Kas Background"
                 width={300}
                 height={300}
@@ -73,7 +41,7 @@ const AboutPage = () => {
         </motion.div>
 
         <div className="sections-grid">
-          {sections.map((section, index) => (
+          {aboutSections.map((section, index) => (
             <motion.div
               key={section.title}
               initial={{ opacity: 0, y: 20 }}

@@ -29,10 +29,10 @@
     li {
       margin-bottom: 1rem;
       font-size: 1.1rem;
-      color: #f3ecff;
+      color: var(--color-accent-pale);
 
       strong {
-        color: #d0b8ff;
+        color: var(--color-accent-mid);
       }
     }
   }

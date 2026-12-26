@@ -1,0 +1,21 @@
+name: "Something looks wrong"
+description: "The live website is broken or shows a mistake."
+title: "Problem: "
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you see, and on which page?
+      description: A screenshot helps. Drag it in here.
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Where did you see it?
+      options: [Phone, Computer, Both]
+  - type: input
+    id: since
+    attributes:
+      label: Did it start after a change?
+      placeholder: Yes, after the new colours yesterday

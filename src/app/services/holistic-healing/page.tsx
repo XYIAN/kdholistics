@@ -5,53 +5,20 @@ import { Card } from "primereact/card";
 import { Button } from "primereact/button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { holisticHealing } from "@/content/services";
+import { siteImages } from "@/content/images";
 import "@/styles/_servicePage.scss";
+
+const content = holisticHealing;
 
 export default function HolisticHealingPage() {
   const router = useRouter();
-
-  const benefits = [
-    "Comprehensive wellness assessment",
-    "Natural healing techniques",
-    "Stress reduction and management",
-    "Improved sleep quality",
-    "Enhanced immune function",
-    "Better digestive health",
-    "Emotional balance and clarity",
-  ];
-
-  const approaches = [
-    {
-      title: "Natural Remedies",
-      description: "Using nature's healing power for optimal wellness",
-      icon: "pi pi-leaf",
-    },
-    {
-      title: "Mind-Body Connection",
-      description: "Integrating mental and physical well-being",
-      icon: "pi pi-heart",
-    },
-    {
-      title: "Energy Balance",
-      description: "Harmonizing your body's energy systems",
-      icon: "pi pi-sun",
-    },
-    {
-      title: "Lifestyle Support",
-      description: "Creating sustainable healthy habits",
-      icon: "pi pi-compass",
-    },
-  ];
-
-  const description = `
-At Holistic Kas, we embrace a comprehensive approach to healing that addresses the physical, emotional, mental, and spiritual aspects of well-being. Our holistic healing services are designed to support your body's natural healing abilities while promoting balance and harmony in all areas of your life.
-`;
 
   return (
     <main className="service-page">
       <div className="bg-overlay"></div>
       <Image
-        src="/images/hk-bg-lg2.png"
+        src={siteImages.background}
         alt="Background"
         fill
         className="background-image"
@@ -70,14 +37,14 @@ At Holistic Kas, we embrace a comprehensive approach to healing that addresses t
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Holistic Healing
+            {content.title}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            Experience comprehensive wellness through natural healing practices
+            {content.tagline}
           </motion.p>
         </div>
 
@@ -91,9 +58,9 @@ At Holistic Kas, we embrace a comprehensive approach to healing that addresses t
             <Card className="p-4">
               <div className="p-4">
                 <h2 className="text-2xl font-semibold mb-4">
-                  About Holistic Healing
+                  {content.aboutHeading}
                 </h2>
-                <p className="mb-4 text-lg leading-relaxed">{description}</p>
+                <p className="mb-4 text-lg leading-relaxed">{content.description}</p>
               </div>
             </Card>
           </motion.section>
@@ -105,10 +72,10 @@ At Holistic Kas, we embrace a comprehensive approach to healing that addresses t
             transition={{ duration: 0.6, delay: 0.5 }}
           >
             <h2 className="text-2xl font-semibold mb-6 text-center">
-              Our Approaches
+              {content.approachesHeading}
             </h2>
             <div className="approaches-grid">
-              {approaches.map((approach, index) => (
+              {content.approaches.map((approach, index) => (
                 <motion.div
                   key={approach.title}
                   initial={{ opacity: 0, y: 20 }}
@@ -139,7 +106,7 @@ At Holistic Kas, we embrace a comprehensive approach to healing that addresses t
               <div className="p-4">
                 <h2 className="text-2xl font-semibold mb-6">Benefits</h2>
                 <div className="benefits-grid">
-                  {benefits.map((benefit, index) => (
+                  {content.benefits.map((benefit, index) => (
                     <motion.div
                       key={benefit}
                       className="benefit-item"
@@ -165,14 +132,13 @@ At Holistic Kas, we embrace a comprehensive approach to healing that addresses t
             <Card className="p-4">
               <div className="p-4 text-center">
                 <h2 className="text-2xl font-semibold mb-4">
-                  Begin Your Healing Journey
+                  {content.ctaHeading}
                 </h2>
                 <p className="text-lg mb-6">
-                  Ready to experience holistic healing? Schedule a consultation
-                  to start your wellness journey.
+                  {content.ctaText}
                 </p>
                 <Button
-                  label="Schedule a Consultation"
+                  label={content.ctaButton}
                   icon="pi pi-calendar"
                   onClick={() => router.push("/contact")}
                   className="p-button-lg"

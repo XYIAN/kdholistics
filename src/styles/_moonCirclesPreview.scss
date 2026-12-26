@@ -1,6 +1,6 @@
 .moon-circles-panel {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8f4ff 0%, #eee6ff 100%);
+  background: var(--gradient-moon-panel);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -34,7 +34,7 @@
 
 .animated-moon {
   font-size: 3.5rem;
-  color: #9b6dff;
+  color: var(--color-accent-strong);
   margin-bottom: 2rem;
   animation: floatGlow 4s ease-in-out infinite alternate;
   display: inline-block;
@@ -47,10 +47,10 @@
   padding: 0.75rem 1.5rem;
   background: rgba(155, 109, 255, 0.1);
   border-radius: 2rem;
-  color: #6b4db3;
+  color: var(--color-accent-deep);
 
   .pi-moon {
-    color: #9b6dff;
+    color: var(--color-accent-strong);
     font-size: 1.2rem;
   }
 }

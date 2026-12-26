@@ -1,0 +1,34 @@
+{
+  "requiredPages": [
+    "/",
+    "/about",
+    "/services",
+    "/services/energy-work",
+    "/services/holistic-healing",
+    "/services/wellness-coaching",
+    "/services/moon-circles",
+    "/events",
+    "/credentials",
+    "/links",
+    "/social",
+    "/contact",
+    "/services/mooncircles",
+    "/events/moonCircles"
+  ],
+  "missing-image": [
+    "/images/moon-circle.webp"
+  ],
+  "missing-link": [
+    "/resources/moon-calendar",
+    "/resources/journaling",
+    "/community",
+    "/courses",
+    "/services/consultations"
+  ],
+  "big-image": [
+    "/images/hk-bg-sideb.png",
+    "/images/lotus_grey.png",
+    "/images/lotus_light.png",
+    "/images/star-bg1.jpg"
+  ]
+}

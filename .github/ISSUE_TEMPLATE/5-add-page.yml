@@ -1,0 +1,36 @@
+name: "Add a page"
+description: "A new service or a new page."
+title: "New page: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name of the page
+      placeholder: Sound Baths
+    validations:
+      required: true
+  - type: input
+    id: like
+    attributes:
+      label: Which existing page should it look like?
+      placeholder: Energy Work
+    validations:
+      required: true
+  - type: textarea
+    id: words
+    attributes:
+      label: The words for the page
+      description: >-
+        For a page like Energy Work: one line under the title, a paragraph about it, three or four
+        things you offer (a name and one sentence each), a list of benefits, the words on the button,
+        and one sentence for its card on the Services page. A heading and a sentence above the button are optional.
+    validations:
+      required: true
+  - type: checkboxes
+    id: links
+    attributes:
+      label: Where should people find it?
+      options:
+        - label: On the Services page
+        - label: On the Home page
+        - label: In the menu at the top

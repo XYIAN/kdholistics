@@ -1,0 +1,17 @@
+# Who must approve a change before it can go live. The last matching line wins.
+# GitHub reads this from main, so a pull request cannot change its own reviewer.
+* @XYIAN
+
+# Also behind the "protected-files" check (scripts/protected-paths.mjs). Listed separately so that if
+# someone else is ever made an owner of the content, these stay with the maintainer.
+/.github/ @XYIAN
+/scripts/ @XYIAN
+/docs/ @XYIAN
+/AGENTS.md @XYIAN
+/CLAUDE.md @XYIAN
+/package.json @XYIAN
+/package-lock.json @XYIAN
+/next.config.js @XYIAN
+/netlify.toml @XYIAN
+/src/app/layout.tsx @XYIAN
+/src/features/home/EmailSignup.tsx @XYIAN
