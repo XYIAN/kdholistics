@@ -1,5 +1,5 @@
-// Accessibility check: opens every page of the built site, runs axe (WCAG 2 A and AA rules), measures the
-// contrast in every theme, and tries the menu and the choices in the footer with a keyboard.
+// Accessibility check: opens every page of the built site, runs axe (WCAG 2 A and AA rules) in
+// every theme, and tries the menu and the choices in the footer with a keyboard.
 // Usage: node scripts/check-a11y.mjs [--update]
 // Needs `npm install --no-save playwright @axe-core/playwright`.
 // scripts/known-a11y.json lists the problems that already existed, as "rule: element". Another event or
@@ -54,11 +54,10 @@ const jobs = findRoutes("out").flatMap((route) => Object.keys(VIEWPORTS).map((vi
 await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), async ({ route, view }) => {
   const context = await browser.newContext({ viewport: VIEWPORTS[view], reducedMotion: "reduce" });
   const page = await openSettled(context, site.url + route);
-  /** @param only the rules to try; all of WCAG A and AA without it */
-  const tryAxe = async (where, only) => {
+  const tryAxe = async (where) => {
     // The booking calendar is another company's page; its problems are not ours to fix.
     const axe = new AxeBuilder({ page }).exclude("iframe");
-    const { violations } = await (only ? axe.withRules(only) : axe.withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])).analyze();
+    const { violations } = await axe.withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     for (const v of violations)
       for (const n of v.nodes) {
         const problem = `${v.id}: ${await nameElement(page, String(n.target[0]))}`;
@@ -66,11 +65,11 @@ await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), 
       }
   };
   await tryAxe(`${route} (${view})`);
-  // The other themes differ in colours alone, so one width and one rule are enough.
+  // The other themes have the same layout, so one width is enough.
   if (view === "desktop")
     for (const { id } of themes.slice(1)) {
       await page.evaluate((id) => (document.documentElement.dataset.theme = id), id);
-      await tryAxe(`${route} (${id})`, ["color-contrast"]);
+      await tryAxe(`${route} (${id})`);
     }
   for (const { selector, text, by } of await findCovered(page)) {
     const problem = `covered: ${await nameElement(page, selector)}`;

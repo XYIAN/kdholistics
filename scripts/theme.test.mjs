@@ -77,25 +77,15 @@ test("every palette is a theme, and all have the same colours", () => {
   }
 });
 
-/** The light behind the top of a page, where it is strongest: see _page-top.scss. */
+/** Words on a photo lie on a shade. Even a white spot of the photo under it leaves them readable: see _photo-top.scss. */
 const mix = (a, b, part) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * part + parseInt(b.slice(i, i + 2), 16) * (1 - part)).toString(16).padStart(2, "0")).join("")}`;
-
-const strongest = Number(css.match(/\.page-top\s*{[^}]*color-mix\(in srgb, var\(--glow\) (\d+)%/)[1]) / 100;
-
-PAIRS.push(["text", "lit", 4.5], ["text-soft", "lit", 4.5], ["link", "lit", 4.5], ["control-edge", "lit", 3], ["focus", "lit", 3]);
-
-/** Words at the top of a page can cross one of the thin rings, which fade out towards the words. */
-const ring = Number(css.match(/\.page-top::after\s*{[^}]*color-mix\(in srgb, var\(--glow\) (\d+)%/)[1]) / 100;
-test("the rings behind the top of a page stay faint", () => assert.ok(ring <= 0.4, `${ring}: at more than 40% they get in the way of the words`));
-
-/** The corner of a card has some of that light too: see _card.scss. */
-const corner = Number(css.match(/\.card\s*{[^}]*color-mix\(in srgb, var\(--glow\) (\d+)%/)[1]) / 100;
-PAIRS.push(["text", "corner", 4.5], ["text-soft", "corner", 4.5], ["link", "corner", 4.5], ["control-edge", "corner", 3]);
+const shades = [...(css.match(/\.photo-top \.words\s*{[^}]*}/)?.[0] ?? "").matchAll(/var\(--photo-shade\) (\d+)%/g)].map((m) => Number(m[1]) / 100);
+if (shades.length) PAIRS.push(["on-photo", "photo", 4.5]);
 
 for (const [id, colours] of Object.entries(themes))
   test(`${id}: every pair of colours can be read`, (t) => {
     for (const [front, back, least] of PAIRS) {
-      const ratio = contrast(colours[front], { ...colours, lit: mix(colours.glow, colours.page, strongest), corner: mix(colours.glow, colours.surface, corner) }[back]);
+      const ratio = contrast(colours[front], { ...colours, photo: mix(colours["photo-shade"], "#ffffff", Math.min(...shades)) }[back]);
       t.diagnostic(`${id}, ${front} on ${back}: ${ratio.toFixed(2)}, needs ${least}`);
       assert.ok(ratio >= least, `${front} on ${back}: ${ratio.toFixed(2)}, needs ${least}`);
     }
@@ -119,11 +109,13 @@ test("no colour is written by its name", () => {
     for (const [line, value] of readFileSync(root + file, "utf8").matchAll(/(?:color|background|fill|stroke)\w*\s*[:=]\s*{?["'`]([^"'`]*)/gi)) assert.doesNotMatch(value, names, `${file}: ${line}`);
 });
 
-test("visitors who have not picked a theme see the first one in the list", () => {
-  const declared = (selector) => css.match(new RegExp(`(?:^|})\\s*${selector}\\s*{([^}]*--page:[^}]*)}`))?.[1].replace(/\s+/g, " ").trim();
-  const first = declared(`:root\\[data-theme="?${listed[0].id}"?\\]`);
-  assert.ok(first);
-  assert.equal(declared(":root"), first);
+test("visitors who have not picked a theme see the one their device is set to", () => {
+  const declared = (selector) => css.match(new RegExp(`(?:^|[{}])\\s*${selector}\\s*{([^}]*--page:[^}]*)}`))?.[1].replace(/\s+/g, " ").trim();
+  const theme = (id) => declared(`:root\\[data-theme="?${id}"?\\]`);
+  const family = listed[0].id.replace(/-light$/, "");
+  assert.ok(theme(`${family}-light`) && theme(`${family}-dark`), "the first in the list is a light one with a dark partner");
+  assert.equal(declared(":root"), theme(`${family}-light`));
+  assert.equal(declared("@media \\(prefers-color-scheme: dark\\)\\s*{\\s*:root:not\\(\\[data-theme\\]\\)"), theme(`${family}-dark`));
 });
 
 test("every icon that is used exists", () => {

@@ -2,6 +2,7 @@
 // The words on the buttons come from the content, so that they can be changed there.
 import { controls, siteName } from "../../src/content/every-page.ts";
 import { menuItems } from "../../src/content/menu.ts";
+import { themes } from "../../src/themes.ts";
 
 const entry = menuItems.find(({ path }) => path !== "/");
 
@@ -40,15 +41,20 @@ export async function checkKeyboard(browser, siteUrl, routes) {
 
   // The theme and the motion a visitor chose are there on the next page, from the first frame.
   const chosen = () => page.evaluate(() => ({ theme: document.documentElement.dataset.theme, motion: document.documentElement.dataset.motion }));
+  const isDark = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme === "dark");
+  await page.emulateMedia({ colorScheme: "dark" });
+  expect(await isDark(), "the site stays light on a device that is set to dark");
   await page.getByRole("button", { name: controls.toLight }).press("Enter");
-  expect((await chosen()).theme === "moonlit-light", "the button in the header does not switch to light colors");
-  await page.getByRole("combobox", { name: controls.colors }).selectOption("sage-dark");
+  expect(!(await isDark()), "the button in the header does not switch to light colors");
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.getByRole("button", { name: controls.toDark }).press("Enter");
+  expect(await isDark(), "the button in the header does not switch to dark colors");
   expect((await chosen()).motion === "still", "the page moves although the device asks it not to");
   await page.getByRole("button", { name: controls.allowMotion }).press("Enter");
   await page.goto(`${siteUrl}/`, { waitUntil: "commit" });
   await page.waitForFunction(() => document.body);
   const kept = await chosen();
-  expect(kept.theme === "sage-dark" && kept.motion === "full", `a choice is lost on the next page: ${JSON.stringify(kept)}`);
+  expect(kept.theme === themes[1].id && kept.motion === "full", `a choice is lost on the next page: ${JSON.stringify(kept)}`);
   await page.getByRole("button", { name: controls.stopMotion }).press("Enter");
   expect((await page.evaluate(() => document.getAnimations().length)) === 0, "something still moves after all motion was stopped");
 
@@ -71,5 +77,17 @@ export async function checkKeyboard(browser, siteUrl, routes) {
     expect(!mouseOnly.length, `${route}: only a mouse can press "${mouseOnly[0]}"`);
   }
   await context.close();
+
+  // Some browsers let no website remember anything. The buttons still work there, until the page is left.
+  const forgetful = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await forgetful.addInitScript(() => Object.defineProperty(window, "localStorage", { get: () => { throw new DOMException("blocked", "SecurityError"); } }));
+  const other = await forgetful.newPage();
+  const faults = [];
+  other.on("pageerror", (error) => faults.push(error.message));
+  await other.goto(`${siteUrl}/`, { waitUntil: "networkidle" });
+  await other.getByRole("button", { name: controls.toDark }).press("Enter");
+  expect((await other.evaluate(() => getComputedStyle(document.documentElement).colorScheme)) === "dark", "the theme button does nothing when the browser blocks storage");
+  expect(!faults.length, `with storage blocked: ${faults[0]}`);
+  await forgetful.close();
   return problems;
 }

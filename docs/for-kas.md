@@ -47,7 +47,7 @@ The page puts events in order by itself. When one is over, it moves to "Past eve
 **Change the colours**
 > Make the whole site feel a little warmer, more like honey and terracotta. Keep the text easy to read.
 
-Visitors see the dark "Moonlit" colours first and can pick others at the bottom of every page, so say which one you mean if it is not that one. Describe the feeling, or attach a picture you like. Expect to go back and forth once or twice.
+The site has a light and a dark version. Visitors see the one their phone or computer is set to and can switch at the top of every page, so say which one you mean if it is only one of them. Describe the feeling, or attach a picture you like. Expect to go back and forth once or twice.
 
 **Add a page**
 > Add a page called Sound Baths that looks like the Energy Work page. Put it on the Services page too. Here are the words: …

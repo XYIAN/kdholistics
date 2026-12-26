@@ -8,7 +8,7 @@ import { APPROVAL_LABEL, CODES, explain, findProtectedChanges, isApproved, isPro
 const file = (filename, added = "", extra = {}) => ({ filename, changes: 1, patch: `@@ -1 +1 @@\n+${added}`, ...extra });
 
 test("words, pictures, styles and pages are open", () => {
-  for (const f of ["src/content/home.ts", "src/content/events.ts", "public/images/new.webp", "src/styles/themes/palettes/_moonlit-dark.scss", "src/app/page.tsx", "src/app/services/sound-baths/page.tsx"]) assert.equal(isProtected(f), false, f);
+  for (const f of ["src/content/home.ts", "src/content/events.ts", "public/images/new.webp", "src/styles/themes/palettes/_linen-dark.scss", "src/app/page.tsx", "src/app/services/sound-baths/page.tsx"]) assert.equal(isProtected(f), false, f);
 });
 
 test("packages, checks, settings, rules and unknown files are protected", () => {
@@ -20,7 +20,7 @@ test("renaming a protected file into an open folder is still caught", () => {
 });
 
 test("a palette is open, the choice of the first theme is not", () => {
-  assert.equal(findProtectedChanges([file("src/styles/themes/palettes/_sage-light.scss", "x")]).length, 0);
+  assert.equal(findProtectedChanges([file("src/styles/themes/palettes/_linen-light.scss", "x")]).length, 0);
   assert.equal(findProtectedChanges([file("src/styles/themes/_index.scss", "x")]).length, 1);
 });
 
