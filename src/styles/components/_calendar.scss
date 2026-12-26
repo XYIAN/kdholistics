@@ -1,8 +1,8 @@
-// The booking calendar is another company's page. BookingCalendar.tsx gives it the colours of the theme.
+// The booking calendar is another company's page, white in every theme: it ignored the colours we sent it (tried 2026-12-26).
+// So it gets a frame in the colours of the theme, as tall as Calendly says its page is.
 .calendar {
   position: relative;
-  height: 44rem;
-  overflow: hidden;
+  padding: var(--space-1);
   border: 1px solid var(--edge);
   border-radius: var(--radius);
   background: var(--surface);
@@ -16,16 +16,15 @@
   .calendly-spinner {
     display: none;
   }
-
-  &:not([data-state="shown"]) {
-    height: 20rem;
-  }
 }
 
 .calendar-page {
-  height: 100%;
+  height: 44rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - var(--space-1));
 
-  [data-state="failed"] > & {
+  :not([data-state="shown"]) > & {
+    height: 18rem !important;
     visibility: hidden;
   }
 }

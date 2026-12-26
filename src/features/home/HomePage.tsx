@@ -26,7 +26,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section heading={homeCopy.connectHeading} text={homeCopy.connectText}>
+      <Section centred heading={homeCopy.connectHeading} text={homeCopy.connectText}>
         <div className="with-button">
           <ButtonLink label={homeCopy.connectButton} href="/contact" />
         </div>

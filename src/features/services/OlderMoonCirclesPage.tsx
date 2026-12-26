@@ -15,7 +15,7 @@ export default function OlderMoonCirclesPage() {
       <Section sideBySide heading={content.benefitsHeading}>
         <CheckList items={content.benefits} />
       </Section>
-      <Section band heading={content.ctaHeading} text={content.ctaText}>
+      <Section band centred heading={content.ctaHeading} text={content.ctaText}>
         <div className="with-button">
           <ButtonLink label={content.ctaButton} icon="pi pi-calendar" href="/contact" />
         </div>

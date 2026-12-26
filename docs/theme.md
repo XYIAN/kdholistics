@@ -64,7 +64,7 @@ This needs Kyle, because the list is a protected file. Colours come in pairs, `<
 
 ## Movement
 
-Parts of a page rise into place as they are scrolled to, the light behind the round picture breathes, and a few stars twinkle in the dark themes. All of it is in the stylesheets, so a page never waits for a script to become visible. **It stops for everyone whose device asks for less motion, and with the button in the footer.** Write transitions and animations as usual; `base/_motion.scss` stills them. Give a new part of a page the class `rises` and it joins in.
+Parts of a page rise into place as they are scrolled to, the light behind the round picture breathes, a small moon circles it, and a few stars twinkle in the dark themes. All of it is in the stylesheets, so a page never waits for a script to become visible. **It stops for everyone whose device asks for less motion, and with the button in the footer.** Write transitions and animations as usual; `base/_motion.scss` stills them. Give a new part of a page the class `rises` and it joins in.
 
 ## Pictures
 

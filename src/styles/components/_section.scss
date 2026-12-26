@@ -7,7 +7,9 @@
   }
 }
 
+// The top edge is a low hill, like a horizon.
 .band {
+  border-radius: 50% 50% 0 0 / clamp(0.75rem, 2.5vw, 2.25rem);
   background: var(--band);
 }
 
@@ -64,19 +66,33 @@
 
   li {
     padding-top: var(--space-2);
-    border-top: 2px solid var(--edge);
+    border-top: 1px solid var(--edge);
     counter-increment: step;
   }
 
   li::before {
-    display: block;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: var(--space-2);
+    border: 1px solid var(--control-edge);
+    border-radius: 50%;
     color: var(--link);
-    font: 600 var(--text-h3) / 1.4 var(--font-heading);
+    font: 600 var(--text-body) / 1 var(--font-heading);
     content: counter(step);
   }
 
   p {
     margin-top: var(--space-1);
     color: var(--text-soft);
+  }
+}
+
+.centred {
+  text-align: center;
+
+  p {
+    margin-inline: auto;
   }
 }

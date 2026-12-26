@@ -33,7 +33,7 @@
   padding: var(--space-3);
   border: 1px solid var(--edge);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: radial-gradient(16rem 10rem at 0% 0%, color-mix(in srgb, var(--glow) 7%, transparent), transparent) var(--surface);
   transition:
     transform var(--quick) ease-out,
     border-color var(--quick) ease-out,
@@ -71,6 +71,11 @@
   background: var(--band);
   color: var(--link);
   font-size: 1.25rem;
+  transition: border-color var(--quick) ease-out;
+
+  .card:hover & {
+    border-color: var(--control-edge);
+  }
 }
 
 // One link per card, laid over the whole card.

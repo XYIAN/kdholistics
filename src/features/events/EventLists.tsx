@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import ButtonLink from "@/components/ButtonLink";
 import Card, { Cards } from "@/components/Card";
+import MoonPhases from "@/components/MoonPhases";
 import Section from "@/components/Section";
 import { EVENTS_LIST, type Event } from "@/constants/events";
 import { eventsCopy } from "@/content/events-page";
@@ -42,7 +43,7 @@ export default function EventLists({ builtOn }: { builtOn: string }) {
           </Cards>
         ) : (
           <div className="nothing-yet">
-            <i className="card-icon pi pi-moon" aria-hidden="true" />
+            <MoonPhases />
             <h2>{eventsCopy.noneTitle}</h2>
             <p>{eventsCopy.noneText}</p>
             <ButtonLink label={eventsCopy.noneButton} icon="pi pi-calendar-plus" href="/contact" />

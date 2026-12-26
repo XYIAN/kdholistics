@@ -22,7 +22,7 @@ export default function ServicePage({ content, moon }: { content: ServiceContent
       <Section sideBySide heading={benefitsHeading}>
         <CheckList items={content.benefits} />
       </Section>
-      <Section band heading={content.ctaHeading} text={content.ctaText}>
+      <Section band centred heading={content.ctaHeading} text={content.ctaText}>
         <div className={content.ctaHeading || content.ctaText ? "with-button" : undefined}>{bookButton}</div>
       </Section>
     </>

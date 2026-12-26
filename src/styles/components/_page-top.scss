@@ -2,7 +2,10 @@
 .page-top {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(60rem 34rem at 78% -10%, color-mix(in srgb, var(--glow) 16%, transparent), transparent 70%);
+  // The upper layer lets the light run out before the next part begins.
+  background:
+    linear-gradient(transparent 45%, var(--page)),
+    radial-gradient(60rem 34rem at 78% -10%, color-mix(in srgb, var(--glow) 16%, transparent), transparent 70%);
 
   &::before {
     position: absolute;
@@ -17,12 +20,28 @@
     animation: twinkle 7s ease-in-out infinite alternate;
   }
 
+  // Orbits: thin rings around a point beyond the right edge, fading towards the words.
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: repeating-radial-gradient(
+      circle at 100% 0%,
+      transparent 0 calc(5.5rem - 1px),
+      color-mix(in srgb, var(--glow) 38%, transparent) 5.5rem,
+      transparent calc(5.5rem + 1px)
+    );
+    mask-image: radial-gradient(38rem 100% at 100% 0%, currentcolor, transparent);
+    pointer-events: none;
+    content: "";
+  }
+
   > .inside {
     position: relative;
+    z-index: 1;
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-3) var(--space-5);
     align-items: center;
-    padding-block: clamp(2.5rem, 1rem + 6vw, 6rem) var(--space-5);
+    padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
     animation: rise var(--slow) ease-out;
   }
 
@@ -32,7 +51,8 @@
 
   @media (min-width: 48rem) {
     &.with-picture > .inside {
-      grid-template-columns: 1.3fr 1fr;
+      grid-template-columns: minmax(0, 34rem) minmax(0, 20rem);
+      justify-content: space-between;
     }
   }
 }
@@ -53,7 +73,7 @@
 .moon {
   position: relative;
   justify-self: center;
-  width: min(100%, 22rem);
+  width: min(100%, 17rem);
 
   img {
     position: relative;
@@ -72,10 +92,32 @@
     animation: breathe 9s ease-in-out infinite alternate;
   }
 
+  // A small moon on its way around.
+  &::after {
+    position: absolute;
+    inset: -9%;
+    border: 1px solid color-mix(in srgb, var(--glow) 40%, transparent);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 0.35rem, var(--glow) 0 0.3rem, transparent 0.35rem) border-box;
+    content: "";
+    animation: orbit 90s linear infinite;
+  }
+
   @media (max-width: 47.99rem) {
     order: -1;
     justify-self: start;
-    width: 10rem;
+    width: 8.5rem;
+    margin: 0.75rem;
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(40deg);
+  }
+
+  to {
+    transform: rotate(400deg);
   }
 }
 

@@ -1,0 +1,24 @@
+// Decoration only. No picture files, and every colour comes from the theme.
+
+.moon-phases {
+  display: block;
+  width: min(100%, 17rem);
+  height: auto;
+
+  circle {
+    fill: color-mix(in srgb, var(--glow) 16%, transparent);
+    stroke: color-mix(in srgb, var(--glow) 45%, transparent);
+    stroke-width: 0.75;
+  }
+
+  path {
+    fill: var(--glow);
+  }
+}
+
+.centred,
+.nothing-yet {
+  .moon-phases {
+    margin: 0 auto var(--space-3);
+  }
+}

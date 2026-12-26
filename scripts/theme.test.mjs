@@ -84,10 +84,14 @@ const strongest = Number(css.match(/\.page-top\s*{[^}]*color-mix\(in srgb, var\(
 
 PAIRS.push(["text", "lit", 4.5], ["text-soft", "lit", 4.5], ["link", "lit", 4.5], ["control-edge", "lit", 3], ["focus", "lit", 3]);
 
+/** The corner of a card has some of that light too: see _card.scss. */
+const corner = Number(css.match(/\.card\s*{[^}]*color-mix\(in srgb, var\(--glow\) (\d+)%/)[1]) / 100;
+PAIRS.push(["text", "corner", 4.5], ["text-soft", "corner", 4.5], ["link", "corner", 4.5], ["control-edge", "corner", 3]);
+
 for (const [id, colours] of Object.entries(themes))
   test(`${id}: every pair of colours can be read`, (t) => {
     for (const [front, back, least] of PAIRS) {
-      const ratio = contrast(colours[front], back === "lit" ? mix(colours.glow, colours.page, strongest) : colours[back]);
+      const ratio = contrast(colours[front], { ...colours, lit: mix(colours.glow, colours.page, strongest), corner: mix(colours.glow, colours.surface, corner) }[back]);
       t.diagnostic(`${id}, ${front} on ${back}: ${ratio.toFixed(2)}, needs ${least}`);
       assert.ok(ratio >= least, `${front} on ${back}: ${ratio.toFixed(2)}, needs ${least}`);
     }
