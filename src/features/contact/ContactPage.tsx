@@ -1,29 +1,25 @@
-import Link from "next/link";
+import Image from "next/image";
 import ButtonLink from "@/components/ButtonLink";
-import IconLinks from "@/components/IconLinks";
-import PageTop from "@/components/PageTop";
-import Section from "@/components/Section";
-import { contactChannels, contactCopy } from "@/content/contact";
-import { bookingCalendar, channels } from "@/content/contact-details";
-import { reachable } from "@/lib/channels";
-import BookingCalendar from "./BookingCalendar";
+import { contactCopy, contactPhoto } from "@/content/contact";
+import { channels, emailAddress } from "@/content/contact-details";
+import "@/styles/components/_photo-beside.scss";
 
 export default function ContactPage() {
   return (
-    <>
-      <PageTop title={contactCopy.title} lead={contactCopy.intro} />
-      <Section>
-        <BookingCalendar url={`${bookingCalendar}?hide_landing_page_details=1&hide_gdpr_banner=1`} />
-        <div className="with-button">
-          <ButtonLink quiet label={contactCopy.calendarLink} icon="pi pi-external-link" href={bookingCalendar} />
+    <div className="photo-beside inside">
+      <h1>{contactCopy.title}</h1>
+      <div className="words">
+        {contactCopy.text.map((paragraph) => (
+          <p key={paragraph} className="lead">
+            {paragraph}
+          </p>
+        ))}
+        <div className="with-button side-by-side-buttons">
+          <ButtonLink label={emailAddress} icon={channels.email.icon} href={channels.email.link} />
+          <ButtonLink quiet label={contactCopy.instagramName} about={channels.instagram.name} icon={channels.instagram.icon} href={channels.instagram.link} />
         </div>
-      </Section>
-      <Section band heading={contactCopy.linksHeading}>
-        <IconLinks links={reachable(contactChannels, channels)} />
-        <p>
-          <Link href="/links">{contactCopy.socialLinksButton}</Link>
-        </p>
-      </Section>
-    </>
+      </div>
+      <Image src={contactPhoto.src} alt={contactPhoto.alt} width={960} height={1280} priority />
+    </div>
   );
 }

@@ -32,5 +32,5 @@ export type ChannelName = keyof typeof channels;
 /** The email address as people read it. */
 export const emailAddress = channels.email.link.replace("mailto:", "");
 
-/** The booking calendar on the Contact page, and what the button under it opens. */
+/** The booking calendar. Shown nowhere for now: the Contact page is email only (issue #114). Kept here for when it comes back. */
 export const bookingCalendar = "https://calendly.com/holistickas";
