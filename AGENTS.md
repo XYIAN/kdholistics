@@ -125,6 +125,8 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 
 **Change an email address, a number or an account.** Once, in `src/content/contact-details.ts`; every page follows. A comment there names what still waits for her answer: do not guess, ask.
 
+**A way to reach her that has no address yet,** such as the phone, has `link: ""` in `contact-details.ts` and is shown nowhere. Write the real address there and it appears on every page that lists it.
+
 **Add or remove an account or a way to reach her.** The address goes into `src/content/contact-details.ts` under a short name. The pages then show it by that name: `contactChannels` in `contact.ts`, `linkCards` in `links.ts`, `socialCards` in `social.ts`. Ask her which pages. To remove one, take the name out of those lists and the entry out of `contact-details.ts`; `npm run typecheck` names a place you missed.
 
 **Change colours or the overall feel.** Follow `docs/theme.md`. Change values in the palettes, not in components or pages.
