@@ -56,6 +56,15 @@ Give it a line for under the title, a paragraph about it, three or four things y
 
 The menu at the top has room for seven short entries. Phones and tablets show a menu button instead.
 
+**Think about something bigger**
+> I have an idea and want to think it through with you before anything gets built: a small shop for my candles. Write down what we decide, so that we can go on another day.
+
+Claude keeps the idea as a page on GitHub with what is decided, what is open and what comes next. To go on later, even weeks later and in a new session, type:
+
+> What ideas and plans do we have open? Let us go on with the shop.
+
+Nothing is built until you say so, and then in small steps that you can see one by one. [All ideas](https://github.com/XYIAN/kdholistics/issues?q=is%3Aopen+label%3Aidea) and the [board](https://github.com/users/XYIAN/projects/10) are there to look at any time. Anyone can read the ideas, so keep private things out of them.
+
 ## How long it takes
 
 - Claude making the change: usually minutes.
