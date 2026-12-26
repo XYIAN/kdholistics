@@ -34,3 +34,15 @@ test("every package the site ships is used", () => {
   const unused = Object.keys(JSON.parse(read("package.json")).dependencies).filter((name) => !needed.includes(name) && !all.some((one) => one === name || one.startsWith(`${name}/`)));
   assert.deepEqual(unused, [], "nothing uses these packages: remove them from package.json");
 });
+
+test("every export is used by another file", () => {
+  const all = [...code, ...outside].map((file) => ({ file, text: read(file) }));
+  const byNext = /^(default|metadata|viewport|generateStaticParams|generateMetadata|dynamic|dynamicParams)$/;
+  const unused = code.flatMap((file) =>
+    [...read(file).matchAll(/^export (?:async )?(?:const|let|function|class|interface|type) (\w+)/gm)]
+      .map(([, name]) => name)
+      .filter((name) => !(file.startsWith("src/app/") && byNext.test(name)) && !all.some((other) => other.file !== file && new RegExp(`\\b${name}\\b`).test(other.text)))
+      .map((name) => `${file}: ${name}`),
+  );
+  assert.deepEqual(unused, [], "nothing else uses these: take the word export away, or the whole thing");
+});
