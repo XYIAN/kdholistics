@@ -8,11 +8,14 @@
 //      or that names another page as its own address, as a copied page file does
 //   6. a link in the built pages that goes nowhere, however its address was put together
 //   7. a page that has become slow to load on a phone, because of its pictures, scripts, styles and fonts together
+//   8. a picture that says where it was taken
 // Known problems that already existed are listed in scripts/known-issues.json so the check
 // passes today but fails on anything new. Remove an entry when the problem is fixed.
 import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
+import sharp from "sharp"; // comes with Next
+import { PLACE_IN_PICTURE } from "./protected-paths.mjs";
 
 const root = process.cwd();
 const known = JSON.parse(fs.readFileSync(path.join(root, "scripts/known-issues.json"), "utf8"));
@@ -79,6 +82,13 @@ for (const f of walk(path.join(root, "public"))) {
   if (/\.(png|jpe?g|webp|gif|avif|eps|tiff?)$/i.test(f) && fs.statSync(f).size > MAX_IMAGE_BYTES)
     problems.push({ kind: "big-image", key: "/" + rel(f).replace(/^public\//, ""), msg: `${rel(f)} is ${(fs.statSync(f).size / 1024).toFixed(0)} KB (limit ${MAX_IMAGE_BYTES / 1024} KB)` });
 }
+/** Whether a photo says where it was taken: the link to the GPS part in its EXIF data, in either byte order, or the same in XMP. */
+const saysWhere = async (file) => {
+  const { exif, xmp } = await sharp(file).metadata().catch(() => ({}));
+  return Boolean(exif && ["88250004", "25880400"].some((mark) => exif.includes(Buffer.from(mark, "hex")))) || Boolean(xmp?.includes("GPSLatitude"));
+};
+for (const f of walk(path.join(root, "public")).filter((f) => /\.(png|jpe?g|webp|avif|tiff?)$/i.test(f)))
+  if (await saysWhere(f)) problems.push({ kind: "place-in-picture", key: "/" + rel(f).replace(/^public\//, ""), msg: `${rel(f)} says where it was taken (${PLACE_IN_PICTURE}: https://github.com/XYIAN/kdholistics/blob/main/docs/rules.md#${PLACE_IN_PICTURE.toLowerCase()})` });
 for (const route of known.requiredPages)
   if (!exists(route)) problems.push({ kind: "missing-page", key: route, msg: `page ${route} is not in the build` });
 
