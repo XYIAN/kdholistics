@@ -93,7 +93,7 @@ Then change the address in `src/content/images.ts`. If the page file has `alt` t
 ## Traps
 
 - `/services/moon-circles` (linked from Home) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
-- `src/constants/MAIN_MENU.ts`, `src/components/hamburgerMenu/` and `src/features/services/` are left over and not shown anywhere. Editing them does nothing.
+- `src/features/home/EmailSignup.tsx` is switched off and not shown anywhere (issue #15). `public/images/2.png` and `3.png` are Holistic Kas logos no page uses; keep them.
 - Style files set the same properties at the same strength, so a rule added for one page can move things on another. Look at the pictures of all pages, not only yours.
 - `@media (max-width: var(--breakpoint-md))` never works. Write the number: `@media (max-width: 768px)`.
 - Every page needs its title, description and main heading in the built HTML, or `check-site.mjs` fails: search engines read that, not the finished page.

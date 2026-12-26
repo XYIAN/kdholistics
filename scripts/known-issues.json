@@ -21,14 +21,9 @@
   "missing-link": [
     "/resources/moon-calendar",
     "/resources/journaling",
-    "/community",
-    "/courses",
-    "/services/consultations"
+    "/community"
   ],
   "big-image": [
-    "/images/hk-bg-sideb.png",
-    "/images/lotus_grey.png",
-    "/images/lotus_light.png",
     "/images/star-bg1.jpg"
   ]
 }
