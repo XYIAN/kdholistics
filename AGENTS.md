@@ -91,6 +91,7 @@ More in [`docs/security.md`](docs/security.md).
 |---|---|
 | Home page words and buttons; which services it shows | `src/content/home.ts` |
 | About page | `src/content/about.ts` |
+| Numerology readings: prices, words, what each includes, where the button leads; the page and its card | `src/content/readings.ts` |
 | Services list page: its words; which services it shows | `src/content/services-overview.ts` |
 | Energy Work, Holistic Healing, Wellness Coaching: the page and its cards | `src/content/services.ts` |
 | Both Moon Circles service pages and their cards | `src/content/moon-circles.ts` |
@@ -109,7 +110,7 @@ More in [`docs/security.md`](docs/security.md).
 | Styles of cards, buttons, the top of a page and so on | `src/styles/components/`, shared by all pages |
 | Moon Circle event page (`/events/moonCircles`) | `src/content/moon-circle-event.ts` |
 
-To find a sentence, search the repository for a few of its words. There are no prices on the site.
+To find a sentence, search the repository for a few of its words. Prices are in `src/content/readings.ts` and nowhere else. People pay in her Squarespace shop, so a price that changes here has to change there too: say so.
 
 ## Recipes
 

@@ -90,15 +90,15 @@ test("a link without an address fails", () => {
 
 test("a page that is heavy to load fails, although no single picture is too big", () => {
   const pictures = [1, 2].map((n) => `<img alt="" src="/images/big-${n}.webp"/>`).join("");
-  const r = run("", { home: filled.replace("</body>", `${pictures}</body>`), big: 300 * 1024 });
+  const r = run("", { home: filled.replace("</body>", `${pictures}</body>`), big: 450 * 1024 });
   assert.equal(r.status, 1, r.stdout + r.stderr);
-  assert.match(r.stdout, /ERROR\s+page \/ is 60\d KB to load/);
+  assert.match(r.stdout, /ERROR\s+page \/ is 90\d KB to load/);
 });
 
 test("a photo in two cuts weighs as much as the heavier one", () => {
   const cuts = '<picture><source media="(min-width: 48rem)" srcSet="/images/big-1.webp"/><img alt="" src="/images/small.webp"/></picture>';
   const pictures = `${cuts}<img alt="" src="/images/big-2.webp"/>`;
-  assert.match(run("", { home: filled.replace("</body>", `${pictures}</body>`), big: 300 * 1024 }).stdout, /ERROR\s+page \/ is 60\d KB to load/);
+  assert.match(run("", { home: filled.replace("</body>", `${pictures}</body>`), big: 450 * 1024 }).stdout, /ERROR\s+page \/ is 90\d KB to load/);
 });
 
 test("a photo that says where it was taken fails, also in another format, and one without passes", async () => {

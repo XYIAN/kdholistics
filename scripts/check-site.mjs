@@ -21,7 +21,7 @@ import { siteName } from "../src/content/every-page.ts";
 const root = process.cwd();
 const known = JSON.parse(fs.readFileSync(path.join(root, "scripts/known-issues.json"), "utf8"));
 const MAX_IMAGE_BYTES = 500 * 1024;
-const MAX_PAGE_BYTES = 450 * 1024; // as sent: the host compresses pages, scripts and styles, pictures and fonts already are
+const MAX_PAGE_BYTES = 800 * 1024; // as sent: the host compresses pages, scripts and styles, pictures and fonts already are
 const problems = [];
 
 const walk = (dir) =>

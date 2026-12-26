@@ -49,6 +49,11 @@ The page puts events in order by itself. When one is over, it moves to "Past eve
 
 The site has a light and a dark version. Visitors see the one their phone or computer is set to and can switch at the top of every page, so say which one you mean if it is only one of them. Describe the feeling, or attach a picture you like. Expect to go back and forth once or twice.
 
+**Change a price or a reading**
+> The Soul Path Reading is $120 from now on.
+
+Change it in your Squarespace shop as well: that is where people pay, and the two do not know about each other.
+
 **Add a page**
 > Add a page called Sound Baths that looks like the Energy Work page. Put it on the Services page too. Here are the words: …
 

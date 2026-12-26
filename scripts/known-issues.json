@@ -2,6 +2,9 @@
   "requiredPages": [
     "/",
     "/about",
+    "/readings/essentials",
+    "/readings/soul-path",
+    "/readings/karmic-patterns",
     "/services",
     "/services/energy-work",
     "/services/holistic-healing",

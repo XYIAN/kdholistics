@@ -76,3 +76,16 @@ test("every event has a real date, and is in the list once", () => {
     ...events.filter((a, i) => events.findIndex((b) => a.title === b.title && a.date === b.date) !== i).map(({ title, date }) => `src/content/events.ts: "${title}" on ${date} is there twice.`),
   ]);
 });
+
+test("every reading has a price, a photo with words for it, and a place where it can be bought", () => {
+  const { readings } = content.find(([file]) => file === "src/content/readings.ts")?.[1] ?? {};
+  assert.ok(readings?.length, "src/content/readings.ts: there are no readings");
+  const slugs = readings.map(({ slug }) => slug);
+  none([
+    ...readings.filter(({ price }) => !/^\$\d{1,4}(\.\d\d)?$/.test(price)).map(({ title, price }) => `src/content/readings.ts: "${title}" has the price "${price}". Write it like "$44.40".`),
+    ...readings.filter(({ shop }) => !shop.startsWith("https://")).map(({ title }) => `src/content/readings.ts: "${title}" needs the address of its page in the shop, starting with "https://".`),
+    ...readings.filter(({ photo }) => !existsSync(`${root}public${photo.src}`) || !photo.alt).map(({ title }) => `src/content/readings.ts: "${title}" needs a photo from public/images/, and "alt" words that say what is in it.`),
+    ...readings.filter(({ includes }) => !includes.length).map(({ title }) => `src/content/readings.ts: "${title}" does not say what it includes.`),
+    ...slugs.filter((slug, i) => slugs.indexOf(slug) !== i || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)).map((slug) => `src/content/readings.ts: the slug "${slug}" must be small letters, numbers and dashes, and not be used twice.`),
+  ]);
+});
