@@ -37,6 +37,7 @@ Not settled by the documentation, so try it together the first time: whether a p
 | A huge photo slows the site | `verify` fails any new picture over 500 KB |
 | Text becomes hard to read | a contrast test on the theme colours in `verify`, and `accessibility`, which opens every page and fails on any kind of problem not listed in [`known-a11y.json`](../scripts/known-a11y.json) |
 | The assistant changes packages, checks, settings or its own rules | GitHub asks for Kyle's approval, because these files are his in `CODEOWNERS`, and `protected-files` fails until he adds the `kyle-approved` label |
+| A password, a key or a private detail gets into the public repository | GitHub refuses keys it knows, `protected-files` looks for more, `verify` finds pictures that say where they were taken. What nothing can catch is in [security.md](security.md) |
 | It adds tracking, an outside script, a form or a key | the same check reads the added lines |
 | It rewrites more than she asked | pictures of every changed page, the pull request template, and Kas herself |
 | Words that are not true: a date, a price, a health claim | nothing but Kas. Her guide and `AGENTS.md` both ask her to read them again |
@@ -50,6 +51,8 @@ Page files are open because "add a page" and "move this above that" need them. N
 ### How `protected-files` works
 
 It runs from `main` ([`pr-helper.yml`](../.github/workflows/pr-helper.yml), started by `workflow_run`), so a pull request that edits the check is still judged by the old one. It only reads the list of changed files and never runs the pull request's code. `pull_request_target` would have been the usual choice, but GitHub now [blocks it by default](https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available/) on public repositories.
+
+When it fails, it says which rule stopped the change, with a code such as `KD-R03`, in the check itself and in one comment on the pull request. Each code leads to its section in [rules.md](rules.md): why the rule exists and the proper way to do the same thing. A test keeps the codes and the sections alike.
 
 The label counts only if the repository's owner added it, and only for what was there at that moment: after another push it has to be removed and added again. This also applies to Dependabot's and Kyle's own pull requests.
 
