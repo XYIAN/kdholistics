@@ -5,6 +5,7 @@ import PageTop from "@/components/PageTop";
 import Section from "@/components/Section";
 import { contactChannels, contactCopy } from "@/content/contact";
 import { bookingCalendar, channels } from "@/content/contact-details";
+import { reachable } from "@/lib/channels";
 import BookingCalendar from "./BookingCalendar";
 
 export default function ContactPage() {
@@ -18,7 +19,7 @@ export default function ContactPage() {
         </div>
       </Section>
       <Section band heading={contactCopy.linksHeading}>
-        <IconLinks links={contactChannels.map((name) => channels[name])} />
+        <IconLinks links={reachable(contactChannels, channels)} />
         <p>
           <Link href="/links">{contactCopy.socialLinksButton}</Link>
         </p>
