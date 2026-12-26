@@ -7,14 +7,17 @@
 //   5. a page whose HTML has no title, description or heading, so search engines find it empty,
 //      or that names another page as its own address, as a copied page file does
 //   6. a link in the built pages that goes nowhere, however its address was put together
+//   7. a page that has become slow to load on a phone, because of its pictures, scripts, styles and fonts together
 // Known problems that already existed are listed in scripts/known-issues.json so the check
 // passes today but fails on anything new. Remove an entry when the problem is fixed.
 import fs from "node:fs";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 
 const root = process.cwd();
 const known = JSON.parse(fs.readFileSync(path.join(root, "scripts/known-issues.json"), "utf8"));
 const MAX_IMAGE_BYTES = 500 * 1024;
+const MAX_PAGE_BYTES = 450 * 1024; // as sent: the host compresses pages, scripts and styles, pictures and fonts already are
 const problems = [];
 
 const walk = (dir) =>
@@ -99,12 +102,28 @@ for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) =
   }
 }
 
+let heaviest = { total: 0 };
+const sent = new Map(); // file -> bytes
+const bytesSent = (file) => {
+  if (!sent.has(file)) sent.set(file, /\.(html|js|css|svg)$/.test(file) ? gzipSync(fs.readFileSync(file)).length : fs.statSync(file).size);
+  return sent.get(file);
+};
+for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) === "index.html" && !/\/(404|_not-found)\//.test(rel(f)))) {
+  // Everything the page itself asks for. noModule scripts are for browsers from before 2018.
+  const html = fs.readFileSync(file, "utf8").replace(/<script[^>]*\snoModule[^>]*>/gi, "");
+  const parts = new Set([...html.matchAll(/<(?:img|script|link)\b[^>]*?\s(?:src|href)="(\/(?:_next|images)\/[^"?]+)/g)].map((m) => path.join(root, "out", m[1])).filter((f) => fs.existsSync(f)));
+  const total = [file, ...parts].reduce((sum, f) => sum + bytesSent(f), 0);
+  const route = rel(path.dirname(file)).replace(/^out/, "") || "/";
+  heaviest = total > heaviest.total ? { route, total } : heaviest;
+  if (total > MAX_PAGE_BYTES) problems.push({ kind: "heavy-page", key: route, msg: `page ${route} is ${(total / 1024).toFixed(0)} KB to load (limit ${MAX_PAGE_BYTES / 1024} KB): a new picture is the likely cause` });
+}
+
 const isKnown = (p) => (known[p.kind] ?? []).includes(p.key);
 const fresh = problems.filter((p) => !isKnown(p));
 const stillKnown = problems.filter(isKnown);
 const stale = Object.entries(known).filter(([k]) => k !== "requiredPages").flatMap(([k, list]) => list.filter((key) => !problems.some((p) => p.kind === k && p.key === key)).map((key) => `${k}: ${key}`));
 
-console.log(`Checked ${checked.size} links, ${imageRefs.size} image references.`);
+console.log(`Checked ${checked.size} links, ${imageRefs.size} image references. The heaviest page is ${heaviest.route}, ${(heaviest.total / 1024).toFixed(0)} KB.`);
 for (const p of stillKnown) console.log(`known   ${p.msg}`);
 for (const s of stale) console.log(`fixed?  ${s} is in scripts/known-issues.json but no longer a problem; remove it`);
 for (const p of fresh) console.log(`ERROR   ${p.msg}`);

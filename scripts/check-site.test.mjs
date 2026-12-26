@@ -12,7 +12,7 @@ const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "check-si
 
 const filled = '<html><head><title>T</title><meta name="description" content="D"/></head><body><h1 class="x">H</h1></body></html>';
 
-function run(source, { home = filled, event = filled, menuPath = "/events/moonCircles", cardPath = "energy-work" } = {}) {
+function run(source, { home = filled, event = filled, big = 1, menuPath = "/events/moonCircles", cardPath = "energy-work" } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-site-"));
   const write = (file, text) => {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -26,6 +26,7 @@ function run(source, { home = filled, event = filled, menuPath = "/events/moonCi
   write("out/index.html", home);
   write("out/events/moonCircles/index.html", event);
   write("public/images/Logo.png", "x");
+  for (const n of [1, 2]) write(`out/images/big-${n}.webp`, "x".repeat(big));
   const result = spawnSync(process.execPath, [script], { cwd: dir, encoding: "utf8" });
   fs.rmSync(dir, { recursive: true, force: true });
   return result;
@@ -80,4 +81,11 @@ test("a page that only has the name of the site as its title fails", () => {
 
 test("a link in a built page that leads nowhere fails, wherever its address came from", () => {
   assert.match(run("", { home: filled.replace("</body>", '<a class="b" href="/contcat/">x</a></body>') }).stdout, /ERROR\s+link \/contcat\/ \(on page \/\)/);
+});
+
+test("a page that is heavy to load fails, although no single picture is too big", () => {
+  const pictures = [1, 2].map((n) => `<img alt="" src="/images/big-${n}.webp"/>`).join("");
+  const r = run("", { home: filled.replace("</body>", `${pictures}</body>`), big: 300 * 1024 });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /ERROR\s+page \/ is 60\d KB to load/);
 });

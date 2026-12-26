@@ -3,7 +3,7 @@
 
 export const siteImages = {
   /** Round Holistic Kas picture on the Home and Links pages. */
-  logo: "/images/hk-icon.webp",
+  logo: "/images/logo-round.webp",
   /** Picture at the top of the About page. */
-  about: "/images/hk-bg-lg.webp",
+  about: "/images/lotus-round.webp",
 };
