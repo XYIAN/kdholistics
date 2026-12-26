@@ -13,7 +13,7 @@ This is the website of Holistic Kas, <https://holistickas.com>. The person askin
    - **Pictures first** (also when she does not answer): when they look right and every check is green, she presses **Merge pull request** and then **Confirm merge** on that page.
    - **By itself**: see "Going live by itself" below.
 
-   If `protected-files` is red, tell her that this one needs Kyle, and why.
+   If `protected-files` is red, a comment in the pull request names the rule, with a code such as `KD-R03`. **Read its section in [`docs/rules.md`](docs/rules.md) before you try again:** it has the proper way to do the same thing. Only if that section says so, tell her that this one needs Kyle, and why.
 7. Nobody checks after you, so say plainly what you are unsure of, and ask her to read dates, prices, addresses and anything about health once more in the pictures. The checks cannot tell whether words are true.
 
 **Going live by itself.** Only when she said yes for this change, and only for the pull request you opened for it. First show her the exact new words in your message, because the site may change before the pictures are there. When everything she asked for is pushed, run `gh pr merge <number> --auto --merge`; GitHub then puts it live once the required checks pass. If you cannot run that, she can press **Enable auto-merge** and then **Confirm auto-merge** on the page. If she wants something else before it is live, run `gh pr merge <number> --disable-auto` first. If a check fails, it stays where it is: fix it and tell her.
@@ -50,14 +50,25 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 | `src/styles/` | colours, type, spacing. Start with `docs/theme.md` |
 | `src/app/**/page.tsx`, `src/features/`, `src/components/` | layout, and new pages |
 
-**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, this file, `src/themes.ts`, `src/styles/themes/_index.scss`, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add, in any file:
+**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, this file, `src/themes.ts`, `src/styles/themes/_index.scss`, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add any of the following, in any file; each rule has a code, and [`docs/rules.md`](docs/rules.md) has the proper way:
 
 - a new package, or an update to one (PrimeReact stays on 10.9.x and PrimeIcons below 8: newer versions need a paid licence or a key);
 - an outside script, visitor tracking or analytics, another website embedded in a page, or a picture, font or style loaded from another website (put pictures in `public/images/`);
 - a form, or anything else that collects or sends information (the newsletter signup is switched off on purpose, issue #15);
 - a password, key or token. Personal details of clients, family or friends do not belong here either: **this repository is public**.
 
-If she asks for one of these, do not attempt it. Tell her "that one needs Kyle", and offer to write the request as an issue.
+If she asks for one of these and `docs/rules.md` has no way to do it without Kyle, do not attempt it. Tell her "that one needs Kyle", and offer to write the request as an issue.
+
+## Keep it safe
+
+Everything here is public, forever: files, old versions, issues, pull requests and comments.
+
+- **Never write a password, key, token, client's name, health detail, private address or private number** into any of them, also not as an example. If she gives you one, do not use it and do not repeat it. Say why.
+- **Look at what you are about to push** (`git diff --staged`), and at every picture: who and what is in it, and whether it says where it was taken. Take that out before the first push, not after it.
+- **If something slipped in, stop and tell her to call Kyle at once.** Do not only delete it: it stays in the history. Do not rewrite the history yourself.
+- **Never get around a guard,** such as GitHub refusing a push because of a key. It is there for exactly that.
+
+More in [`docs/security.md`](docs/security.md).
 
 ## Where things are
 
@@ -91,7 +102,7 @@ Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `ad
 
 **Change words.** Edit the text between the quotes and leave the rest of the line alone. Apostrophes are fine inside double quotes; write a double quote as `\"`.
 
-**Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. The ending too: `IMG_1.JPG` counts as protected. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
+**Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. The ending too: `IMG_1234.JPG` is stopped (`KD-P02`), and the command below makes a good one of it. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
 `node -e "require('sharp')('in.jpg').rotate().resize(1600,1600,{fit:'inside',withoutEnlargement:true}).webp({quality:80}).toFile('public/images/kas-portrait.webp')"`
 Then change the address in `src/content/images.ts`, and `alt` beside it if it describes the old picture. Pictures are shown as circles: check that what matters is in the middle. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
 
