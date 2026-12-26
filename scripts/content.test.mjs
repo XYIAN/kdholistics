@@ -10,7 +10,7 @@ const { events } = content.find(([file]) => file === "src/content/events.ts")[1]
 const { servicePages } = content.find(([file]) => file === "src/content/services.ts")[1];
 const { homeServices } = content.find(([file]) => file === "src/content/home.ts")[1];
 const { servicesOverview } = content.find(([file]) => file === "src/content/services-overview.ts")[1];
-const { menuItems } = content.find(([file]) => file === "src/content/menu.ts")[1];
+const { footerItems } = content.find(([file]) => file === "src/content/menu.ts")[1];
 const { requiredPages } = JSON.parse(readFileSync(`${root}scripts/known-issues.json`, "utf8"));
 
 /** Every piece of text in a file, with the way to it: ["contactCopy.title", "Schedule with Kas"], or ['events "Full Moon Circle".time', "7:00 PM"]. */
@@ -58,12 +58,12 @@ test("no made-up words or addresses are left", () => {
 
 test("every service has an address of its own, and a way to it", () => {
   const slugs = servicePages.map(({ slug }) => slug);
-  const linked = [...[...homeServices, ...servicesOverview.services].map(({ slug }) => slug), ...menuItems.map(({ path }) => path.replace("/services/", ""))];
+  const linked = [...[...homeServices, ...servicesOverview.services].map(({ slug }) => slug), ...footerItems.map(({ path }) => path.replace("/services/", ""))];
   none([
     ...slugs.filter((slug) => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)).map((slug) => `src/content/services.ts: the slug "${slug}" must be small letters, numbers and dashes, like "energy-work".`),
     ...slugs.filter((slug, i) => slugs.indexOf(slug) !== i || existsSync(`${root}src/app/services/${slug}`)).map((slug) => `src/content/services.ts: another page already has the slug "${slug}".`),
     // A page that is on Kyle's list was linked once, so somebody took it out of sight on purpose.
-    ...slugs.filter((slug) => !linked.includes(slug) && !requiredPages.includes(`/services/${slug}`)).map((slug) => `src/content/services.ts: nothing links to "${slug}". Add it to homeServices in home.ts, to services in services-overview.ts, or to the menu.`),
+    ...slugs.filter((slug) => !linked.includes(slug) && !requiredPages.includes(`/services/${slug}`)).map((slug) => `src/content/services.ts: nothing links to "${slug}". Add it to homeServices in home.ts, to services in services-overview.ts, or to footerItems in menu.ts.`),
     ...Object.entries({ "home.ts": homeServices, "services-overview.ts": servicesOverview.services }).flatMap(([file, services]) => services.filter((service) => !servicePages.includes(service) && !existsSync(`${root}src/app/services/${service.slug}`)).map(({ slug }) => `src/content/${file}: "${slug}" has a card but no page. Add it to servicePages at the end of services.ts.`)),
   ]);
 });

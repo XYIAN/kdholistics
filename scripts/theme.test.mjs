@@ -82,7 +82,11 @@ const mix = (a, b, part) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice
 const shades = [...(css.match(/\.photo-top \.words\s*{[^}]*}/)?.[0] ?? "").matchAll(/var\(--photo-shade\) (\d+)%/g)].map((m) => Number(m[1]) / 100);
 PAIRS.push(["on-photo", "photo", 4.5]);
 
-test("words on a photo have a shade under them", () => assert.ok(shades.length > 1, "no shade in _photo-top.scss"));
+test("words on a photo have a shade under them", () => {
+  assert.ok(shades.length > 1, "no shade in _photo-top.scss");
+  const [, above, fade] = css.match(/\.photo-top \.words\s*{[^}]*padding: ([\d.]+)rem[^}]*calc\(100% - ([\d.]+)rem\)/) ?? [];
+  assert.ok(Number(above) >= Number(fade), `the words start ${above}rem down, where the shade needs ${fade}rem to become dark enough`);
+});
 
 for (const [id, colours] of Object.entries(themes))
   test(`${id}: every pair of colours can be read`, (t) => {

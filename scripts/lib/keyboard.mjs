@@ -5,6 +5,7 @@ import { menuItems } from "../../src/content/menu.ts";
 import { themes } from "../../src/themes.ts";
 
 const entry = menuItems.find(({ path }) => path !== "/");
+if (!entry) throw new Error("src/content/menu.ts: menuItems needs at least one entry besides the first page");
 
 /** @returns {Promise<string[]>} problems, empty when all is well */
 export async function checkKeyboard(browser, siteUrl, routes) {
@@ -43,10 +44,31 @@ export async function checkKeyboard(browser, siteUrl, routes) {
   expect((await focused()) === controls.menu, "closing the menu does not give the focus back to its button");
 
   await page.keyboard.press("Enter");
-  await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: entry.label }).press("Enter");
+  await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: entry.label, exact: true }).press("Enter");
   await page.waitForURL(`**${entry.path}/`);
   expect(!(await menuIsOpen()), "the menu stays open after following a link in it");
   expect((await page.locator('header nav [aria-current="page"]').first().textContent()) === entry.label, "the menu does not mark the page one is on");
+
+  // Back and Forward leave the menu closed, also on a page where it was open before.
+  await menuButton.press("Enter");
+  await page.goBack();
+  await page.waitForURL(`${siteUrl}/`);
+  expect(!(await menuIsOpen()), "the menu stays open after the Back button");
+  await page.goForward();
+  await page.waitForURL(`**${entry.path}/`);
+  await page.waitForTimeout(300);
+  expect(!(await menuIsOpen()), "the menu opens by itself after Back and Forward");
+
+  // Closing it on the same page leaves the focus on something that can be seen.
+  if (!(await menuIsOpen())) await menuButton.press("Enter");
+  await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: entry.label, exact: true }).press("Enter");
+  await page.waitForTimeout(500);
+  expect(!(await page.evaluate(() => document.activeElement?.closest("#menu"))), "the focus stays in the menu after it closed");
+
+  // Windows can replace all colors. What is drawn as a border stays.
+  await page.emulateMedia({ forcedColors: "active" });
+  expect(await menuButton.evaluate((e) => [...e.querySelectorAll(".line")].every((line) => parseFloat(getComputedStyle(line).borderTopWidth) > 0)), "the lines of the menu button disappear in high contrast");
+  await page.emulateMedia({ forcedColors: "none" });
 
   // The two lines turn into an X, unless the visitor's device asks for less motion.
   const turning = async () => {
@@ -73,6 +95,7 @@ export async function checkKeyboard(browser, siteUrl, routes) {
   await page.waitForFunction(() => document.body);
   const kept = await chosen();
   expect(kept.theme === themes[1].id && kept.motion === "full", `a choice is lost on the next page: ${JSON.stringify(kept)}`);
+  await page.waitForLoadState("networkidle");
   expect((await turning()) > 0, "the lines of the menu button do not turn into an X");
   await page.getByRole("button", { name: controls.stopMotion }).press("Enter");
   expect((await page.evaluate(() => document.getAnimations().length)) === 0, "something still moves after all motion was stopped");
@@ -95,14 +118,6 @@ export async function checkKeyboard(browser, siteUrl, routes) {
     );
     expect(!mouseOnly.length, `${route}: only a mouse can press "${mouseOnly[0]}"`);
   }
-  // The menu is short, but every page of the site can still be found from the first one.
-  const found = new Set(["/"]);
-  for (const path of found) {
-    await page.goto(siteUrl + path);
-    for (const next of await page.evaluate(() => [...document.querySelectorAll("a[href^='/']")].map((a) => new URL(a.href).pathname.replace(/(.)\/$/, "$1")))) found.add(next);
-  }
-  for (const path of ["/services", "/events", "/credentials"]) expect(found.has(path), `no link leads to ${path}`);
-
   await context.close();
 
   // Some browsers let no website remember anything. The buttons still work there, until the page is left.

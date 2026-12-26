@@ -95,6 +95,12 @@ test("a page that is heavy to load fails, although no single picture is too big"
   assert.match(r.stdout, /ERROR\s+page \/ is 60\d KB to load/);
 });
 
+test("a photo in two cuts weighs as much as the heavier one", () => {
+  const cuts = '<picture><source media="(min-width: 48rem)" srcSet="/images/big-1.webp"/><img alt="" src="/images/small.webp"/></picture>';
+  const pictures = `${cuts}<img alt="" src="/images/big-2.webp"/>`;
+  assert.match(run("", { home: filled.replace("</body>", `${pictures}</body>`), big: 300 * 1024 }).stdout, /ERROR\s+page \/ is 60\d KB to load/);
+});
+
 test("a photo that says where it was taken fails, also in another format, and one without passes", async () => {
   const plain = () => sharp({ create: { width: 8, height: 8, channels: 3, background: "white" } });
   const gps = { IFD0: { Make: "Phone" }, IFD3: { GPSLatitudeRef: "N", GPSLatitude: "1/1 2/1 3/1" } };
