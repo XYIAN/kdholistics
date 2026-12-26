@@ -17,3 +17,10 @@ export const notFoundCopy = {
   text: "The page you are looking for does not exist or has been moved.",
   button: "Return Home",
 };
+
+/** Shown in place of a page that breaks. */
+export const brokenPageCopy = {
+  title: "Something Went Wrong",
+  text: "This page could not be shown. Trying again often helps.",
+  button: "Try again",
+};
