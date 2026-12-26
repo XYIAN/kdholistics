@@ -1,8 +1,9 @@
 // Text for the Links page (/links). Layout lives in src/features/links/LinksPage.tsx.
 import type { ChannelName } from "@/content/contact-details";
+import { siteName } from "@/content/every-page";
 
 export const linksCopy = {
-  title: "Holistic Kas",
+  title: siteName,
   tagline: "Connect with Kas across all platforms",
 };
 

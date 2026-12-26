@@ -32,8 +32,8 @@ Never merge in any other way. Never merge a pull request you did not open, never
 npm ci               # first time only
 npm run lint         # no errors
 npm run typecheck
+npm test             # says in plain words what is wrong with the content
 npm run build
-npm test
 node scripts/check-site.mjs   # dead links, missing or oversized pictures, missing or heavy pages
 ```
 
@@ -108,18 +108,22 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 
 **Add an event.** Copy a whole `{ ... },` entry in `src/content/events.ts` and fill in her title, date, time and description. Write the date as year-month-day, `"2027-01-03"`; the page shows "January 3rd, 2027". For more than one day, add `lastDay: "2027-01-05"`. The button goes to the Contact page; add `link` only if she gives another address. The page puts events in order by itself, soonest first, and moves an event to "Past events" the day after. Remove one only if she asks.
 
-**Change an email address, a number or an account.** Once, in `src/content/contact-details.ts`; every page follows. Three questions there still wait for her answer: do not guess, ask.
+**Change an email address, a number or an account.** Once, in `src/content/contact-details.ts`; every page follows. A comment there names what still waits for her answer: do not guess, ask.
+
+**Add or remove an account or a way to reach her.** The address goes into `src/content/contact-details.ts` under a short name. The pages then show it by that name: `contactChannels` in `contact.ts`, `linkCards` in `links.ts`, `socialCards` in `social.ts`. Ask her which pages. To remove one, take the name out of those lists and the entry out of `contact-details.ts`; `npm run typecheck` names a place you missed.
 
 **Change colours or the overall feel.** Follow `docs/theme.md`. Change values in the palettes, not in components or pages.
 
 **Change the menu.** `src/content/menu.ts`. The footer shows the same entries. It has room for seven short entries; phones and tablets show a menu button instead.
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
-1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. `slug` becomes its address, `/services/<slug>`. Leave out `ctaHeading` and `ctaText` if she gave none, and `onHome` or `onServices` if she gave no sentence for that card: it then shows the line under the title. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file.
+1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. `slug` becomes its address, `/services/<slug>`: small letters, numbers and dashes. Leave out `ctaHeading` and `ctaText` if she gave none, and `onHome` or `onServices` if she gave no sentence for that card: it then shows the line under the title. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file.
 2. Add the new name to `servicePages` at the end of that file. That makes the page. There is no page file to write.
 3. Link to it, or nobody will find it: add the name to `services` in `src/content/services-overview.ts` and, if she wants, to `homeServices` in `src/content/home.ts`, or add an entry to the menu. Put it last unless she says otherwise. Ask her which if she did not say. `npm test` fails when nothing leads to it.
 4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
 5. Never invent services, credentials, health claims or prices.
+
+**Remove a page.** Taking its cards and menu entry away hides it, and you can do that alone. The page itself needs Kyle, because `check-site.mjs` has a list of the pages that must exist: offer to write that as an issue.
 
 ## Traps
 

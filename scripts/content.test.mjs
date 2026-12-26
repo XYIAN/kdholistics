@@ -14,10 +14,13 @@ const { menuItems } = content.find(([file]) => file === "src/content/menu.ts")[1
 /** Leftovers that wait for an answer from Kas: https://github.com/XYIAN/kdholistics/issues/52 */
 const { placeholders } = JSON.parse(readFileSync(`${root}scripts/known-issues.json`, "utf8"));
 
-/** Every piece of text in a file, with the way to it: ["contactCopy.title", "Schedule with Kas"]. */
+/** Every piece of text in a file, with the way to it: ["contactCopy.title", "Schedule with Kas"], or ['events "Full Moon Circle".time', "7:00 PM"]. */
 function* texts(value, at = "") {
   if (typeof value === "string") yield [at, value];
-  else if (value && typeof value === "object") for (const [key, inside] of Object.entries(value)) yield* texts(inside, at ? `${at}.${key}` : key);
+  else if (value && typeof value === "object") for (const [key, inside] of Object.entries(value)) {
+    const name = Array.isArray(value) && (inside?.title || inside?.name);
+    yield* texts(inside, name ? `${at} "${name}"` : at ? `${at}.${key}` : key);
+  }
 }
 const all = content.flatMap(([file, parts]) => [...texts(parts)].map(([at, text]) => ({ file, at, text })));
 
@@ -31,35 +34,37 @@ test("nothing is empty", () => {
 });
 
 test("every link looks like one", () => {
-  const good = /^(\/|https:\/\/[\w-]+(\.[\w-]+)+(\/|\?|$)|mailto:[^\s@]+@[\w-]+(\.[\w-]+)+$|tel:\+\d{8,15}$)/;
+  const good = /^(\/|https:\/\/[\w-]+(\.[\w-]+)+(\/|\?|$)|mailto:[^\s@?]+@[\w-]+(\.[\w-]+)+(\?|$)|(tel|sms):\+\d{8,15}$)/;
   const links = all.filter(({ at }) => /(^|\.)(link|href|url|path|bookingCalendar)$/.test(at));
   assert.ok(links.length > 15);
   none(
     links
       .filter(({ text }) => !good.test(text) || /\s/.test(text))
-      .map(({ file, at, text }) => `${file}: ${at} is "${text}". A page of this site starts with "/", another website with "https://", an email address with "mailto:", a phone number with "tel:+1".`),
+      .map(({ file, at, text }) => `${file}: ${at} is "${text}". A page of this site starts with "/", another website with "https://", an email address with "mailto:", a phone number with "tel:+1", or "sms:+1" for a text message; no spaces anywhere.`),
   );
 });
 
 test("the booking calendar is one at Calendly", () => {
   const { bookingCalendar } = content.find(([file]) => file === "src/content/contact-details.ts")[1];
-  assert.match(bookingCalendar, /^https:\/\/calendly\.com\/[\w-]+(\/[\w-]+)?$/, "src/content/contact-details.ts: bookingCalendar is shown inside the Contact page, so it must be an address at https://calendly.com/. Another service needs Kyle.");
+  assert.match(bookingCalendar, /^https:\/\/calendly\.com\/[\w-]+(\/[\w-]+)?\/?$/, "src/content/contact-details.ts: bookingCalendar is shown inside the Contact page, so it must be an address at https://calendly.com/. Another service needs Kyle.");
 });
 
-test("no made-up words or addresses are left", () => {
-  const madeUp = /lorem ipsum|\bTODO\b|\bTBD\b|\bXXX\b|example\.(com|org)|your-?(name|email|link)|\+?1?234567890|\b555-?\d{4}\b/i;
-  none(all.filter(({ text }) => madeUp.test(text) && !placeholders.includes(text)).map(({ file, at, text }) => `${file}: ${at} is "${text}", which looks made up. Ask for the real one, or leave it out.`));
-  none(placeholders.filter((text) => !all.some((one) => one.text === text)).map((text) => `"${text}" is gone from the site: ask Kyle to take it out of scripts/known-issues.json too.`));
+test("no made-up words or addresses are left", (t) => {
+  const notes = /\b(TODO|FIXME|XXX)\b/; // in capitals only: "todo" is a word in Spanish
+  const madeUp = /lorem ipsum|example\.(com|org)|your-?(name|email|link)|\+?1?234567890|\b555-?\d{4}\b/i;
+  none(all.filter(({ text }) => (notes.test(text) || madeUp.test(text)) && !placeholders.includes(text)).map(({ file, at, text }) => `${file}: ${at} is "${text}", which looks made up. Ask for the real one, or leave it out.`));
+  // Good news must not stop anyone, so this is only a note.
+  for (const text of placeholders) if (!all.some((one) => one.text === text)) t.diagnostic(`"${text}" is gone from the site. Kyle can take it out of scripts/known-issues.json.`);
 });
 
 test("every service has an address of its own, and a way to it", () => {
   const slugs = servicePages.map(({ slug }) => slug);
   const linked = [...[...homeServices, ...servicesOverview.services].map(({ slug }) => slug), ...menuItems.map(({ path }) => path.replace("/services/", ""))];
   none([
-    ...slugs.filter((slug) => !/^[a-z]+(-[a-z]+)*$/.test(slug)).map((slug) => `src/content/services.ts: the slug "${slug}" must be small letters and dashes, like "energy-work".`),
+    ...slugs.filter((slug) => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)).map((slug) => `src/content/services.ts: the slug "${slug}" must be small letters, numbers and dashes, like "energy-work".`),
     ...slugs.filter((slug, i) => slugs.indexOf(slug) !== i || existsSync(`${root}src/app/services/${slug}`)).map((slug) => `src/content/services.ts: another page already has the slug "${slug}".`),
     ...slugs.filter((slug) => !linked.includes(slug)).map((slug) => `src/content/services.ts: nothing links to "${slug}". Add it to homeServices in home.ts, to services in services-overview.ts, or to the menu.`),
-    ...homeServices.filter((service) => !servicePages.includes(service)).map(({ slug }) => `src/content/home.ts: "${slug}" has a card but no page. Add it to servicePages at the end of services.ts.`),
+    ...Object.entries({ "home.ts": homeServices, "services-overview.ts": servicesOverview.services }).flatMap(([file, services]) => services.filter((service) => !servicePages.includes(service) && !existsSync(`${root}src/app/services/${service.slug}`)).map(({ slug }) => `src/content/${file}: "${slug}" has a card but no page. Add it to servicePages at the end of services.ts.`)),
   ]);
 });
 

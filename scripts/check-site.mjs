@@ -16,6 +16,7 @@ import path from "node:path";
 import { gzipSync } from "node:zlib";
 import sharp from "sharp"; // comes with Next
 import { PLACE_IN_PICTURE } from "./protected-paths.mjs";
+import { siteName } from "../src/content/every-page.ts";
 
 const root = process.cwd();
 const known = JSON.parse(fs.readFileSync(path.join(root, "scripts/known-issues.json"), "utf8"));
@@ -99,7 +100,7 @@ for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) =
     if (!pattern.test(html)) problems.push({ kind: "empty-page", key: `${route} ${what}`, msg: `page ${route} has no ${what} in its HTML` });
   // Without a title of its own a page gets the site's name, which only the Links page is called.
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
-  if (title === "Holistic Kas" && route !== "/links") problems.push({ kind: "empty-page", key: `${route} own title`, msg: `page ${route} has no title of its own` });
+  if (title === siteName && route !== "/links") problems.push({ kind: "empty-page", key: `${route} own title`, msg: `page ${route} has no title of its own` });
   // The host serves addresses in lower case, so a difference in capitals is right.
   const own = html.match(/<link rel="canonical" href="https?:\/\/[^/"]+([^"]*)"/)?.[1];
   if (own !== undefined && own.toLowerCase().replace(/\/$/, "") !== route.toLowerCase().replace(/\/$/, ""))

@@ -6,6 +6,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { siteName } from "../src/content/every-page.ts";
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 
@@ -75,7 +76,7 @@ test("a page that names another page as its own address fails, a difference in c
 });
 
 test("a page that only has the name of the site as its title fails", () => {
-  assert.match(run("", { home: filled.replace(">T<", ">Holistic Kas<") }).stdout, /ERROR\s+page \/ has no title of its own/);
+  assert.match(run("", { home: filled.replace(">T<", `>${siteName}<`) }).stdout, /ERROR\s+page \/ has no title of its own/);
 });
 
 test("a link in a built page that leads nowhere fails, wherever its address came from", () => {

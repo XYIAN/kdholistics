@@ -3,7 +3,7 @@
 import { moonCircles } from "@/content/moon-circles";
 
 export interface ServiceContent {
-  /** The address of the page: "energy-work" is holistickas.com/services/energy-work. Small letters and dashes. */
+  /** The address of the page: "energy-work" is holistickas.com/services/energy-work. Small letters, numbers and dashes. */
   slug: string;
   /** The icon and the sentence on its cards. Without a sentence a card shows the line under the title. */
   icon: string;

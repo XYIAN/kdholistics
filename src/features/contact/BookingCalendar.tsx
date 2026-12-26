@@ -23,14 +23,17 @@ export default function BookingCalendar({ url }: { url: string }) {
   useEffect(() => {
     // Calendly says how tall its page is, each time it changes. Only then is it really there:
     // a frame also counts as loaded when all it shows is an error.
+    let heard = false;
     const listen = ({ origin, data }: MessageEvent) => {
-      const tall = origin === "https://calendly.com" && data?.event === "calendly.page_height" ? parseInt(data.payload?.height) : 0;
+      if (origin !== "https://calendly.com" || !String(data?.event).startsWith("calendly.")) return;
+      heard = true;
+      const tall = data.event === "calendly.page_height" ? parseInt(data.payload?.height) : 0;
       if (!(tall > 0)) return;
       setHeight(Math.min(Math.max(tall, 320), 1400));
       setState("shown");
     };
     window.addEventListener("message", listen);
-    const giveUp = setTimeout(() => setState((now) => (now === "loading" ? "failed" : now)), PATIENCE);
+    const giveUp = setTimeout(() => setState((now) => (now !== "loading" ? now : heard ? "shown" : "failed")), PATIENCE);
     return () => {
       window.removeEventListener("message", listen);
       clearTimeout(giveUp);
