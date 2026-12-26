@@ -52,7 +52,8 @@ export async function checkKeyboard(browser, siteUrl, routes) {
   // Back and Forward leave the menu closed, also on a page where it was open before.
   await menuButton.press("Enter");
   await page.goBack();
-  await page.waitForURL(`${siteUrl}/`);
+  await page.waitForURL(({ pathname }) => pathname === "/");
+  await page.waitForTimeout(300);
   expect(!(await menuIsOpen()), "the menu stays open after the Back button");
   await page.goForward();
   await page.waitForURL(`**${entry.path}/`);
@@ -63,7 +64,7 @@ export async function checkKeyboard(browser, siteUrl, routes) {
   if (!(await menuIsOpen())) await menuButton.press("Enter");
   await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: entry.label, exact: true }).press("Enter");
   await page.waitForTimeout(500);
-  expect(!(await page.evaluate(() => document.activeElement?.closest("#menu"))), "the focus stays in the menu after it closed");
+  expect(await page.evaluate(() => document.activeElement?.id === "content"), "the focus is lost when the menu closes on the same page");
 
   // Windows can replace all colors. What is drawn as a border stays.
   await page.emulateMedia({ forcedColors: "active" });
