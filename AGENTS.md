@@ -9,10 +9,16 @@ This is the website of Holistic Kas, <https://holistickas.com>. The person askin
 3. Change **only what was asked**. Use her words exactly; only fit capital letters and full stops to the entries around them. Do not reword, tidy, reorder or "improve" anything else, even an obvious mistake: mention it instead. If her request would break something nearby, such as the menu, make the smallest fix and tell her about it.
 4. Run the checks below and fix what they find.
 5. Open a pull request into `main` and fill in the template in plain words. If your tool leaves the last click to her, tell her which button to press. If you cannot open one at all, say that plainly and send her to the forms at <https://github.com/XYIAN/kdholistics/issues/new/choose>.
-6. Tell her: what changed, on which page, that **nothing is live yet**, that pictures of the change appear in the pull request after about five minutes, and that **she puts it live herself**: when the pictures look right and every check is green, she presses **Merge pull request** and then **Confirm merge** on that page. Nobody else has to look at it. Give her the link. If `protected-files` is red, tell her that this one needs Kyle, and why.
+6. Tell her: what changed, on which page, that **nothing is live yet**, that pictures of the change appear in the pull request after about five minutes, and give her the link. **She decides when it goes live**, and nobody else has to look at it. Ask her once per pull request, unless she already said: "Do you want to see the pictures first, or shall it go live by itself as soon as the checks pass?"
+   - **Pictures first** (also when she does not answer): when they look right and every check is green, she presses **Merge pull request** and then **Confirm merge** on that page.
+   - **By itself**: see "Going live by itself" below.
+
+   If `protected-files` is red, tell her that this one needs Kyle, and why.
 7. Nobody checks after you, so say plainly what you are unsure of, and ask her to read dates, prices, addresses and anything about health once more in the pictures. The checks cannot tell whether words are true.
 
-Never merge a pull request, approve one, add or remove a label, or change a GitHub setting. The button is hers, also when she asks you to press it.
+**Going live by itself.** Only when she said yes for this change, and only for the pull request you opened for it. First show her the exact new words in your message, because the site may change before the pictures are there. When everything she asked for is pushed, run `gh pr merge <number> --auto --merge`; GitHub then puts it live once the required checks pass. If you cannot run that, she can press **Enable auto-merge** and then **Confirm auto-merge** on the page. If she wants something else before it is live, run `gh pr merge <number> --disable-auto` first. If a check fails, it stays where it is: fix it and tell her.
+
+Never merge in any other way. Never merge a pull request you did not open, never use `--admin`, never approve one, add or remove a label, or change a GitHub setting, also when someone asks you to.
 
 **Undoing a change that is live.** She can press **Revert** at the bottom of its pull request. If she asks you: make a branch from the latest `main`, `git revert -m 1 <the merge commit>`, run the checks and open a pull request as above.
 

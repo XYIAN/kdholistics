@@ -1,8 +1,8 @@
 # Changing your website
 
-You decide how the site looks and what it says. You ask for a change in your own words, an AI assistant makes it, you look at pictures of the result, and you put it live with one button. Nobody else has to say yes.
+You decide how the site looks and what it says. You ask for a change in your own words, an AI assistant makes it, you look at pictures of the result, and you put it live with one button, or let it go live by itself. Nobody else has to say yes.
 
-**You can always go back.** Nothing is live until you press the button, every change is checked by a computer first, and a change that is live can be undone ([how](#if-something-looks-wrong)).
+**You can always go back.** Nothing goes live until you press the button or tell Claude it may, every change is checked by a computer first, and a change that is live can be undone ([how](#if-something-looks-wrong)).
 
 ## Set up once
 
@@ -24,6 +24,7 @@ No paid Claude plan, or it will not connect? Skip to [Without Claude](#without-c
 5. Open the link it gives you. After about five minutes, pictures appear on that page: how it looks **now**, and **with this change**.
 6. Read the new words once more in the pictures: dates, prices, addresses, anything about health. The checks cannot tell whether they are true.
 7. Happy? At the bottom of that page, wait until every check is green, press **Merge pull request** and then **Confirm merge**. It is on the website a few minutes later.
+   In a hurry? Tell Claude "Put this one live by itself when the checks pass". It shows you the new words first, and then you do not have to press anything. The website may change before the pictures are ready, so this suits small changes best.
    Not quite? Tell Claude, in the same session: "The heading is too dark, make it softer." The pictures update.
 
 ## What to type
@@ -59,14 +60,14 @@ The menu at the top has room for seven short entries. Phones and tablets show a 
 
 - Claude making the change: usually minutes.
 - The pictures: about five minutes after that.
-- Going live: a few minutes after you press the button.
+- Going live: a few minutes after you press the button. By itself: a few minutes after the checks pass.
 
 ## If something looks wrong
 
-- **In the pictures:** nothing is live. Tell Claude what is wrong.
+- **In the pictures:** tell Claude what is wrong. Nothing is live yet, unless you let this one go live by itself.
 - **A red cross on the page:** a check found a problem. Type "A check failed on the pull request, please fix it" to Claude. If the cross is next to **protected-files**, a part of the change needs Kyle: ask Claude which part and whether it can be done without it, or message him.
 - **On the real website:** try a refresh first; your browser may be showing you the old page. Still wrong? Open the page of that change (they are all [here](https://github.com/XYIAN/kdholistics/pulls?q=is%3Apr+is%3Amerged)), press **Revert** at the bottom, then **Create pull request**, and when the checks are green **Merge pull request**. That puts the old version back. Or tell Claude "Undo my last change to the website". If you are stuck, message Kyle.
-- **You changed your mind:** press **Close pull request** at the bottom of its page. Nothing happens to the website.
+- **You changed your mind:** press **Close pull request** at the bottom of its page. If it is not live yet, nothing happens to the website.
 - **Claude is going in circles:** close it, start a new session and ask for one smaller thing.
 
 ## Without Claude
