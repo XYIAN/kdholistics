@@ -15,7 +15,7 @@ export const contactCopy = {
     "https://calendly.com/holistickas?hide_landing_page_details=1&hide_gdpr_banner=1",
 };
 
-/** The row of links under the calendar. */
+/** The row of links under the calendar. There is no phone link until Kas gives a real number. */
 export const contactLinks = [
   {
     title: "Instagram",
@@ -31,12 +31,6 @@ export const contactLinks = [
     title: "Email",
     icon: "pi pi-envelope",
     link: "mailto:contact@kdholistics.com",
-  },
-  {
-    title: "Phone",
-    icon: "pi pi-phone",
-    // NOTE: this looks like a placeholder number; kept as it was. Ask the owner.
-    link: "tel:+1234567890",
   },
   {
     title: "Facebook",
