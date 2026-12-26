@@ -57,11 +57,6 @@
     box-shadow: 0 0.75rem 2rem -1rem color-mix(in srgb, var(--glow) 60%, transparent);
     transform: translateY(-3px);
   }
-
-  &:has(.card-link:focus-visible) {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
-  }
 }
 
 .card-icon {
@@ -86,12 +81,18 @@
   &::after {
     position: absolute;
     inset: 0;
-    border-radius: inherit;
+    border-radius: var(--radius);
     content: "";
   }
 
+  // The ring goes around the whole card.
   &:focus-visible {
     outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
   }
 }
 
