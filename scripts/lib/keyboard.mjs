@@ -37,7 +37,7 @@ export async function checkKeyboard(browser, siteUrl, routes) {
     await page.goto(siteUrl + route, { waitUntil: "load" });
     const mouseOnly = await page.evaluate(() =>
       [...document.querySelectorAll("main *")]
-        .filter((e) => getComputedStyle(e).cursor === "pointer" && !e.closest("a[href], button, input, select, summary, label, [tabindex]") && !e.querySelector("a[href], button"))
+        .filter((e) => getComputedStyle(e).cursor === "pointer" && !e.closest("a[href], button, input, select, summary, label, [tabindex]:not([tabindex='-1'])") && !e.querySelector("a[href], button"))
         .map((e) => e.textContent.trim().slice(0, 40)),
     );
     expect(!mouseOnly.length, `${route}: only a mouse can press "${mouseOnly[0]}"`);

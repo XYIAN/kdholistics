@@ -94,6 +94,11 @@
   color: var(--color-primary-text);
 }
 
+/* Browsers that do not know <dialog> would show it all the time. */
+.sheet:not([open]) {
+  display: none;
+}
+
 .sheet::backdrop {
   background: rgba(0, 0, 0, 0.4);
 }

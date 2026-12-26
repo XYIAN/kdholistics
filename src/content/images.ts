@@ -2,7 +2,7 @@
 // address here. Keep pictures under 500 KB (300 KB or less is better): JPEG or WebP, not straight off a phone.
 
 export const siteImages = {
-  /** Soft picture behind every page and behind the phone menu. */
+  /** Soft picture behind every page. */
   background: "/images/hk-bg-lg2.webp",
   /** Round Holistic Kas picture on the Home and Links pages. */
   logo: "/images/hk-icon.webp",

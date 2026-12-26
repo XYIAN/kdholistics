@@ -14,7 +14,7 @@ Almost everything visual comes from one file, [`src/styles/theme.scss`](../src/s
 | `--color-primary-text` | `#8b5e34` brown | headings, menu |
 | `--color-primary-text-dark` | `#6b4423` dark brown | ordinary text |
 | `--color-accent` and the four like it | lavender | Moon Circle parts of the site |
-| `--color-moon-heading`, `--gradient-moon-page`, `--gradient-moon-panel` | purples | Moon Circle event page (the panel is switched off on Home) |
+| `--color-moon-heading`, `--gradient-moon-page`, `--gradient-moon-panel` | purples | Moon Circle event page |
 | `--color-card-shadow`, `--color-button-shadow`, `--color-sparkle-light`, `--color-sparkle-dark` | see-through honey and brown | soft shadows and sparkles. Written as separate numbers, so after a colour change bring them close to `--color-primary-main` and `--color-primary-dark` by hand |
 
 The page, card and button gradients are built from the names above, so they follow by themselves.

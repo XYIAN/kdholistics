@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const app = path.join(process.cwd(), "src/app");
   return readdirSync(app, { recursive: true, encoding: "utf8" })
     .filter((file) => path.basename(file) === "page.tsx")
-    .map((file) => path.dirname(file).split(path.sep).join("/"))
+    .map((file) => path.dirname(file).split(path.sep).join("/").toLowerCase()) // the live site redirects capitals to lower case
     .sort()
     .map((route) => ({ url: `${SITE_URL}/${route === "." ? "" : `${route}/`}` }));
 }
