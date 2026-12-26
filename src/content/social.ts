@@ -2,7 +2,7 @@
 import type { ChannelName } from "@/content/contact-details";
 
 export const socialCopy = {
-  title: "Connect with Kas",
+  title: "Connect with Me",
   subtitle: "Follow for holistic health insights, healing tips, and more.",
 };
 
@@ -10,5 +10,5 @@ export const socialCopy = {
 export const socialCards: { channel: ChannelName; text: string }[] = [
   { channel: "etsyOnSocial", text: "Shop for Holistic Goods" },
   { channel: "instagram", text: "Follow for Holistic Health & Healing" },
-  { channel: "emailOnSocial", text: "Send us an email" },
+  { channel: "emailOnSocial", text: "Send me an email" },
 ];

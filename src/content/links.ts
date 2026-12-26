@@ -3,15 +3,15 @@ import type { ChannelName } from "@/content/contact-details";
 
 export const linksCopy = {
   title: "Holistic Kas",
-  tagline: "Connect with Kas across all platforms",
+  tagline: "Connect with me across all platforms",
 };
 
 /** The cards, in this order. `channel` is a name in contact-details.ts, where the addresses are. */
 export const linkCards: { channel: ChannelName; text: string }[] = [
-  { channel: "linkedin", text: "Connect with Kas professionally and follow her career journey" },
-  { channel: "instagram", text: "Follow Kas for daily wellness tips and updates" },
-  { channel: "etsy", text: "Browse Kas's collection of holistic wellness products" },
-  { channel: "youtube", text: "Watch Kas's wellness and meditation videos" },
-  { channel: "facebook", text: "Join Kas's wellness community" },
-  { channel: "spotify", text: "Listen to Kas's wellness playlists and podcasts" },
+  { channel: "linkedin", text: "Connect with me professionally and follow my career journey" },
+  { channel: "instagram", text: "Follow me for daily wellness tips and updates" },
+  { channel: "etsy", text: "Browse my collection of holistic wellness products" },
+  { channel: "youtube", text: "Watch my wellness and meditation videos" },
+  { channel: "facebook", text: "Join my wellness community" },
+  { channel: "spotify", text: "Listen to my wellness playlists and podcasts" },
 ];

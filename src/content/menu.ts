@@ -7,5 +7,5 @@ export const menuItems = [
   { label: "Services", path: "/services" },
   { label: "Events", path: "/events" },
   { label: "Credentials", path: "/credentials" },
-  { label: "Contact Kas", path: "/contact" },
+  { label: "Contact Me", path: "/contact" },
 ];

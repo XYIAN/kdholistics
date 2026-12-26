@@ -3,15 +3,15 @@
 import type { ChannelName } from "@/content/contact-details";
 
 export const contactCopy = {
-  title: "Schedule with Kas",
+  title: "Schedule with Me",
   intro:
-    "Book your transformative wellness journey with Kas or connect through various channels.",
+    "Book your transformative wellness journey with me or connect through various channels.",
   socialLinksButton: "View All Social Links",
   /** The button under the booking calendar, for visitors who do not see it or want more room. */
   calendarLink: "Open the booking calendar in a new tab",
   calendarLoading: "Loading the booking calendar",
   calendarFailed: "The booking calendar does not show here. The button below opens it.",
-  linksHeading: "Connect with Kas",
+  linksHeading: "Connect with Me",
 };
 
 /** The row of links under the calendar, in this order. The names are those in contact-details.ts. */

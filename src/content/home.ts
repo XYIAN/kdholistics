@@ -9,15 +9,15 @@ export const homeCopy = {
   line1: "Holistic Health & Wellness",
   line2: siteLine,
   heroButton: "Schedule a Session",
-  servicesHeading: "Our Services",
+  servicesHeading: "My Services",
   learnMore: "Learn More",
-  aboutHeading: "About Us",
+  aboutHeading: "About Me",
   aboutText:
-    "Dedicated to providing holistic wellness solutions that nurture your complete well-being. Our approach combines traditional wisdom with modern practices.",
+    "I am dedicated to providing holistic wellness solutions that nurture your complete well-being. My approach combines traditional wisdom with modern practices.",
   aboutButton: "Read More",
-  connectHeading: "Connect with Kas",
+  connectHeading: "Connect with Me",
   connectText: "Begin your wellness journey today",
-  connectButton: "Contact Kas",
+  connectButton: "Contact Me",
 };
 
 /** The cards on the home page, in this order. Four fill a row. */

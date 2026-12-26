@@ -39,8 +39,8 @@ export const energyWork: ServiceContent = {
   tagline: "Restore balance and vitality through powerful energy healing practices",
   aboutHeading: "About Energy Work",
   description:
-    "Energy work at Holistic Kas focuses on restoring and maintaining your body's natural energy flow. Through various modalities including Reiki, chakra balancing, and energy healing, we help clear blockages and promote harmony in your energetic system.",
-  approachesHeading: "Our Approaches",
+    "Energy work at Holistic Kas focuses on restoring and maintaining your body's natural energy flow. Through various modalities including Reiki, chakra balancing, and energy healing, I help clear blockages and promote harmony in your energetic system.",
+  approachesHeading: "My Approaches",
   approaches: [
     { title: "Reiki Healing", description: "Traditional Japanese energy healing for balance and wellness", icon: "pi pi-heart" },
     { title: "Chakra Balancing", description: "Aligning and harmonizing your body's energy centers", icon: "pi pi-circle" },
@@ -71,8 +71,8 @@ export const holisticHealing: ServiceContent = {
   tagline: "Experience comprehensive wellness through natural healing practices",
   aboutHeading: "About Holistic Healing",
   description:
-    "At Holistic Kas, we embrace a comprehensive approach to healing that addresses the physical, emotional, mental, and spiritual aspects of well-being. Our holistic healing services are designed to support your body's natural healing abilities while promoting balance and harmony in all areas of your life.",
-  approachesHeading: "Our Approaches",
+    "At Holistic Kas, I embrace a comprehensive approach to healing that addresses the physical, emotional, mental, and spiritual aspects of well-being. My holistic healing services are designed to support your body's natural healing abilities while promoting balance and harmony in all areas of your life.",
+  approachesHeading: "My Approaches",
   approaches: [
     { title: "Natural Remedies", description: "Using nature's healing power for optimal wellness", icon: "pi pi-sparkles" },
     { title: "Mind-Body Connection", description: "Integrating mental and physical well-being", icon: "pi pi-heart" },
@@ -103,8 +103,8 @@ export const wellnessCoaching: ServiceContent = {
   tagline: "Achieve your wellness goals with personalized guidance and support",
   aboutHeading: "About Wellness Coaching",
   description:
-    "Wellness coaching at Holistic Kas is a collaborative journey that empowers you to achieve your optimal health and well-being. Through personalized guidance and support, we help you develop sustainable lifestyle practices that align with your unique needs and goals.",
-  approachesHeading: "Our Approach",
+    "Wellness coaching at Holistic Kas is a collaborative journey that empowers you to achieve your optimal health and well-being. Through personalized guidance and support, I help you develop sustainable lifestyle practices that align with your unique needs and goals.",
+  approachesHeading: "My Approach",
   approaches: [
     { title: "Holistic Assessment", description: "Comprehensive evaluation of your wellness needs and goals", icon: "pi pi-chart-line" },
     { title: "Custom Planning", description: "Tailored strategies for your unique wellness journey", icon: "pi pi-pencil" },

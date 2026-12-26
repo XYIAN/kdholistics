@@ -5,7 +5,7 @@ export const moonCircleEvent = {
   back: "Back to Events",
   title: "Moon Circle Ceremonies",
   intro:
-    "Join us for a sacred gathering where we honor the lunar cycles, connect with our inner wisdom, and share in the collective energy of community healing and transformation.",
+    "Join me for a sacred gathering where we honor the lunar cycles, connect with our inner wisdom, and share in the collective energy of community healing and transformation.",
   button: "Reserve Your Space",
 
   details: [
@@ -124,7 +124,7 @@ export const moonCircleEvent = {
   /** Not shown until the newsletter works (issue #15). */
   newsletter: {
     heading: "Stay Connected",
-    text: "Join our newsletter to receive monthly moon wisdom, ritual suggestions, and exclusive invitations to upcoming ceremonies.",
+    text: "Join my newsletter to receive monthly moon wisdom, ritual suggestions, and exclusive invitations to upcoming ceremonies.",
     button: "Subscribe to Moon Letters",
   },
 };

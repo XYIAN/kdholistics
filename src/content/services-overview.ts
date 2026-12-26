@@ -3,8 +3,8 @@ import { olderMoonCircles } from "@/content/moon-circles";
 import { energyWork, holisticHealing, wellnessCoaching } from "@/content/services";
 
 export const servicesOverview = {
-  title: "Our Services",
-  tagline: "Discover our range of holistic wellness services",
+  title: "My Services",
+  tagline: "Discover my range of holistic wellness services",
   learnMore: "Learn More",
   /** The cards, in this order. */
   services: [olderMoonCircles, energyWork, holisticHealing, wellnessCoaching],

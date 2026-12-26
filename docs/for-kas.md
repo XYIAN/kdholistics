@@ -40,7 +40,7 @@ Paste the old words and the new words. It uses yours exactly.
 Attach the photo to the same message; any size is fine. If Claude says it cannot use the attached file, fill in the [Swap a photo](https://github.com/XYIAN/kdholistics/issues/new?template=2-swap-photo.yml) form instead and give Claude its link. Only use photos where everyone in them is happy to be on the website.
 
 **Add an event**
-> Add an event: Full Moon Circle, January 3rd, 2027, 7:00 PM to 9:30 PM. Description: "Join us to welcome the new year under the full moon."
+> Add an event: New Year Circle, January 3rd, 2027, 7:00 PM to 9:30 PM. Description: "Join me to welcome the new year together."
 
 The page puts events in order by itself. When one is over, it moves to "Past events" the next day. Ask if you want it gone altogether.
 

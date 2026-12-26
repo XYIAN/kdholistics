@@ -1,7 +1,7 @@
 // Text for the About page. Layout lives in src/features/about/AboutPage.tsx.
 
 export const aboutCopy = {
-  title: "About Kas",
+  title: "About Me",
   tagline:
     "Holistic Health Specialist | Doctor in Training | Empowering Authentic Self-Care",
 };
