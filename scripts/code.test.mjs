@@ -39,8 +39,10 @@ test("every package the site ships is used", () => {
   assert.deepEqual(unused, [], "nothing uses these packages: remove them from package.json");
 });
 
-test("every export is used by another file", () => {
-  const all = [...code, ...outside].map((file) => ({ file, text: read(file) }));
+// Goes by the name, so an export called like a common word is not found.
+test("no export is left whose name no other file mentions", () => {
+  const outside = globSync("scripts/**/*.mjs", { cwd: root });
+  const all = [...code, ...outside].map((file) => ({ file, text: withoutComments(read(file)) }));
   const byNext = /^(default|metadata|viewport|generateStaticParams|generateMetadata|dynamic|dynamicParams)$/;
   const unused = code.flatMap((file) =>
     [...read(file).matchAll(/^export (?:async )?(?:const|let|function|class|interface|type) (\w+)/gm)]

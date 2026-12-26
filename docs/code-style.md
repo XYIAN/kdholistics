@@ -4,7 +4,9 @@ For whoever changes more than words: an assistant, or Kyle. The site is small an
 
 ## In which order
 
-**Guide, check, code.** Say in the issue or the guide what will be true. Write a test that fails because it is not true yet, and look at the reason it gives. Then write the code that makes it pass. One commit for each, in that order.
+**Guide, check, code.** This is for Kyle's own work. Guides, tests and `src/lib/` are protected files, so an assistant that works for Kas writes what will be true in the issue, uses the checks that exist, and stays in the open folders ([AGENTS.md](../AGENTS.md)).
+
+Say in the issue or the guide what will be true. Write a test that fails because it is not true yet, and look at the reason it gives. Then write the code that makes it pass. One commit for each, in that order.
 
 **One thin slice first.** Take the smallest piece that a visitor would notice and build it all the way through: the content, the check, the page, the guide. Look at it. Then widen it.
 
@@ -57,16 +59,16 @@ A shared part gets its words from the page that uses it: `<Section heading={...}
 localStorage.setItem("site-log", "on")
 ```
 
-It takes a place, an event, and numbers or yes and no: `log("calendar", "gave up", { heard: false })`. It takes no text, so nothing a visitor typed can end up in it, and it stays in that browser. Nothing on this site reports to anyone.
+For example `log("calendar gave up", { heard: false })`. The events and their details are a fixed list in that file, numbers and yes or no, so nothing a visitor typed can end up in it. It stays in that browser. Nothing on this site reports to anyone.
 
 ## Who checks what
 
 | Rule | Checked by |
 |---|---|
 | Layers, no two files that need each other, no `console` outside `log.ts` | `npm run lint` |
-| Pictures, buttons and links work for people who cannot see or use a mouse | `npm run lint`, then the accessibility check in a browser |
+| Pictures have a description, and nothing needs a mouse | `npm run lint` finds most of it, the accessibility check in a browser the rest |
 | A list may be empty, and a value may be missing | `npm run typecheck` |
-| No file, export, style or package that nothing uses | `npm test` |
+| No file, style or package that no page needs; most exports that nothing uses | `npm test` |
 | Dates, addresses and words are complete | `npm test` |
 | Links, pictures and weight of the finished pages | `node scripts/check-site.mjs` |
 | Pure functions, one job for each part, the simplest thing, order of commits | reading |

@@ -9,20 +9,20 @@ afterEach(() => spoken.mock.resetCalls());
 
 test("a visitor's browser stays silent", () => {
   storage(() => null);
-  log("calendar", "gave up", { heard: false });
+  log("calendar gave up", { heard: false });
   assert.equal(spoken.mock.callCount(), 0);
 });
 
-test("switched on, it says where, what and the numbers", () => {
+test("switched on, it says what happened, with the details", () => {
   storage((key) => (key === "site-log" ? "on" : null));
-  log("calendar", "gave up", { heard: false });
-  assert.deepEqual(spoken.mock.calls.map((call) => call.arguments), [["[calendar] gave up", { heard: false }]]);
+  log("calendar gave up", { heard: false });
+  assert.deepEqual(spoken.mock.calls.map((call) => call.arguments), [["[site] calendar gave up", { heard: false }]]);
 });
 
 test("a browser that blocks its storage stays silent, and nothing breaks", () => {
   storage(() => {
     throw new Error("blocked");
   });
-  log("calendar", "gave up");
+  log("calendar gave up");
   assert.equal(spoken.mock.callCount(), 0);
 });
