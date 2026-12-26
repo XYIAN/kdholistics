@@ -32,13 +32,13 @@ Ideas and work live in issues, so that anyone can pick them up later. The whole 
 
 | Size | Do this |
 |---|---|
-| **Small** | A word, a date, a photo, an event: just the pull request. |
-| **Medium** | A new page or part of one: first an issue with "Wanted" and "Right when", then one pull request that closes it. |
-| **Large** | A shop, a blog, a new look, or she is still thinking: an issue with the label `idea`. When she says yes, a milestone with small issues, each of which can go live by itself. The thinnest first. |
+| **Small** | A word, a date, a photo, an event, a page like the service pages with all its words: just the pull request. |
+| **Medium** | Another kind of page, or a new part of one: first an issue with "Wanted" and "Right when", then one pull request that closes it. |
+| **Large** | A shop, a blog, a new look, or she is still thinking: an issue with the label `idea`. Say early which parts need Kyle ([`docs/rules.md`](docs/rules.md)). When she says yes, a milestone with small issues, each of which can go live by itself. The thinnest first. |
 
 - **At the start,** look at what is waiting: `gh issue list --label idea`, open milestones and open pull requests. Read the last comment before you ask what is already answered there. Do what she came for; mention what is waiting in one sentence at most.
 - **Before you stop,** and whenever something is decided about an idea or a plan, write a comment in its issue: **Decided**, **Open**, **Next step**. In her words, nothing added, nothing private.
-- The guide or the words first, then a check that fails without the change if there can be one, then the change.
+- "Right when" is written before the change and checked after it. Tests and guides are protected files: leave them alone, and say so in the pull request if one of them is wrong now.
 - You may write issues, add the label `idea`, make milestones and move cards on the [board](https://github.com/users/XYIAN/projects/10). If you cannot open the board, the issues are enough.
 
 ## Checks
@@ -65,7 +65,7 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 | `src/styles/` | colours, type, spacing. Start with `theme.scss`; see `docs/theme.md` |
 | `src/app/**/page.tsx`, `src/features/`, `src/components/` | layout, and new pages |
 
-**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, this file, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add any of the following, in any file; each rule has a code, and [`docs/rules.md`](docs/rules.md) has the proper way:
+**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, `src/lib/`, this file, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add any of the following, in any file; each rule has a code, and [`docs/rules.md`](docs/rules.md) has the proper way:
 
 - a new package, or an update to one (PrimeReact stays on 10.9.x, PrimeIcons below 8, PrimeFlex on 3.x: newer versions are paid or break the colours);
 - an outside script, visitor tracking or analytics, another website embedded in a page, or a picture, font or style loaded from another website (put pictures in `public/images/`);
