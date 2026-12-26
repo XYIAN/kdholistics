@@ -84,6 +84,10 @@ const strongest = Number(css.match(/\.page-top\s*{[^}]*color-mix\(in srgb, var\(
 
 PAIRS.push(["text", "lit", 4.5], ["text-soft", "lit", 4.5], ["link", "lit", 4.5], ["control-edge", "lit", 3], ["focus", "lit", 3]);
 
+/** Words at the top of a page can cross one of the thin rings, which fade out towards the words. */
+const ring = Number(css.match(/\.page-top::after\s*{[^}]*color-mix\(in srgb, var\(--glow\) (\d+)%/)[1]) / 100;
+test("the rings behind the top of a page stay faint", () => assert.ok(ring <= 0.4, `${ring}: at more than 40% they get in the way of the words`));
+
 /** The corner of a card has some of that light too: see _card.scss. */
 const corner = Number(css.match(/\.card\s*{[^}]*color-mix\(in srgb, var\(--glow\) (\d+)%/)[1]) / 100;
 PAIRS.push(["text", "corner", 4.5], ["text-soft", "corner", 4.5], ["link", "corner", 4.5], ["control-edge", "corner", 3]);
