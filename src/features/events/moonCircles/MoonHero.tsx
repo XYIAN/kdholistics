@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { moonCircleCeremonies } from "@/content/moon-circles";
 
 const MoonHero = () => {
   return (
@@ -29,7 +30,7 @@ const MoonHero = () => {
         transition={{ delay: 0.3, duration: 0.8 }}
         className="text-4xl md:text-5xl font-bold mb-6"
       >
-        Moon Circle Ceremonies
+        {moonCircleCeremonies.title}
       </motion.h1>
 
       <motion.p
@@ -38,9 +39,7 @@ const MoonHero = () => {
         transition={{ delay: 0.5, duration: 0.8 }}
         className="text-lg md:text-xl max-w-3xl mx-auto"
       >
-        Join us for a sacred gathering where we honor the lunar cycles, connect
-        with our inner wisdom, and share in the collective energy of community
-        healing and transformation.
+        {moonCircleCeremonies.intro}
       </motion.p>
     </motion.div>
   );

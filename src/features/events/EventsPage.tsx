@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Event } from "@/types/events";
+import { eventsCopy } from "@/content/events-page";
 import EventPreviewCard from "./EventpreviewCard";
 import "@/styles/_eventsPage.scss";
 import { Suspense } from "react";
@@ -19,8 +20,8 @@ const EventsPageContent = ({ events }: EventsPageProps) => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1>Upcoming Events</h1>
-        <p>Join our transformative gatherings and ceremonies</p>
+        <h1>{eventsCopy.title}</h1>
+        <p>{eventsCopy.tagline}</p>
       </motion.section>
 
       <motion.div

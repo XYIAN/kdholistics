@@ -4,7 +4,7 @@
 
 Website for Holistic Kas, a holistic health and wellness practice: services, events, credentials, links and a booking page. It is a client site, built and maintained by [XYIAN](https://github.com/XYIAN).
 
-Live: <https://kd-holistics.netlify.app>
+Live: <https://holistickas.com>
 
 ## Services presented on the site
 
@@ -57,8 +57,8 @@ No environment variables are needed.
 ## Project layout
 
 ```text
-src/app          routes (App Router)
-src/features     page sections grouped by feature
+src/app          one short file per page: its title for search engines, and which view it shows
+src/features     the views themselves, and their parts
 src/components   navigation and shared components
 src/content      the words, menu and list of pictures
 src/constants    events and social link data

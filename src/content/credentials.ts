@@ -1,4 +1,4 @@
-// Text for the Credentials page. Edit the words here; layout lives in src/app/credentials/page.tsx.
+// Text for the Credentials page. Edit the words here; layout lives in src/features/credentials/CredentialsPage.tsx.
 
 export const title = "Credentials & Training";
 export const tagline = "A journey of continuous learning and growth";

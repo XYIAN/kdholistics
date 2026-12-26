@@ -4,6 +4,7 @@
 //   2. an image path in the code that has no file
 //   3. a new oversized image
 //   4. a page that disappeared from the build
+//   5. a page whose HTML has no title, description or heading, so search engines find it empty
 // Known problems that already existed are listed in scripts/known-issues.json so the check
 // passes today but fails on anything new. Remove an entry when the problem is fixed.
 import fs from "node:fs";
@@ -75,6 +76,13 @@ for (const f of walk(path.join(root, "public"))) {
 }
 for (const route of known.requiredPages)
   if (!exists(route)) problems.push({ kind: "missing-page", key: route, msg: `page ${route} is not in the build` });
+
+for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) === "index.html" && !/\/(404|_not-found)\//.test(rel(f)))) {
+  const html = fs.readFileSync(file, "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
+  const route = rel(path.dirname(file)).replace(/^out/, "") || "/";
+  for (const [what, pattern] of [["title", /<title>[^<]+<\/title>/], ["description", /<meta name="description" content="[^"]+"/], ["heading", /<h1[^>]*>\s*[^<\s]/]])
+    if (!pattern.test(html)) problems.push({ kind: "empty-page", key: `${route} ${what}`, msg: `page ${route} has no ${what} in its HTML` });
+}
 
 const isKnown = (p) => (known[p.kind] ?? []).includes(p.key);
 const fresh = problems.filter((p) => !isKnown(p));

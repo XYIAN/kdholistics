@@ -17,7 +17,7 @@ Never merge a pull request, approve one, add or remove a label, or change a GitH
 
 ```bash
 npm ci               # first time only
-npm run lint         # 2 known warnings are fine, errors are not
+npm run lint         # no errors
 npm run typecheck
 npm run build        # an "Invalid media query" warning is known
 npm test
@@ -59,7 +59,7 @@ If she asks for one of these, do not attempt it. Tell her "that one needs Kyle",
 | Contact page: words, booking calendar link, cards | `src/content/contact.ts` |
 | Get in Touch page (`/social`) | `src/content/social.ts` |
 | Links page heading; its list of links | `src/content/links.ts`; `src/constants/socialLinks.ts` |
-| Events | `src/constants/events.ts` |
+| Events; the heading above them | `src/constants/events.ts`; `src/content/events-page.ts` |
 | Menu, on computers and phones | `src/content/menu.ts` |
 | Which pictures are used | `src/content/images.ts` |
 | Colours, type sizes, spacing, corners, shadows | `src/styles/theme.scss` |
@@ -85,7 +85,7 @@ Then change the address in `src/content/images.ts`. If the page file has `alt` t
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
 1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. Leave out `ctaHeading` and `ctaText` if she gave none. Head the paragraph "About <page name>". Pick `icon` names already used in the file.
-2. Copy `src/app/services/energy-work/page.tsx` to `src/app/services/<new-name>/page.tsx`. Change the import, `const content = ...` and the function name to match.
+2. Copy `src/features/services/EnergyWorkPage.tsx` to a file named after the new page, and change the import, `const content = ...` and the function name to match. Then copy `src/app/services/energy-work/page.tsx` to `src/app/services/<new-name>/page.tsx` and change its two imports, the address and the names. The title and sentence in search results come from the words of step 1.
 3. Link to it, or nobody will find it: a card in `src/content/services-overview.ts` (`path`; if she gave no sentence for it, use the line under the title) and, if she wants, one in `src/content/home.ts` (`path`) or an entry in the menu. Put it last unless she says otherwise. Ask her which if she did not say.
 4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
 5. Never invent services, credentials, health claims or prices.
@@ -96,5 +96,5 @@ Then change the address in `src/content/images.ts`. If the page file has `alt` t
 - `src/constants/MAIN_MENU.ts`, `src/components/hamburgerMenu/` and `src/features/services/` are left over and not shown anywhere. Editing them does nothing.
 - Style files set the same properties at the same strength, so a rule added for one page can move things on another. Look at the pictures of all pages, not only yours.
 - `@media (max-width: var(--breakpoint-md))` never works. Write the number: `@media (max-width: 768px)`.
-- Pages need JavaScript to show their text, so the page source looks empty.
+- Every page needs its title, description and main heading in the built HTML, or `check-site.mjs` fails: search engines read that, not the finished page.
 - Letter case matters in addresses: `/events/moonCircles`.
