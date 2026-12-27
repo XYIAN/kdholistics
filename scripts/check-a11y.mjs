@@ -1,5 +1,5 @@
 // Accessibility check: opens every page of the built site, runs axe (WCAG 2 A and AA rules) in
-// every theme, and tries the menu and the choices in the footer with a keyboard.
+// every theme, tries the menu and the choices in the footer with a keyboard, and looks whether all that moves can be stilled.
 // Usage: node scripts/check-a11y.mjs [--update]
 // Needs `npm install --no-save playwright @axe-core/playwright`.
 // scripts/known-a11y.json lists the problems that already existed, as "rule: element". Another event or
@@ -11,6 +11,7 @@ import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import { themes } from "../src/themes.ts";
 import { checkKeyboard } from "./lib/keyboard.mjs";
+import { checkMovement } from "./lib/movement.mjs";
 import { VIEWPORTS, findRoutes, openSettled, pool, serve } from "./lib/site.mjs";
 
 const knownFile = path.resolve("scripts/known-a11y.json");
@@ -54,6 +55,8 @@ const jobs = findRoutes("out").flatMap((route) => Object.keys(VIEWPORTS).map((vi
 await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), async ({ route, view }) => {
   const context = await browser.newContext({ viewport: VIEWPORTS[view], reducedMotion: "reduce" });
   const page = await openSettled(context, site.url + route);
+  // axe gives up on contrast above a gradient. scripts/theme.test.mjs works out the contrast on this layer instead.
+  await page.addStyleTag({ content: ".ambient { display: none }" });
   const tryAxe = async (where) => {
     // The booking calendar is another company's page; its problems are not ours to fix.
     const axe = new AxeBuilder({ page }).exclude("iframe");
@@ -78,11 +81,13 @@ await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), 
   await context.close();
 });
 const keyboard = await checkKeyboard(browser, site.url, findRoutes("out"));
+const movement = await checkMovement(browser, site.url);
 await browser.close();
 site.close();
 
 for (const p of keyboard) console.log(`ERROR   keyboard: ${p}`);
-if (keyboard.length) process.exitCode = 1;
+for (const p of movement) console.log(`ERROR   movement: ${p}`);
+if (keyboard.length || movement.length) process.exitCode = 1;
 
 const fresh = [...found.keys()].filter((p) => !known.has(p)).sort();
 if (process.argv.includes("--update")) {

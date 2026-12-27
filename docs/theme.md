@@ -68,6 +68,12 @@ With more than one family, visitors need a list to pick from as well. There was 
 
 Parts of a page rise into place as they are scrolled to. This is in the stylesheets, so a page never waits for a script to become visible. **It stops for everyone whose device asks for less motion, and with the button in the footer.** Write transitions and animations as usual; `base/_motion.scss` stills them. Give a new part of a page the class `rises` and it joins in.
 
+Two more things move, both in `src/styles/components/_ambient.scss` and both without a script:
+- **Behind the words:** slow, warm light and a few specks in it, in the color `glow` of the theme. `--ambient-light` and `--ambient-specks` in `base/_tokens.scss` say how strong they are; set both to `0%` and they are gone. `npm test` works out whether every text can still be read where they are strongest. Only this layer, and later the butterfly, may move by itself without end.
+- **The large photo on the home page** stays behind a little while the page scrolls.
+
+Whatever moves changes only `transform`: then nothing beside it jumps, and phones keep up.
+
 ## Pictures
 
 [`src/content/images.ts`](../src/content/images.ts) says which pictures are used. On the older pages they are shown as circles, so what matters has to be in the middle. On the home page they are whole. The large one has two cuts, one for computers and one for phones, with the title over the lower third; the photos of the readings are shown square, and the row above the Social button upright. Files go in `public/images/`: JPEG, PNG, WebP or AVIF, under 500 KB (under 300 KB is better). The moon on the Moon Circles pages is drawn by the stylesheet in the colours of the theme.
