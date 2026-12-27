@@ -1,6 +1,8 @@
 // What stops a pull request. No file waits for a person: a machine reads what was added, and says which rule it breaks.
 // Explained in docs/rules.md, and in docs/collaboration.md for how it runs.
 
+import path from "node:path/posix";
+
 // Every reason to stop a change has a code. docs/rules.md has a section for each: what it is about, and the proper
 // way to do it. A test keeps the two alike. A code never changes its meaning, and KD-P01 is not used again.
 const PICTURE_NAME = ["KD-P02", "has a name a picture here cannot have"];
@@ -24,15 +26,26 @@ const RISKY = [
   ["KD-R10", "switches a check off for one line", /eslint-disable|@ts-(ignore|nocheck|expect-error)/],
 ];
 
+/** Found by leavesSite and in moved files, not by a pattern alone: it depends on where the file is. */
+const OUTSIDE = ["KD-R11", "uses code from outside src/"];
+
 const KEY = RISKY.find(([code]) => code === "KD-R08");
 
-export const CODES = [PICTURE_NAME[0], TOO_LARGE[0], INCOMPLETE.code, PLACE_IN_PICTURE, WEAKER_CHECK, NEEDS_LICENCE.code, ...RISKY.map(([code]) => code)];
+export const CODES = [PICTURE_NAME[0], TOO_LARGE[0], INCOMPLETE.code, PLACE_IN_PICTURE, WEAKER_CHECK, NEEDS_LICENCE.code, ...RISKY.map(([code]) => code), OUTSIDE[0]];
 
 /** Where the rule is explained, on the branch that everything starts from. */
 export const ruleUrl = (repo, code) => `https://github.com/${repo}/blob/development/docs/rules.md#${code.toLowerCase()}`;
 
-/** What ends up at the visitor. Guides and checks may name what is not allowed there. */
-const isShipped = (file) => /^(src|public)\//.test(file);
+/**
+ * Guides, checks and settings: they may name what is not allowed in a page. Everything else can end up at the visitor,
+ * also from a folder that is new.
+ */
+const isShipped = (file) => !/^(docs|scripts|\.github|\.claude)\/|^[^/]+\.(md|json|toml)$|^\.[^/]+$|^(eslint\.config\.mjs|next\.config\.js|LICENSE)$/.test(file);
+/** Whether an added line names a file that is not in src/ or public/: "../../docs/x", "@/../x", or a link file, which holds nothing but the way. */
+const leavesSite = (file, line) =>
+  [...line.matchAll(/["'`]((?:\.\.?|@)(?:\/[^"'`]*)?)["'`]/g), ...line.matchAll(/^\+(\.\.?\/\S+)$/g)]
+    .map(([, way]) => (way.startsWith("@") ? path.join("src", way.slice(1)) : path.join(path.dirname(file), way)))
+    .some((place) => !/^(src|public)(\/|$)/.test(place));
 const isPicture = (file) => /^public\/.*\.(jpe?g|png|webp|avif|gif|svg|hei[cf]|tiff?)$/i.test(file);
 /** Small letters in the ending, and straight in the folder where the site looks for them. */
 const isGoodPicture = (file) => /^public\/images\/[^/]+\.(jpe?g|png|webp|avif)$/.test(file);
@@ -52,14 +65,18 @@ export const isRelease = ({ head, base }) =>
 export function findReasons(files) {
   const found = new Map();
   const stop = ([code, what], file) => found.set(`${code} ${file}`, { code, file, what });
-  for (const { filename, status, changes, patch } of files) {
+  for (const { filename, previous_filename, status, changes, patch } of files) {
     if (status === "removed") continue;
     if (isPicture(filename) && !isGoodPicture(filename)) stop(PICTURE_NAME, filename);
     // GitHub leaves out the text of a very large change. The lock file is written by npm, and always long.
     if (patch === undefined && changes > 0 && filename !== "package-lock.json") stop(TOO_LARGE, filename);
+    // GitHub shows only what changed on the way, and nobody has read the rest.
+    if (previous_filename && isShipped(filename) && !isShipped(previous_filename) && !isPicture(filename)) stop(OUTSIDE, filename);
     const rules = isShipped(filename) ? RISKY : [KEY];
-    for (const line of (patch ?? "").split("\n").filter((l) => l.startsWith("+")))
+    for (const line of (patch ?? "").split("\n").filter((l) => l.startsWith("+"))) {
       for (const rule of rules) if (rule[2].test(line)) stop(rule, filename);
+      if (isShipped(filename) && leavesSite(filename, line)) stop(OUTSIDE, filename);
+    }
   }
   return [...found.values()];
 }

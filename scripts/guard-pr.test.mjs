@@ -47,7 +47,7 @@ if (commit ? commit in texts : found) process.stdout.write(commit ? texts[commit
 else { process.stderr.write("gh: Not Found (HTTP 404)"); process.exit(1); }`,
     { mode: 0o755 },
   );
-  const { stdout, stderr } = spawnSync(process.execPath, [new URL("./guard-pr.mjs", import.meta.url).pathname, REPO, "head9", "a", branch], { encoding: "utf8", env: { ...process.env, PATH: `${dir}:${process.env.PATH}` } });
+  const { stdout, stderr } = spawnSync(process.execPath, [new URL("./guard-pr.mjs", import.meta.url).pathname, REPO, "head9"], { encoding: "utf8", env: { ...process.env, PATH: `${dir}:${process.env.PATH}` } });
   const posted = existsSync(path.join(dir, "posted")) ? readFileSync(path.join(dir, "posted"), "utf8").trim().split("\n") : [];
   rmSync(dir, { recursive: true, force: true });
   assert.equal(posted.length, 1, `one status for the commit, not ${posted.length}\n${stdout}${stderr}`);
@@ -73,7 +73,7 @@ test("a real undo passes: the checks are as they were just before the pull reque
 
 test("an undo brings back only what the undone pull request changed", () => {
   // Before pull request 7 this check did not exist. 7 came from somewhere else in the repository.
-  const { head9: _, ...removed } = higher;
+  const removed = { start9: text(500), base9: text(500), merge7: text(500) };
   assert.equal(check({ branch: "revert-7-x", texts: removed, sevenFiles: ["src/content/home.ts"] }), "failure");
   assert.equal(check({ branch: "revert-7-x", texts: removed }), "success", "7 brought the check itself, so it may go with 7");
   assert.equal(check({ branch: "revert-7-x", texts: { ...higher, before7: text(900) }, sevenFiles: ["src/content/home.ts"] }), "failure");

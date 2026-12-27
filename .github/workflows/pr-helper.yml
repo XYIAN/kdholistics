@@ -30,9 +30,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.event.workflow_run.head_sha }}
-          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
-          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
-        run: node scripts/guard-pr.mjs "$GITHUB_REPOSITORY" "$SHA" "$HEAD_OWNER" "$HEAD_BRANCH"
+        run: node scripts/guard-pr.mjs "$GITHUB_REPOSITORY" "$SHA"
 
   show-pictures:
     if: >-
