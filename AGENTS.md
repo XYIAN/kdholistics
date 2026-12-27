@@ -150,7 +150,7 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 4. Add its address to `requiredPages` in `scripts/known-issues.json`, so that it cannot disappear unnoticed.
 5. Never invent services, credentials, health claims or prices.
 
-**Change or add a reading.** One block in `src/content/readings.ts` makes the card on the home page and the page `/readings/<slug>`. A new one needs its own product in her Squarespace shop first, because the button leads there, and a photo.
+**Change or add a reading.** One block in `src/content/readings.ts` makes the card on the home page and the page `/readings/<slug>`. A new one needs its own product in her Squarespace shop first, because the button leads there, and a photo. Any shape works; it is shown square. To stop offering one, take out its block, and its address in `requiredPages` in `scripts/known-issues.json`. A new one gets its address there.
 
 **Remove a page.** You can take its cards and its menu entry away alone. Tell her that the page is then out of sight, but still there for anyone who has its address or finds it in a search. To remove it for good, only when she says exactly that: also take away its page or its block, and its address in `requiredPages` in `scripts/known-issues.json`. Links to it from outside then lead to "Page Not Found": tell her.
 
