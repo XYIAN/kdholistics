@@ -1,5 +1,6 @@
 // Checks the About and the Contact page of the built site in a browser: Kas's words are there without a script,
 // Instagram and her email are the ways to reach her, no page of the site shows another email address, and nothing is too wide or too pale, on a phone and in every theme.
+// On the home page it looks at the photos above the Social button: all there, described, whole, and none sticks out.
 // Usage, after `npm run build`: node scripts/check-about-contact.mjs [about|contact]
 // Needs `npm install --no-save playwright`.
 import fs from "node:fs";
@@ -12,8 +13,8 @@ import { findRoutes, openSettled, pool, serve } from "./lib/site.mjs";
 const content = Object.fromEntries(await allContent());
 const INSTAGRAM = "https://instagram.com/holistickas";
 const pages = {
-  about: { words: content["src/content/about.ts"], title: "Heart of HolisticKas", band: true },
-  contact: { words: content["src/content/contact.ts"], title: "Connect", band: false },
+  about: { words: content["src/content/about.ts"], title: "Heart of HolisticKas", band: true, pictures: 2 },
+  contact: { words: content["src/content/contact.ts"], title: "Connect", band: false, pictures: 1 },
 };
 const chosen = process.argv[2] ? [process.argv[2]] : Object.keys(pages);
 const WIDTHS = [320, 375, 768, 1440];
@@ -36,7 +37,7 @@ const site = await serve("out");
 const browser = await chromium.launch();
 
 for (const name of chosen) {
-  const { words, title, band } = pages[name];
+  const { words, title, band, pictures } = pages[name];
   const expect = (ok, message) => ok || problems.push(`/${name}: ${message}`);
 
   // What search engines and visitors without scripts get.
@@ -57,7 +58,7 @@ for (const name of chosen) {
   }
   expect((await still.locator(`main a[href="${email}"]`).count()) === 1, `there is not exactly one link to ${email}`);
   expect((await still.locator("main :is(form, input, textarea, iframe, .calendar)").count()) === 0, "there is a form or a calendar");
-  expect(described.length === 1 && described[0] !== "", "there is not exactly one picture with a description");
+  expect(described.length === pictures && described.every(Boolean), `there are ${described.length} pictures, not ${pictures}, or one has no description`);
   await quiet.close();
 
   // Two pages at a time, each opened once and looked at in every theme: a theme only changes the colours.
@@ -96,7 +97,7 @@ for (const name of chosen) {
         };
       });
       expect(seen.tooWide <= 0 && !seen.outside.length, `${where}: something is wider than the screen (${seen.outside.join(", ") || `${seen.tooWide} px`})`);
-      expect(!seen.missing, `${where}: the picture does not load`);
+      expect(!seen.missing, `${where}: a picture does not load`);
       expect(seen.reach === 1, `${where}: there is not exactly one filled button, the way to reach her`);
       expect(!seen.small, `${where}: a button is too small for a finger`);
       if (band) {
@@ -116,10 +117,33 @@ for (const name of chosen) {
   });
 }
 
+const row = content["src/content/images.ts"].siteImages.social;
+if (!process.argv[2])
+  await pool(WIDTHS, 2, async (width) => {
+    const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
+    const page = await openSettled(context, `${site.url}/`);
+    for (const { id } of themes) {
+      await page.evaluate((id) => (document.documentElement.dataset.theme = id), id);
+      const shown = await page.locator(".social-photos img").evaluateAll(async (all) => {
+        for (const img of all) img.loading = "eager";
+        await Promise.all(all.map((img) => img.decode().catch(() => {})));
+        return all.map((img) => ({ src: new URL(img.src).pathname, alt: img.alt, loaded: img.naturalWidth > 0, box: img.getBoundingClientRect().toJSON(), shape: img.naturalWidth / img.naturalHeight }));
+      });
+      const where = `/: ${width} px, ${id}`;
+      if (shown.map(({ src, alt }) => src + alt).join() !== row.map(({ src, alt }) => src + alt).join()) problems.push(`${where}: the photos above the Social button are not those in images.ts`);
+      for (const { src, loaded, box, shape } of shown) {
+        if (!loaded) problems.push(`${where}: ${src} does not load`);
+        if (box.width < 100 || box.left < 0 || box.right > width) problems.push(`${where}: ${src} sticks out, or is too small`);
+        if (Math.abs(box.width / box.height - shape) > 0.02) problems.push(`${where}: ${src} is cut off; it has to be upright, 4 by 5`);
+      }
+    }
+    await context.close();
+  });
+
 await browser.close();
 site.close();
 for (const problem of problems) console.log(`ERROR   ${problem}`);
 if (problems.length) {
   console.error(`\n${problems.length} problem(s).`);
   process.exitCode = 1;
-} else console.log(`Checked ${chosen.join(" and ")} at ${WIDTHS.join(", ")} px in ${themes.length} themes. OK`);
+} else console.log(`Checked ${chosen.join(" and ")}${process.argv[2] ? "" : ", and the photos on Home,"} at ${WIDTHS.join(", ")} px in ${themes.length} themes. OK`);

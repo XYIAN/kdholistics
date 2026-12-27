@@ -18,6 +18,26 @@
     font-style: italic;
   }
 
+  // A second photo among the words. Beside them only where the lines stay long enough to read well.
+  .portrait {
+    width: 100%;
+    margin-block: var(--space-3);
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 64rem) {
+    .portrait {
+      float: right;
+      width: 42%;
+      margin: 1.4rem 0 var(--space-2) var(--space-3);
+    }
+
+    // The next heading starts under it.
+    section {
+      display: flow-root;
+    }
+  }
+
   @media (min-width: 48rem) {
     display: grid;
     grid-template-rows: auto 1fr;

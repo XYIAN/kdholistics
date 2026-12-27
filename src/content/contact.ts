@@ -13,7 +13,10 @@ export const contactCopy = {
   ],
 };
 
-/** The photo beside the words. `alt` says what is in it, for people who cannot see it. */
+/**
+ * The photo beside the words. `alt` says what is in it, for people who cannot see it.
+ * From https://unsplash.com/photos/Usy12zpjZ5Y, the same one as on her own Squarespace site.
+ */
 export const contactPhoto = {
   src: "/images/forest-road.webp",
   alt: "A road winding through a dense green forest, seen from high above",

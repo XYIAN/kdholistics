@@ -14,9 +14,17 @@ export const aboutPhoto = {
   alt: "Kas smiling over her shoulder, with long blond hair and a patterned red and blue wrap, in front of dry hills in the sun",
 };
 
-export const aboutParts = [
+interface AboutPart {
+  heading: string;
+  text: string[];
+  /** Optional: stands beside the second paragraph, on phones above it. Upright, 4 by 5. */
+  photo?: { src: string; alt: string };
+}
+
+export const aboutParts: AboutPart[] = [
   {
     heading: "Who I Am",
+    photo: { src: "/images/kas-white-coat.webp", alt: "Kas smiling, in a white coat with a stethoscope around her neck" },
     text: [
       "I’m Kasaundra, a Doctor of Naturopathic Medicine in training, holistic practitioner, and intuitive guide devoted to empowering authentic self-care.",
       "My work bridges modern medical education with ancient healing wisdom, blending science, energetics, and self-reflection. I’m certified in Craniosacral Therapy (CST) and Reiki, and I’m a trained numerologist, having completed multiple courses in numerology and cyclical timing.",
