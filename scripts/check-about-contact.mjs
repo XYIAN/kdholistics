@@ -117,6 +117,19 @@ for (const name of chosen) {
   });
 }
 
+// Words beside the portrait on About need room for some seven words a line, or they are tiring to read.
+if (chosen.includes("about"))
+  await pool([1024, 1100, 1200, 1280, 1360, 1440, 1920], 2, async (width) => {
+    const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
+    const page = await openSettled(context, `${site.url}/about/`);
+    const room = await page.evaluate(() => {
+      const [photo, words] = [".portrait", ".portrait + p"].map((part) => document.querySelector(part).getBoundingClientRect());
+      return photo.top < words.bottom && photo.bottom > words.top + 8 ? photo.left - words.left : words.width;
+    });
+    if (room < 360) problems.push(`/about: ${width} px: only ${Math.round(room)} px for the words beside the portrait; they need 360`);
+    await context.close();
+  });
+
 const row = content["src/content/images.ts"].siteImages.social;
 if (!process.argv[2])
   await pool(WIDTHS, 2, async (width) => {
