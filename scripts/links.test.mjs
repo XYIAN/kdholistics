@@ -80,8 +80,8 @@ test("what is wrong is said in plain words, with the group and the link", () => 
   says([group("rows", { ...song, text: "Lovely" })], /"A song".*`text`.*"rows".*not show/);
 });
 
-test("the guides know every look, and the form for Kas offers them", () => {
+test("the guides know every look, the form for Kas offers them, and the check in the browser tries them", () => {
   const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
-  const missing = ["docs/components.md", "docs/for-kas.md", "AGENTS.md", ".claude/skills/add-link/SKILL.md", ".github/ISSUE_TEMPLATE/3-add-link.yml"].flatMap((file) => Object.keys(linkLooks).filter((look) => !read(file).includes(look)).map((look) => `${file} does not say "${look}"`));
+  const missing = ["docs/components.md", "docs/for-kas.md", "AGENTS.md", ".claude/skills/add-link/SKILL.md", ".github/ISSUE_TEMPLATE/3-add-link.yml", "scripts/check-link-looks.mjs"].flatMap((file) => Object.keys(linkLooks).filter((look) => !read(file).includes(look)).map((look) => `${file} does not say "${look}"`));
   assert.deepEqual(missing, []);
 });

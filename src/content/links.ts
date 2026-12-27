@@ -28,7 +28,7 @@ export const linkLooks = {
 export type LinkLook = keyof typeof linkLooks;
 
 /** Any link: words and an address. An account that is in contact-details.ts is written by its name instead. */
-export type OwnLink = { label: string; link: string; text?: string; icon?: string; picture?: { src: string; alt: string } } | { channel: ChannelName; text?: string };
+export type OwnLink = ({ label: string; link: string; icon?: string } | { channel: ChannelName }) & { text?: string; picture?: { src: string; alt: string } };
 
 export interface LinkGroup {
   heading: string;

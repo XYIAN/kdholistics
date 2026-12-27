@@ -57,6 +57,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/check-a11y.mjs
       - run: node scripts/check-about-contact.mjs
+      - run: node scripts/check-link-looks.mjs # with made-up links, in a copy of the site
 
   screenshots:
     # Pictures of every page, plus before/after pairs of the ones that changed, so a change can be

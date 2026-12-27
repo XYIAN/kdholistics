@@ -101,6 +101,8 @@ Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of
 
 **Kas can change:** the look of each group, the headings and sentences, which links are there, their order, icons and pictures, and the band. Each look works alone or beside others.
 
+**For another look:** its name goes into `linkLooks` in `src/content/links.ts`, its part into `LinkGroups`, and an example into `scripts/check-link-looks.mjs`, which tries every look on a phone and a computer in all themes, and takes the pictures above with `--pictures`. The site itself never has made-up links.
+
 ### `LinkRows`
 
 **For:** many links in little room: one line for each, with an icon if it has one.

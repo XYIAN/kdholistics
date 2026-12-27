@@ -1,8 +1,9 @@
 import ChannelCards from "@/components/ChannelCards";
+import LinkGroups from "@/components/LinkGroups";
 import PageTop from "@/components/PageTop";
 import Section from "@/components/Section";
 import { siteImages } from "@/content/images";
-import { linkCards, linksCopy } from "@/content/links";
+import { linkCards, linkGroups, linksCopy } from "@/content/links";
 
 export default function LinksPage() {
   return (
@@ -11,6 +12,7 @@ export default function LinksPage() {
       <Section>
         <ChannelCards cards={linkCards} layout="pairs" />
       </Section>
+      <LinkGroups groups={linkGroups} />
     </>
   );
 }
