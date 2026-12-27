@@ -29,5 +29,5 @@ test("a browser that blocks its storage stays silent, and nothing breaks", () =>
 });
 
 test("a page that breaks tells the log, so that a fault can be found", () => {
-  assert.match(readFileSync(new URL("../src/app/error.tsx", import.meta.url), "utf8"), /log\("page broke"/);
+  assert.match(readFileSync(new URL("../src/app/error.tsx", import.meta.url), "utf8"), /^\s*useEffect\(\(\) => log\("page broke"/m);
 });

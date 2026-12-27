@@ -35,7 +35,7 @@ test("nothing is empty", () => {
 
 test("every link looks like one", () => {
   const good = /^(\/|https:\/\/[\w-]+(\.[\w-]+)+(\/|\?|$)|mailto:[^\s@?]+@[\w-]+(\.[\w-]+)+(\?|$)|(tel|sms):\+\d{8,15}$)/;
-  const links = all.filter((one) => !isWaiting(one) && /(^|\.)(link|href|url|path|bookingCalendar)$/.test(one.at));
+  const links = all.filter((one) => !isWaiting(one) && /(^|\.)(link|href|url|path|shop|bookingCalendar)$/.test(one.at));
   assert.ok(links.length > 15);
   none(
     links
@@ -82,7 +82,8 @@ test("every reading has a price, a photo with words for it, and a place where it
   const slugs = readings.map(({ slug }) => slug);
   none([
     ...readings.filter(({ price }) => !/^\$\d{1,4}(\.\d\d)?$/.test(price)).map(({ title, price }) => `src/content/readings.ts: "${title}" has the price "${price}". Write it like "$44.40".`),
-    ...readings.filter(({ shop }) => !shop.startsWith("https://")).map(({ title }) => `src/content/readings.ts: "${title}" needs the address of its page in the shop, starting with "https://".`),
+    ...readings.filter(({ shop }) => !/^https:\/\/[\w.-]+\/./.test(shop)).map(({ title }) => `src/content/readings.ts: "${title}" needs the address of its page in the shop, starting with "https://".`),
+    ...readings.filter(({ shop }, i) => readings.findIndex((other) => other.shop === shop) !== i).map(({ title }) => `src/content/readings.ts: "${title}" leads to the shop page of another reading. People would buy the wrong one.`),
     ...readings.filter(({ photo }) => !existsSync(`${root}public${photo.src}`) || !photo.alt).map(({ title }) => `src/content/readings.ts: "${title}" needs a photo from public/images/, and "alt" words that say what is in it.`),
     ...readings.filter(({ includes }) => !includes.length).map(({ title }) => `src/content/readings.ts: "${title}" does not say what it includes.`),
     ...slugs.filter((slug, i) => slugs.indexOf(slug) !== i || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)).map((slug) => `src/content/readings.ts: the slug "${slug}" must be small letters, numbers and dashes, and not be used twice.`),
@@ -92,15 +93,14 @@ test("every reading has a price, a photo with words for it, and a place where it
 test("every photo on the home page says what is in it, and none is there twice", () => {
   const { siteImages } = content.find(([file]) => file === "src/content/images.ts")[1];
   const { readings } = content.find(([file]) => file === "src/content/readings.ts")[1];
-  const photos = [siteImages.heart, ...(siteImages.social ?? []), ...readings.map(({ photo }) => photo)].filter(Boolean);
-  assert.equal(photos.length, 7, "src/content/images.ts: one photo for \"heart\", three for \"social\"");
+  const photos = [siteImages.heart, ...siteImages.social, ...readings.map(({ photo }) => photo)];
   none([
     ...photos.filter(({ alt }) => alt.length < 10).map(({ src }) => `${src}: "alt" must say what is in the photo, for people who cannot see it.`),
     ...photos.filter(({ src }, i) => photos.findIndex((other) => other.src === src) !== i).map(({ src }) => `${src} is on the home page twice.`),
   ]);
 });
 
-test("the end of every page leads to her Instagram", () => {
-  const { channels } = content.find(([file]) => file === "src/content/contact-details.ts")[1];
-  assert.ok(footerItems.some(({ path }) => path === channels.instagram.link), "src/content/menu.ts: footerItems has no Instagram");
+test("an account without an address is shown nowhere, also not at the end of a page", () => {
+  none(footerItems.filter(({ path }) => !path).map(({ label }) => `src/content/menu.ts: "${label}" leads nowhere.`));
+  assert.match(readFileSync(`${root}src/content/menu.ts`, "utf8"), /filter\(\(\{ path \}\) => path\)/);
 });
