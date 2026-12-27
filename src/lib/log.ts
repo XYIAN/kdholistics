@@ -1,8 +1,6 @@
 /** Everything that can be said. A fixed list, so that nothing a visitor typed gets in by accident. */
-type Happening = "page broke" | "calendar shown" | "calendar script missing" | "calendar gave up";
+type Happening = "page broke";
 interface Details {
-  height?: number;
-  heard?: boolean;
   /** The address of the page, without what stands behind "?" or "#". */
   path?: string;
 }

@@ -1,4 +1,5 @@
 {
+  "sitemap": ["/events/mooncircles", "/services/moon-circles"],
   "requiredPages": [
     "/",
     "/about",

@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [development, production]
   pull_request:
 
 permissions:
@@ -56,6 +56,7 @@ jobs:
       - run: npm install --no-save --no-package-lock $BROWSER_TOOLS
       - run: npx playwright install --with-deps chromium
       - run: node scripts/check-a11y.mjs
+      - run: node scripts/check-about-contact.mjs
 
   screenshots:
     # Pictures of every page, plus before/after pairs of the ones that changed, so a change can be

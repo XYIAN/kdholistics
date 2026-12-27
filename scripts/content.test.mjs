@@ -46,7 +46,7 @@ test("every link looks like one", () => {
 
 test("the booking calendar is one at Calendly", () => {
   const { bookingCalendar } = content.find(([file]) => file === "src/content/contact-details.ts")[1];
-  assert.match(bookingCalendar, /^https:\/\/calendly\.com\/[\w-]+(\/[\w-]+)?\/?$/, "src/content/contact-details.ts: bookingCalendar is shown inside the Contact page, so it must be an address at https://calendly.com/. Another service needs Kyle.");
+  assert.match(bookingCalendar, /^https:\/\/calendly\.com\/[\w-]+(\/[\w-]+)?\/?$/, "src/content/contact-details.ts: bookingCalendar must be an address at https://calendly.com/.");
 });
 
 test("no made-up words or addresses are left", () => {
