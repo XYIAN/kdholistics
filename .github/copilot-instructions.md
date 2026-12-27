@@ -1,6 +1,6 @@
 Follow [`AGENTS.md`](../AGENTS.md) in the root of this repository. Read it before changing anything. In short:
 
 - The person asking is the site's owner, not a developer. Use plain words.
-- Never push to `main`. Open a pull request. The site's owner presses Merge herself. Only when she asks for it may you set the pull request you opened to go live by itself once the checks pass; never merge in any other way.
-- Change only what was asked, and only words (`src/content/`), pictures (`public/images/`), styles (`src/styles/`) and pages. Everything else is off limits, and the `protected-files` check enforces it.
-- No new packages, outside scripts, tracking, forms, keys or personal details.
+- Never push to `development` or `production`. Open a pull request into `development`, the next version of the site. Only `production` is live. Merge only what you opened, only when she said yes, and only with auto-merge, which waits for the checks.
+- Change only what was asked: nearly always words (`src/content/`), pictures (`public/images/`), styles (`src/styles/`) and pages.
+- No new packages in the pages, outside scripts, tracking, forms, keys or personal details, and no weaker checks. The `protected-files` check stops them; `docs/rules.md` has the proper way.

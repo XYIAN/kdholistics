@@ -14,4 +14,4 @@ description: Change this site's colors, type sizes, spacing or shapes, or add a 
 5. **Look,** if you can open a browser: Home, a service page, Events and Contact, on a phone width too, in each theme you changed.
 6. **Tell her** in plain words what changed and what you did not look at. In the pull request, list the old and new values.
 
-Never write a color outside `src/styles/themes/palettes/`, never lower a number in `scripts/theme.test.mjs`, and never rename a theme's id: visitors' browsers remember it. A new theme touches `src/themes.ts` and `src/styles/themes/_index.scss`, which need Kyle.
+Never write a color outside `src/styles/themes/palettes/`, never lower a number in `scripts/theme.test.mjs`, and never rename a theme's id: visitors' browsers remember it.

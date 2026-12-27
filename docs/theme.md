@@ -8,7 +8,7 @@
 | Text sizes, spaces, corners, speed | `src/styles/base/_tokens.scss` |
 | The two typefaces | [`src/styles/fonts.ts`](../src/styles/fonts.ts) |
 | How a card, button or other part is laid out | its file in `src/styles/components/` |
-| Which themes can be picked, their names, and which comes first | `src/themes.ts` and `src/styles/themes/_index.scss` (needs Kyle) |
+| Which themes can be picked, their names, and which comes first | `src/themes.ts` and `src/styles/themes/_index.scss` |
 
 ## The themes
 
@@ -55,7 +55,7 @@ If she cannot decide, make one version, let her see the pictures, and adjust. Sa
 
 ## Add a theme
 
-This needs Kyle, because the list is a protected file. Colours come in pairs, `<family>-light` and `<family>-dark`, so that the button in the header has somewhere to go.
+Colours come in pairs, `<family>-light` and `<family>-dark`, so that the button in the header has somewhere to go.
 
 1. **The list first.** Add both to `src/themes.ts`. An id never changes once the site is live: visitors' browsers remember it.
 2. **See it fail.** `npm test` now says which palettes are missing. That proves the test looks at the new theme.

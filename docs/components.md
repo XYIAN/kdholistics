@@ -42,7 +42,7 @@ The site uses **version 10.9.9**. Its documentation is at <https://v10.primereac
 | "Full", "New" or "Online" beside a title | `tag` | <https://v10.primereact.org/tag/> |
 | A place held free while something loads | `skeleton` | <https://v10.primereact.org/skeleton/> |
 
-Forms and anything else that collects or sends details need Kyle, whatever the component.
+Forms and anything else that collects or sends details are stopped by a rule ([KD-R05](rules.md#kd-r05)), whatever the component.
 
 ### Before you add one
 

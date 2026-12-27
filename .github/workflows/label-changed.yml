@@ -1,3 +1,4 @@
+# Goes with the next change here: labels no longer count. Until then:
 # Does nothing itself. A label being added or removed starts it, and that starts the
 # "protected-files" check in pr-helper.yml again.
 name: Label changed

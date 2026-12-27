@@ -22,7 +22,7 @@ Live: <https://holistickas.com>
 | Styling | SCSS in `src/styles`: base, a light and a dark theme, components |
 | Animation | CSS, tied to scrolling by the browser |
 | Booking | Calendly embed on `/contact` |
-| Hosting | Netlify, deployed from `main` |
+| Hosting | Netlify, deployed from `production` |
 | Tooling | TypeScript 6, ESLint 10 (flat config), GitHub Actions, Dependabot |
 
 There is no server, database or API. Every route is prerendered to HTML at build time.
@@ -71,7 +71,7 @@ public           images
 
 ## Deployment
 
-Netlify builds `main` with `npm run build`. `netlify.toml` pins the Node version; the build command and publish directory are set in the Netlify UI. Pull requests are not deployed; CI takes before and after pictures of them instead.
+Changes go into `development`, the default branch, through pull requests. A release is a pull request from `development` to `production`; Netlify builds only `production`, with `npm run build` ([`docs/publishing.md`](docs/publishing.md)). `netlify.toml` pins the Node version; the build command and publish directory are set in the Netlify UI. Pull requests are not deployed; CI takes before and after pictures of them instead.
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and picture checks and an accessibility check on every pull request.
 
@@ -83,7 +83,7 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and
 - For AI assistants: [`AGENTS.md`](AGENTS.md), and skills for Claude Code in [`.claude/skills`](.claude/skills)
 - Colours, type and pictures: [`docs/theme.md`](docs/theme.md)
 - How ideas and work are planned: [`docs/planning.md`](docs/planning.md)
-- How changes are proposed, checked and approved: [`docs/collaboration.md`](docs/collaboration.md)
+- How changes are proposed and checked: [`docs/collaboration.md`](docs/collaboration.md), and put live: [`docs/publishing.md`](docs/publishing.md)
 
 ## Security
 
