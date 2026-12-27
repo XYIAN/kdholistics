@@ -108,7 +108,7 @@ More in [`docs/security.md`](docs/security.md).
 | **Any address, number or account:** email, phone, Etsy, Instagram and so on | `src/content/contact-details.ts`, for all pages at once |
 | Contact page: words, which links it shows | `src/content/contact.ts` |
 | Get in Touch page (`/social`): words, which links | `src/content/social.ts` |
-| Links page: words, which links | `src/content/links.ts` |
+| Links page: words, which accounts, and links of her own in groups | `src/content/links.ts` |
 | Events, and the words around them | `src/content/events.ts` |
 | The quote of the day, behind the butterfly | `src/content/quotes.ts` |
 | Menu, on computers and phones | `src/content/menu.ts` |
@@ -124,7 +124,7 @@ To find a sentence, search the repository for a few of its words. Prices are in 
 
 ## Recipes
 
-Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `add-page`, `add-event` and `what-is-allowed`.
+Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `add-page`, `add-event`, `add-link`, `publish` and `what-is-allowed`.
 
 **Change words.** Edit the text between the quotes and leave the rest of the line alone. Apostrophes are fine inside double quotes; write a double quote as `\"`.
 
@@ -141,6 +141,14 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 **A way to reach her that has no address yet,** such as the phone, has `link: ""` in `contact-details.ts` and is shown nowhere. Write the real address there and it appears on every page that lists it.
 
 **Add or remove an account or a way to reach her.** The address goes into `src/content/contact-details.ts` under a short name. The pages then show it by that name: `contactChannels` in `contact.ts`, `linkCards` in `links.ts`, `socialCards` in `social.ts`. Ask her which pages. To remove one, take the name out of those lists and the entry out of `contact-details.ts`; `npm run typecheck` names a place you missed.
+
+**Add a link of her own.** `linkGroups` in `src/content/links.ts` holds links of any kind, in groups, on the Links page under the cards of her accounts. It is there if she wants it: while it is empty, nothing of it is on the page. A link is one line, `{ label: "...", link: "https://..." }`, and a group is one block with a `heading`, a `look` and its `links`. An account from `contact-details.ts` is written by its name instead: `{ channel: "spotify" }`. The looks:
+- `cards`: a card for each link; can have a `text` (one sentence) and an `icon`
+- `rows`: a short list, one line for each link; can have an `icon`
+- `icons`: round buttons in a row; each needs an `icon`
+- `featured`: one large link; needs a `picture` with `src` and `alt`, and can have a `text`
+
+The order in the file is the order on the page. `text` under a heading and `band: true` are for the whole group. To move one of the accounts at the top into a group, take its line out of `linkCards`, because a link is on the page only once. To remove a group, take out its block; to remove all of it, leave `linkGroups: LinkGroup[] = []`. Never make up a link, also not to show her how it would look: [`docs/components.md`](docs/components.md#linkgroups) has pictures. `npm test` says which link in which group is wrong.
 
 **Change colours or the overall feel.** Follow `docs/theme.md`. Change values in the palettes, not in components or pages.
 

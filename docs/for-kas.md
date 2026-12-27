@@ -77,6 +77,17 @@ Give it a line for under the title, a paragraph about it, three or four things y
 
 The menu at the top is short, like on your own site. Phones show a button with two lines instead. Pages that are not in the menu are found through "Services" at the end of every page.
 
+**Add links of your own**
+> Put these on my Links page under the heading Listen: my new moon playlist, https://… Make it a short list.
+
+Your Links page is <https://holistickas.com/links/>. Under the cards of your accounts you can have links to anything you like, in groups. You do not have to: without them the page stays as it is. For each group you can choose:
+
+- **the look:** cards with a sentence (`cards`), a short list (`rows`), round buttons (`icons`), or one large link with a picture (`featured`). [Here is what they look like](components.md#linkgroups).
+- **the heading,** a sentence under it, and a darker band behind it
+- **the links:** the words, the order, a small icon, a picture
+
+Say "make Listen round buttons instead" to change a look, and "take the group Listen off again" to remove it. Give the whole address of a link, copied from your browser. A private address or phone number does not belong on the page, because everyone can see it.
+
 **See the next version on your own computer**
 > Show me the next version of the website on this computer.
 

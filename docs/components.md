@@ -12,6 +12,7 @@ In `src/components/`, already in the colors of every theme and usable with a key
 | One part of a page, with a heading | [`Section`](#section) |
 | Entries side by side | [`Card`](#card-and-cards) |
 | Ways to reach her, each with a sentence | [`ChannelCards`](#channelcards) |
+| Links of her own, in groups | [`LinkGroups`](#linkgroups) |
 | A list with check marks | [`CheckList`](#checklist) |
 | A button that goes somewhere | [`ButtonLink`](#buttonlink) |
 | A link in a line of text | [`SiteLink`](#sitelink) |
@@ -78,6 +79,69 @@ Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of
 ```
 
 **Kas can change:** which accounts are shown, their order and their sentences.
+
+### `LinkGroups`
+
+**For:** links of any kind, in groups under a heading, each group with a look of its own. It is on the Links page, where the groups are `linkGroups` in `src/content/links.ts`. Without a group it shows nothing at all, and a group without a link is left out.
+
+**Options:** `groups`. Each has a `heading`, a `look`, its `links`, and if she likes a `text` under the heading and a `band`.
+
+| `look` | | Made of |
+|---|---|---|
+| `cards` | ![Cards, each with an icon and a sentence](pictures/links-cards.webp) | `Card` |
+| `rows` | ![A list with one line for each link](pictures/links-rows.webp) | `LinkRows` |
+| `icons` | ![Round buttons in a row, with a word under each](pictures/links-icons.webp) | `LinkIcons` |
+| `featured` | ![One large link beside a picture](pictures/links-featured.webp) | `LinkFeature` |
+
+**Example:**
+
+```tsx
+<LinkGroups groups={[{ heading: "Listen", look: "rows", links: [{ channel: "spotify" }] }]} />
+```
+
+**Kas can change:** the look of each group, the headings and sentences, which links are there, their order, icons and pictures, and the band. Each look works alone or beside others.
+
+### `LinkRows`
+
+**For:** many links in little room: one line for each, with an icon if it has one.
+
+**Options:** `links`, each with a `label` and a `link`, and maybe an `icon`.
+
+**Example:**
+
+```tsx
+<LinkRows links={[{ label: "My events", link: "/events", icon: "pi pi-calendar" }]} />
+```
+
+**Kas can change:** the words, the order and the icons.
+
+### `LinkIcons`
+
+**For:** a few well-known places, as round buttons beside each other, with a word under each.
+
+**Options:** `links`, each with a `label`, a `link` and an `icon`.
+
+**Example:**
+
+```tsx
+<LinkIcons links={[{ label: "Spotify", link: "https://open.spotify.com/user/holistickas", icon: "pi pi-headphones" }]} />
+```
+
+**Kas can change:** the words, the order and the icons.
+
+### `LinkFeature`
+
+**For:** the one link that matters most, large, with one of her pictures. With several, they stand under each other.
+
+**Options:** `links`, each with a `label`, a `link` and a `picture`, and maybe a `text`.
+
+**Example:**
+
+```tsx
+<LinkFeature links={[{ label: "My events", link: "/events", text: "Come and sit with us", picture: { src: "/images/twisted-candles.webp", alt: "Three lit candles in glass holders on a mirrored tray" } }]} />
+```
+
+**Kas can change:** the words, the sentence and the picture.
 
 ### `CheckList`
 
