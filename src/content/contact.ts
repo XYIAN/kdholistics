@@ -1,25 +1,20 @@
-// Text for the Contact page. Layout lives in src/features/contact/ContactPage.tsx.
-// The addresses, the phone number and the booking calendar are in contact-details.ts.
-import type { ChannelName } from "@/content/contact-details";
+// Text for the Contact page, in Kas's own words. Layout lives in src/features/contact/ContactPage.tsx.
+// Where the button goes is in contact-details.ts: `waysToReach`.
 
 export const contactCopy = {
-  title: "Schedule with Kas",
-  intro:
-    "Book your transformative wellness journey with Kas or connect through various channels.",
-  socialLinksButton: "View All Social Links",
-  /** The button under the booking calendar, for visitors who do not see it or want more room. */
-  calendarLink: "Open the booking calendar in a new tab",
-  calendarLoading: "Loading the booking calendar",
-  calendarFailed: "The booking calendar does not show here. The button below opens it.",
-  linksHeading: "Connect with Kas",
+  title: "Connect",
+  /** The name of the page in search results and on the browser's tab, and the sentence under it there. */
+  pageName: "Contact",
+  summary: "Have a question, curiosity, or interest in working together? Feel free to reach out — I’m always happy to connect.",
+  text: [
+    "Have a question, curiosity, or interest in working together?",
+    "Feel free to reach out — I’m always happy to connect.",
+    "Whether you’re looking for guidance, learning more about numerology, or exploring holistic offerings, this space is open.",
+  ],
 };
 
-/** The row of links under the calendar, in this order. `channel` is a name in contact-details.ts, where the addresses are. */
-export const contactChannels: { channel: ChannelName }[] = [
-  { channel: "instagram" },
-  { channel: "etsy" },
-  { channel: "email" },
-  { channel: "phone" },
-  { channel: "facebook" },
-  { channel: "youtube" },
-];
+/** The photo beside the words. `alt` says what is in it, for people who cannot see it. */
+export const contactPhoto = {
+  src: "/images/forest-road.webp",
+  alt: "A road winding through a dense green forest, seen from high above",
+};
