@@ -1,98 +1,16 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Card } from "primereact/card";
-import { ButtonLook, outsideLink } from "@/components/ButtonLink";
-import { SOCIAL_LINKS } from "@/constants/socialLinks";
-import Image from "next/image";
-import { title, tagline } from "@/content/links";
+import ChannelCards from "@/components/ChannelCards";
+import PageTop from "@/components/PageTop";
+import Section from "@/components/Section";
 import { siteImages } from "@/content/images";
-import "@/styles/_linksPage.scss";
-
-// Add Google Font
-import { Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  display: "swap",
-});
+import { linkCards, linksCopy } from "@/content/links";
 
 export default function LinksPage() {
   return (
-    <div className="links-container">
-      <div className="bg-overlay"></div>
-      <Image
-        src={siteImages.background}
-        alt="Background"
-        fill
-        className="background-image"
-        priority
-      />
-
-      <motion.div
-        className="content-wrapper"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="profile-section">
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Image
-              src={siteImages.logo}
-              alt="Holistic Kas"
-              width={120}
-              height={120}
-              className="profile-image"
-              priority
-            />
-          </motion.div>
-          <h1 className={playfair.className}>{title}</h1>
-          <p>{tagline}</p>
-        </div>
-
-        <div className="links-grid">
-          {SOCIAL_LINKS.map((item, index) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <a href={item.link} {...outsideLink(item.link)}>
-              <Card
-                className="link-card"
-                style={{
-                  background: item.bgColor,
-                }}
-              >
-                <div className="card-content">
-                  <div
-                    className="icon-circle"
-                    style={{ backgroundColor: item.color }}
-                  >
-                    <i className={item.icon} style={{ color: "#ffffff" }}></i>
-                  </div>
-                  <div className="text-content">
-                    <h2>{item.title}</h2>
-                    <p>{item.description}</p>
-                  </div>
-                  <ButtonLook
-                    icon="pi pi-arrow-right"
-                    text
-                    className="arrow-button"
-                    style={{ color: item.color }}
-                  />
-                </div>
-              </Card>
-              </a>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </div>
+    <>
+      <PageTop title={linksCopy.title} lead={linksCopy.tagline} picture={siteImages.logo} />
+      <Section>
+        <ChannelCards cards={linkCards} layout="pairs" />
+      </Section>
+    </>
   );
 }

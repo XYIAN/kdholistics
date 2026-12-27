@@ -8,15 +8,20 @@ import { APPROVAL_LABEL, CODES, explain, findProtectedChanges, isApproved, isPro
 const file = (filename, added = "", extra = {}) => ({ filename, changes: 1, patch: `@@ -1 +1 @@\n+${added}`, ...extra });
 
 test("words, pictures, styles and pages are open", () => {
-  for (const f of ["src/content/home.ts", "src/constants/events.ts", "public/images/new.webp", "src/styles/theme.scss", "src/app/page.tsx", "src/app/services/sound-baths/page.tsx"]) assert.equal(isProtected(f), false, f);
+  for (const f of ["src/content/home.ts", "src/content/events.ts", "public/images/new.webp", "src/styles/themes/palettes/_linen-dark.scss", "src/app/page.tsx", "src/app/services/sound-baths/page.tsx"]) assert.equal(isProtected(f), false, f);
 });
 
 test("packages, checks, settings, rules and unknown files are protected", () => {
-  for (const f of ["package.json", "package-lock.json", ".github/workflows/ci.yml", ".github/CODEOWNERS", "scripts/known-a11y.json", "netlify.toml", "next.config.js", "AGENTS.md", "docs/for-kas.md", "src/app/layout.tsx", "src/app/api/route.ts", "src/features/home/EmailSignup.tsx", ".env", "public/images/evil.svg", "public/images/IMG_1.JPG", "public/_headers", "something-new"]) assert.equal(isProtected(f), true, f);
+  for (const f of ["package.json", "package-lock.json", ".github/workflows/ci.yml", ".github/CODEOWNERS", "scripts/known-a11y.json", "netlify.toml", "next.config.js", "AGENTS.md", "docs/for-kas.md", "src/app/layout.tsx", "src/app/api/route.ts", ".env", "public/images/evil.svg", "public/images/IMG_1.JPG", "public/_headers", "something-new"]) assert.equal(isProtected(f), true, f);
 });
 
 test("renaming a protected file into an open folder is still caught", () => {
   assert.equal(findProtectedChanges([file("src/content/x.ts", "", { previous_filename: "netlify.toml" })]).length, 1);
+});
+
+test("a palette is open, the choice of the first theme is not", () => {
+  assert.equal(findProtectedChanges([file("src/styles/themes/palettes/_linen-light.scss", "x")]).length, 0);
+  assert.equal(findProtectedChanges([file("src/styles/themes/_index.scss", "x")]).length, 1);
 });
 
 test("CODEOWNERS asks for Kyle on exactly the protected files", () => {
@@ -33,7 +38,7 @@ test("CODEOWNERS asks for Kyle on exactly the protected files", () => {
 });
 
 test("a normal change passes", () => {
-  assert.deepEqual(findProtectedChanges([file("src/content/home.ts", 'title: "Fetch some calm (from the script of life)",'), file("src/content/links.ts", 'link: "https://instagram.com/holistickas",'), file("src/content/images.ts", 'logo: "/images/logo.webp", // src: "/images/a.webp"'), file("src/styles/a.scss", "background: url(/images/a.webp);")]), []);
+  assert.deepEqual(findProtectedChanges([file("src/content/home.ts", 'title: "Fetch some calm (from the script of life)",'), file("src/content/links.ts", 'link: "https://instagram.com/holistickas",'), file("src/content/images.ts", 'logo: "/images/logo.webp", // src: "/images/a.webp"'), file("src/styles/a.scss", "background: url(/images/a.webp);"), file("src/app/page.tsx", 'import { Button } from "primereact/button";')]), []);
 });
 
 test("scripts, tracking, forms, embeds, keys and new packages are caught in open files", () => {

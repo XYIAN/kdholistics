@@ -1,72 +1,38 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Card } from "primereact/card";
 import Image from "next/image";
-import { aboutCopy, aboutSections } from "@/content/about";
-import { siteImages } from "@/content/images";
-import "@/styles/_aboutPage.scss";
+import ButtonLink from "@/components/ButtonLink";
+import Section from "@/components/Section";
+import { aboutContact, aboutCopy, aboutParts, aboutPhoto } from "@/content/about";
+import { channels, waysToReach } from "@/content/contact-details";
+import { reachable } from "@/lib/channels";
+import "@/styles/components/_photo-beside.scss";
 
-const AboutPage = () => {
+/** "work *with* them": what stands between stars is slanted. */
+const withEmphasis = (text: string) => text.split("*").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+
+export default function AboutPage() {
   return (
-    <div className="about-container">
-      <motion.section
-        className="about-hero"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
+    <>
+      <div className="photo-beside inside">
         <h1>{aboutCopy.title}</h1>
-        <p>{aboutCopy.tagline}</p>
-      </motion.section>
-
-      <section className="about-content">
-        <motion.div
-          className="profile-section"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <Card className="profile-card">
-            <div className="profile-image-wrapper">
-              <Image
-                src={siteImages.about}
-                alt="Holistic Kas Background"
-                width={300}
-                height={300}
-                className="profile-image"
-              />
-            </div>
-          </Card>
-        </motion.div>
-
-        <div className="sections-grid">
-          {aboutSections.map((section, index) => (
-            <motion.div
-              key={section.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="section-card">
-                <div className="section-content">
-                  <div
-                    className="icon-circle"
-                    style={{ backgroundColor: section.color }}
-                  >
-                    <i className={section.icon}></i>
-                  </div>
-                  <h2>{section.title}</h2>
-                  <p>{section.content}</p>
-                </div>
-              </Card>
-            </motion.div>
+        <Image src={aboutPhoto.src} alt={aboutPhoto.alt} width={1120} height={1313} priority />
+        <div className="words">
+          {aboutParts.map(({ heading, text }) => (
+            <section key={heading}>
+              <h2>{heading}</h2>
+              {text.map((paragraph) => (
+                <p key={paragraph}>{withEmphasis(paragraph)}</p>
+              ))}
+            </section>
           ))}
         </div>
-      </section>
-    </div>
+      </div>
+      <Section band sideBySide heading={aboutContact.heading} text={aboutContact.text}>
+        <div className="with-button side-by-side-buttons">
+          {reachable(waysToReach, channels).map(({ channel, label, name, icon, link }, i) => (
+            <ButtonLink key={channel} quiet={i > 0} label={label} about={name} icon={icon} href={link} />
+          ))}
+        </div>
+      </Section>
+    </>
   );
-};
-
-export default AboutPage;
+}

@@ -7,17 +7,22 @@
 //   5. a page whose HTML has no title, description or heading, so search engines find it empty,
 //      or that names another page as its own address, as a copied page file does
 //   6. a link in the built pages that goes nowhere, however its address was put together
-//   7. a picture that says where it was taken
+//   7. a page that has become slow to load on a phone, because of its pictures, scripts, styles and fonts together
+//   8. a picture that says where it was taken
+//   9. the list of pages for search engines naming a page that is not there, or leaving one out
 // Known problems that already existed are listed in scripts/known-issues.json so the check
 // passes today but fails on anything new. Remove an entry when the problem is fixed.
 import fs from "node:fs";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import sharp from "sharp"; // comes with Next
 import { PLACE_IN_PICTURE } from "./protected-paths.mjs";
+import { siteName } from "../src/content/every-page.ts";
 
 const root = process.cwd();
 const known = JSON.parse(fs.readFileSync(path.join(root, "scripts/known-issues.json"), "utf8"));
 const MAX_IMAGE_BYTES = 500 * 1024;
+const MAX_PAGE_BYTES = 800 * 1024; // as sent: the host compresses pages, scripts and styles, pictures and fonts already are
 const problems = [];
 
 const walk = (dir) =>
@@ -62,11 +67,10 @@ for (const file of sourceFiles) {
   for (const m of text.matchAll(/(?:href|link|url)\s*[=:]\s*\{?["'`](\/[^"'`#?\s$]*)["'`]/g)) if (!/^\/(images|vectors)\//.test(m[1])) linkRefs.set(m[1], linkRefs.get(m[1]) ?? rel(file));
   for (const m of text.matchAll(/router\.push\(\s*["'`](\/[^"'`#?\s$]*)["'`]/g)) linkRefs.set(m[1], linkRefs.get(m[1]) ?? rel(file));
 }
-// the menu, and the service cards, which name a folder under src/app/services/
-for (const [file, prefix] of [["src/content/menu.ts", ""], ["src/content/home.ts", "/services/"], ["src/content/services-overview.ts", "/services/"]]) {
-  if (!fs.existsSync(path.join(root, file))) continue;
-  for (const m of fs.readFileSync(path.join(root, file), "utf8").replace(/^\s*\/\/.*$/gm, "").matchAll(/\bpath:\s*["']([^"']*)["']/g)) linkRefs.set(prefix + m[1], file);
-}
+// The service cards need no look here: rule 6 follows every link in the built pages.
+const menuFile = path.join(root, "src/content/menu.ts");
+if (fs.existsSync(menuFile))
+  for (const m of fs.readFileSync(menuFile, "utf8").replace(/^\s*\/\/.*$/gm, "").matchAll(/\bpath:\s*["']([^"']*)["']/g)) linkRefs.set(m[1], "src/content/menu.ts");
 
 if (!fs.existsSync(path.join(root, "out"))) {
   console.error("out/ not found: run `npm run build` first.");
@@ -89,19 +93,22 @@ for (const f of walk(path.join(root, "public")).filter((f) => /\.(png|jpe?g|webp
 for (const route of known.requiredPages)
   if (!exists(route)) problems.push({ kind: "missing-page", key: route, msg: `page ${route} is not in the build` });
 
+const pages = walk(path.join(root, "out")).filter((f) => path.basename(f) === "index.html" && !/\/(404|_not-found)\//.test(rel(f)));
+const routeOf = (file) => rel(path.dirname(file)).replace(/^out/, "") || "/";
 const checked = new Set(linkRefs.keys());
-for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) === "index.html" && !/\/(404|_not-found)\//.test(rel(f)))) {
+for (const file of pages) {
   const html = fs.readFileSync(file, "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
-  const route = rel(path.dirname(file)).replace(/^out/, "") || "/";
+  const route = routeOf(file);
   for (const [what, pattern] of [["title", /<title>[^<]+<\/title>/], ["description", /<meta name="description" content="[^"]+"/], ["heading", /<h1[^>]*>\s*[^<\s]/]])
     if (!pattern.test(html)) problems.push({ kind: "empty-page", key: `${route} ${what}`, msg: `page ${route} has no ${what} in its HTML` });
   // Without a title of its own a page gets the site's name, which only the Links page is called.
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
-  if (title === "Holistic Kas" && route !== "/links") problems.push({ kind: "empty-page", key: `${route} own title`, msg: `page ${route} has no title of its own` });
+  if (title === siteName && route !== "/links") problems.push({ kind: "empty-page", key: `${route} own title`, msg: `page ${route} has no title of its own` });
   // The host serves addresses in lower case, so a difference in capitals is right.
   const own = html.match(/<link rel="canonical" href="https?:\/\/[^/"]+([^"]*)"/)?.[1];
   if (own !== undefined && own.toLowerCase().replace(/\/$/, "") !== route.toLowerCase().replace(/\/$/, ""))
     problems.push({ kind: "wrong-address", key: route, msg: `page ${route} says its address is ${own}: change the address in its page.tsx` });
+  if (/<a\b[^>]*?\shref="#?"/.test(html)) problems.push({ kind: "empty-link", key: route, msg: `page ${route} has a link that goes nowhere: its address is empty` });
   for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="(\/[^"#?]*)/g)) {
     if (checked.has(href) || checked.has(href.replace(/\/$/, ""))) continue;
     checked.add(href);
@@ -109,12 +116,41 @@ for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) =
   }
 }
 
+const sitemapFile = path.join(root, "out/sitemap.xml");
+if (fs.existsSync(sitemapFile)) {
+  const tidy = (route) => route.toLowerCase().replace(/\/$/, "") || "/";
+  const listed = new Set([...fs.readFileSync(sitemapFile, "utf8").matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => tidy(m[1])));
+  const built = new Set(pages.map((file) => tidy(routeOf(file))));
+  for (const route of listed) if (!built.has(route)) problems.push({ kind: "sitemap", key: route, msg: `the list for search engines (src/app/sitemap.ts) names ${route}, which is no page` });
+  for (const route of built) if (!listed.has(route)) problems.push({ kind: "sitemap", key: route, msg: `the list for search engines (src/app/sitemap.ts) leaves out ${route}` });
+}
+
+let heaviest = { total: 0 };
+const sent = new Map(); // file -> bytes
+const bytesSent = (file) => {
+  if (!sent.has(file)) sent.set(file, /\.(html|js|css|svg)$/.test(file) ? gzipSync(fs.readFileSync(file)).length : fs.statSync(file).size);
+  return sent.get(file);
+};
+for (const file of pages) {
+  // Everything the page itself asks for. noModule scripts are for browsers from before 2018.
+  const html = fs.readFileSync(file, "utf8").replace(/<script[^>]*\snoModule[^>]*>/gi, "");
+  // Of a photo in several cuts, a visitor gets one. The heaviest counts.
+  const cuts = [...html.matchAll(/<picture>[\s\S]*?<\/picture>/g)].map(([photo]) =>
+    [...photo.matchAll(/\/images\/[^"'\s,?]+/g)].map(([file]) => path.join(root, "out", file)).filter((f) => fs.existsSync(f)).sort((a, b) => bytesSent(b) - bytesSent(a))[0],
+  );
+  const parts = new Set([...html.replace(/<picture>[\s\S]*?<\/picture>/g, "").matchAll(/<(?:img|script|link)\b[^>]*?\s(?:src|href)="(\/(?:_next|images)\/[^"?]+)/g)].map((m) => path.join(root, "out", m[1])).filter((f) => fs.existsSync(f)));
+  const total = [file, ...parts, ...cuts.filter(Boolean)].reduce((sum, f) => sum + bytesSent(f), 0);
+  const route = routeOf(file);
+  heaviest = total > heaviest.total ? { route, total } : heaviest;
+  if (total > MAX_PAGE_BYTES) problems.push({ kind: "heavy-page", key: route, msg: `page ${route} is ${(total / 1024).toFixed(0)} KB to load (limit ${MAX_PAGE_BYTES / 1024} KB): a new picture is the likely cause` });
+}
+
 const isKnown = (p) => (known[p.kind] ?? []).includes(p.key);
 const fresh = problems.filter((p) => !isKnown(p));
 const stillKnown = problems.filter(isKnown);
 const stale = Object.entries(known).filter(([k]) => k !== "requiredPages").flatMap(([k, list]) => list.filter((key) => !problems.some((p) => p.kind === k && p.key === key)).map((key) => `${k}: ${key}`));
 
-console.log(`Checked ${checked.size} links, ${imageRefs.size} image references.`);
+console.log(`Checked ${checked.size} links, ${imageRefs.size} image references. The heaviest page is ${heaviest.route}, ${(heaviest.total / 1024).toFixed(0)} KB.`);
 for (const p of stillKnown) console.log(`known   ${p.msg}`);
 for (const s of stale) console.log(`fixed?  ${s} is in scripts/known-issues.json but no longer a problem; remove it`);
 for (const p of fresh) console.log(`ERROR   ${p.msg}`);

@@ -1,6 +1,6 @@
 # Rules for AI assistants (Claude, ChatGPT, Codex, Copilot, Cursor)
 
-This is the website of Holistic Kas, <https://holistickas.com>. The person asking you is probably the owner. She decides how the site looks and what it says, and she is **not a developer**. Do the technical part yourself and talk to her in plain words: say "your change is ready to look at", not "I pushed a commit". Never ask her to run a command, edit a file or read an error message.
+This is the website of HolisticKas, <https://holistickas.com>. The person asking you is probably the owner. She decides how the site looks and what it says, and she is **not a developer**. Do the technical part yourself and talk to her in plain words: say "your change is ready to look at", not "I pushed a commit". Never ask her to run a command, edit a file or read an error message.
 
 ## Every change goes like this
 
@@ -47,9 +47,9 @@ Ideas and work live in issues, so that anyone can pick them up later. The whole 
 npm ci               # first time only
 npm run lint         # no errors
 npm run typecheck
-npm run build        # an "Invalid media query" warning is known
-npm test
-node scripts/check-site.mjs   # dead links, missing or oversized pictures, missing pages
+npm test             # says in plain words what is wrong with the content
+npm run build
+node scripts/check-site.mjs   # dead links, missing or oversized pictures, missing or heavy pages
 ```
 
 The site is built with Node 26 (`nvm install 26`; 24 also works). If you cannot run commands, open the pull request anyway and say so in it: GitHub runs the same checks, plus an accessibility check and pictures of every page. You do not need to run those two yourself, but after a change to styles look at the pictures in the pull request, or tell her what to look for in them.
@@ -60,16 +60,16 @@ If a check fails, fix your change. Never edit a check, or the lists of known pro
 
 | Open | For |
 |---|---|
-| `src/content/`, `src/constants/` | words, events, menu, links, which picture is used where |
+| `src/content/` | words, events, services, menu, addresses, which picture is used where |
 | `public/images/` | new pictures (JPEG, PNG, WebP or AVIF) |
-| `src/styles/` | colours, type, spacing. Start with `theme.scss`; see `docs/theme.md` |
+| `src/styles/` | colours, type, spacing. Start with `docs/theme.md` |
 | `src/app/**/page.tsx`, `src/features/`, `src/components/` | layout, and new pages |
 
-**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, `src/lib/`, this file, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add any of the following, in any file; each rule has a code, and [`docs/rules.md`](docs/rules.md) has the proper way:
+**Everything else is off limits** without Kyle: `package.json` and the lock file, `.github/`, `scripts/`, `docs/`, `src/lib/`, this file, `src/themes.ts`, `src/styles/themes/_index.scss`, `next.config.js`, `netlify.toml`, `src/app/layout.tsx`, and any other settings file. A check named `protected-files` fails if you touch them. It also fails if you add any of the following, in any file; each rule has a code, and [`docs/rules.md`](docs/rules.md) has the proper way:
 
-- a new package, or an update to one (PrimeReact stays on 10.9.x, PrimeIcons below 8, PrimeFlex on 3.x: newer versions are paid or break the colours);
+- a new package, or an update to one (PrimeReact stays on 10.9.x and PrimeIcons below 8: newer versions need a paid licence or a key);
 - an outside script, visitor tracking or analytics, another website embedded in a page, or a picture, font or style loaded from another website (put pictures in `public/images/`);
-- a form, or anything else that collects or sends information (the newsletter signup is switched off on purpose, issue #15);
+- a form, or anything else that collects or sends information, such as a newsletter signup;
 - a password, key or token. Personal details of clients, family or friends do not belong here either: **this repository is public**.
 
 If she asks for one of these and `docs/rules.md` has no way to do it without Kyle, do not attempt it. Tell her "that one needs Kyle", and offer to write the request as an issue.
@@ -89,52 +89,71 @@ More in [`docs/security.md`](docs/security.md).
 
 | To change | Edit |
 |---|---|
-| Home page words, buttons, service cards | `src/content/home.ts` |
+| Home page words and buttons | `src/content/home.ts` |
 | About page | `src/content/about.ts` |
-| Services list page (its cards) | `src/content/services-overview.ts` |
-| Energy Work, Holistic Healing, Wellness Coaching | `src/content/services.ts` |
-| Moon Circles service page | `src/content/moon-circles.ts` |
+| Numerology readings: prices, words, what each includes, where the button leads; the page and its card | `src/content/readings.ts` |
+| Services list page: its words; which services it shows | `src/content/services-overview.ts` |
+| Energy Work, Holistic Healing, Wellness Coaching: the page and its cards | `src/content/services.ts` |
+| Both Moon Circles service pages and their cards | `src/content/moon-circles.ts` |
 | Credentials page | `src/content/credentials.ts` |
-| Contact page: words, booking calendar link, cards | `src/content/contact.ts` |
-| Get in Touch page (`/social`) | `src/content/social.ts` |
-| Links page heading; its list of links | `src/content/links.ts`; `src/constants/socialLinks.ts` |
-| Events; the heading above them | `src/constants/events.ts`; `src/content/events-page.ts` |
+| **Any address, number or account:** email, phone, Etsy, Instagram and so on, and the booking calendar | `src/content/contact-details.ts`, for all pages at once |
+| Contact page: words, which links it shows | `src/content/contact.ts` |
+| Get in Touch page (`/social`): words, which links | `src/content/social.ts` |
+| Links page: words, which links | `src/content/links.ts` |
+| Events, and the words around them | `src/content/events.ts` |
 | Menu, on computers and phones | `src/content/menu.ts` |
-| Which pictures are used | `src/content/images.ts` |
-| Colours, type sizes, spacing, corners, shadows | `src/styles/theme.scss` |
+| The name of the site, the words on buttons every page has, the "not found" page | `src/content/every-page.ts` |
+| Which pictures are used, and what they show for people who cannot see them | `src/content/images.ts` |
+| Colours | the palettes in `src/styles/themes/palettes/`; `docs/theme.md` says how |
+| Type sizes, spacing, corners | `src/styles/base/_tokens.scss` |
 | The two typefaces | `src/styles/fonts.ts` |
-| Styles of one page | the partial in `src/styles/` that its view in `src/features/` imports |
-| Moon Circle event page (`/events/moonCircles`) | `src/features/events/moonCircles/` (its words are still inside these files) |
+| Styles of cards, buttons, the top of a page and so on | `src/styles/components/`, shared by all pages |
+| Moon Circle event page (`/events/moonCircles`) | `src/content/moon-circle-event.ts` |
 
-To find a sentence, search the repository for a few of its words. There are no prices on the site.
+To find a sentence, search the repository for a few of its words. Prices are in `src/content/readings.ts` and nowhere else. People pay in her Squarespace shop, so a price that changes here has to change there too: say so.
 
 ## Recipes
+
+Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `add-page`, `add-event` and `what-is-allowed`.
 
 **Change words.** Edit the text between the quotes and leave the rest of the line alone. Apostrophes are fine inside double quotes; write a double quote as `\"`.
 
 **Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. The ending too: `IMG_1234.JPG` is stopped (`KD-P02`), and the command below makes a good one of it. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
 `node -e "require('sharp')('in.jpg').rotate().resize(1600,1600,{fit:'inside',withoutEnlargement:true}).webp({quality:80}).toFile('public/images/kas-portrait.webp')"`
-Then change the address in `src/content/images.ts`. If the page file has `alt` text describing the old picture, update it. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
+Then change the address in `src/content/images.ts`, and `alt` beside it if it describes the old picture. Pictures on the older pages are shown as circles: check that what matters is in the middle. On the home page the photos are whole: the row above her Instagram button takes upright ones (640 by 800 pixels), and the large one at the top has two cuts, `wide` (1600 pixels) and `tall` (900, for phones), and the title covers its lower third, so keep the face above that. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
 
-**Add an event.** Copy a whole `{ ... },` entry in `src/constants/events.ts`. Give it the next `id`, a new `eventId`, and her title, date, time and description. Write the date the way the others are written, with the year. Leave `link: CALENDLY_URL` unless she gives another address. Events are shown in the order of the list, soonest first, and stay until someone removes them. If older entries have already happened, point that out and ask before removing them.
+**Add an event.** Copy a whole `{ ... },` entry in `src/content/events.ts` and fill in her title, date, time and description. Write the date as year-month-day, `"2027-01-03"`; the page shows "January 3rd, 2027". For more than one day, add `lastDay: "2027-01-05"`. The button goes to the Contact page; add `link` only if she gives another address. The page puts events in order by itself, soonest first, and moves an event to "Past events" the day after. Remove one only if she asks.
 
-**Change colours or the overall feel.** Follow `docs/theme.md`. Change values in `src/styles/theme.scss`, not in page files.
+**Change an email address, a number or an account.** Once, in `src/content/contact-details.ts`; every page follows. A comment there names what still waits for her answer: do not guess, ask.
 
-**Change the menu.** `src/content/menu.ts`. The footer shows the same entries. It has room for five. With a sixth, tablets cut the last one off, so also change `768px` to `1023px` in `src/components/Navigation/Navigation.module.css`, and `769px` to `1024px` in `Navigation.tsx` beside it (tablets then get the phone's menu button) and tell her. More than seven will not fit on small computers.
+**A way to reach her that has no address yet,** such as the phone, has `link: ""` in `contact-details.ts` and is shown nowhere. Write the real address there and it appears on every page that lists it.
+
+**Add or remove an account or a way to reach her.** The address goes into `src/content/contact-details.ts` under a short name. The pages then show it by that name: `contactChannels` in `contact.ts`, `linkCards` in `links.ts`, `socialCards` in `social.ts`. Ask her which pages. To remove one, take the name out of those lists and the entry out of `contact-details.ts`; `npm run typecheck` names a place you missed.
+
+**Change colours or the overall feel.** Follow `docs/theme.md`. Change values in the palettes, not in components or pages.
+
+**Change the menu.** `src/content/menu.ts`. `menuItems` is the menu, `footerItems` the end of every page, which also leads to what is not in the menu. The menu is short on purpose, like on her own site; up to five short entries fit. Phones show a button with two lines instead, which turn into an X.
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
-1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. Leave out `ctaHeading` and `ctaText` if she gave none. Head the paragraph "About <page name>". Pick `icon` names already used in the file.
-2. Copy `src/features/services/EnergyWorkPage.tsx` to a file named after the new page, and change the import, `const content = ...` and the function name to match. Then copy `src/app/services/energy-work/page.tsx` to `src/app/services/<new-name>/page.tsx` and change its two imports, the address and the names. The title and sentence in search results come from the words of step 1.
-3. Link to it, or nobody will find it: a card in `src/content/services-overview.ts` (`path`; if she gave no sentence for it, use the line under the title) and, if she wants, one in `src/content/home.ts` (`path`) or an entry in the menu. Put it last unless she says otherwise. Ask her which if she did not say.
+1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. `slug` becomes its address, `/services/<slug>`: small letters, numbers and dashes. Leave out `ctaHeading` and `ctaText` if she gave none, and `onServices` if she gave no sentence for that card: it then shows the line under the title. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file.
+2. Add the new name to `servicePages` at the end of that file. That makes the page. There is no page file to write.
+3. Link to it, or nobody will find it: add the name to `services` in `src/content/services-overview.ts`, or add an entry to `footerItems` or `menuItems` in `src/content/menu.ts`. Put it last unless she says otherwise. Ask her which if she did not say. `npm test` fails when nothing leads to it.
 4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
 5. Never invent services, credentials, health claims or prices.
 
+**Change or add a reading.** One block in `src/content/readings.ts` makes the card on the home page and the page `/readings/<slug>`. A new one needs its own product in her Squarespace shop first, because the button leads there, and a photo.
+
+**Remove a page.** You can take its cards and its menu entry away alone. Tell her that the page is then out of sight, but still there for anyone who has its address or finds it in a search. Removing it for good needs Kyle, because `check-site.mjs` has a list of the pages that must exist: offer to write that as an issue.
+
 ## Traps
 
-- `/services/moon-circles` (linked from Home) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
-- `src/features/home/EmailSignup.tsx` is switched off and not shown anywhere (issue #15). `public/images/2.png` and `3.png` are Holistic Kas logos no page uses; keep them.
-- Style files set the same properties at the same strength, so a rule added for one page can move things on another. Look at the pictures of all pages, not only yours.
-- `@media (max-width: var(--breakpoint-md))` never works. Write the number: `@media (max-width: 768px)`.
+- `/services/moon-circles` (no page leads to it at the moment) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
+- `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp` and `hk-bg-lg2.webp` are the originals of pictures in use or used before; keep them all.
+- `npm test` reads everything in `src/content/` and says in plain words what is wrong: an empty text, a link that is none, a made-up number, a date that does not exist, a service without a card.
+- All pages share the same parts, so a change to a card or a button shows everywhere. Look at the pictures of all pages, not only yours.
+- A colour written anywhere but in a palette fails `npm test`, also one written by its name, such as `white`. So does an icon name that PrimeIcons does not have. So does `var()` inside `@media (...)`, where it never works.
 - Every page needs its title, description and main heading in the built HTML, or `check-site.mjs` fails: search engines read that, not the finished page.
-- Anything that goes somewhere is a link: use `ButtonLink` from `src/components/ButtonLink.tsx`, never a button or a box with a click handler. The accessibility check finds a box that only a mouse can press.
+- Before you write code and not only words, read [`docs/code-style.md`](docs/code-style.md): guide and failing test first, a thin slice, the simplest thing. `npm run lint` stops a part that reaches into a layer above it, and `npm test` finds files and exports that nothing uses.
+- Before building a new part of a page, look in [`docs/components.md`](docs/components.md): the site's own parts, and the PrimeReact components that fit, each with the address of its documentation.
+- Anything that goes somewhere is a link: use `ButtonLink`, or a `Card` with `href`, from `src/components/`, never a button or a box with a click handler. The accessibility check finds a box that only a mouse can press.
 - Letter case matters in addresses: a link is `/events/moonCircles`, like its folder. Only the address in its `page.tsx` is in lower case, because the live site sends visitors on to that.

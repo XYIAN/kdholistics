@@ -1,9 +1,19 @@
-// Text for the service pages. Edit the words here; the layout lives in src/features/services/.
+// Text for the service pages. Edit the words here; the layout, one for all of them, is src/features/services/ServicePage.tsx.
+
+import { moonCircles } from "@/content/moon-circles";
+
 export interface ServiceContent {
+  /** The address of the page: "energy-work" is holistickas.com/services/energy-work. Small letters, numbers and dashes. */
+  slug: string;
+  /** The icon and the sentence on its cards. Without a sentence a card shows the line under the title. */
+  icon: string;
+  onServices?: string;
   title: string;
   tagline: string;
   aboutHeading: string;
   description: string;
+  /** Optional: a second paragraph. */
+  aboutExtra?: string;
   approachesHeading: string;
   /** `icon` is a PrimeIcons class, see node_modules/primeicons/primeicons.css for the names this version has */
   approaches: { title: string; description: string; icon: string }[];
@@ -12,9 +22,17 @@ export interface ServiceContent {
   ctaHeading?: string;
   ctaText?: string;
   ctaButton: string;
+  /** Optional: draws a moon beside the title. */
+  picture?: "moon";
 }
 
+/** The same on every service page. */
+export const benefitsHeading = "Benefits";
+
 export const energyWork: ServiceContent = {
+  slug: "energy-work",
+  icon: "pi pi-sun",
+  onServices: "Experience transformative Reiki and energy healing sessions",
   title: "Energy Work",
   tagline: "Restore balance and vitality through powerful energy healing practices",
   aboutHeading: "About Energy Work",
@@ -43,6 +61,9 @@ export const energyWork: ServiceContent = {
 };
 
 export const holisticHealing: ServiceContent = {
+  slug: "holistic-healing",
+  icon: "pi pi-heart-fill",
+  onServices: "Comprehensive wellness approaches for mind-body balance",
   title: "Holistic Healing",
   tagline: "Experience comprehensive wellness through natural healing practices",
   aboutHeading: "About Holistic Healing",
@@ -50,7 +71,7 @@ export const holisticHealing: ServiceContent = {
     "At Holistic Kas, we embrace a comprehensive approach to healing that addresses the physical, emotional, mental, and spiritual aspects of well-being. Our holistic healing services are designed to support your body's natural healing abilities while promoting balance and harmony in all areas of your life.",
   approachesHeading: "Our Approaches",
   approaches: [
-    { title: "Natural Remedies", description: "Using nature's healing power for optimal wellness", icon: "pi pi-leaf" },
+    { title: "Natural Remedies", description: "Using nature's healing power for optimal wellness", icon: "pi pi-sparkles" },
     { title: "Mind-Body Connection", description: "Integrating mental and physical well-being", icon: "pi pi-heart" },
     { title: "Energy Balance", description: "Harmonizing your body's energy systems", icon: "pi pi-sun" },
     { title: "Lifestyle Support", description: "Creating sustainable healthy habits", icon: "pi pi-compass" },
@@ -71,6 +92,9 @@ export const holisticHealing: ServiceContent = {
 };
 
 export const wellnessCoaching: ServiceContent = {
+  slug: "wellness-coaching",
+  icon: "pi pi-users",
+  onServices: "Personalized guidance for optimal health and well-being",
   title: "Wellness Coaching",
   tagline: "Achieve your wellness goals with personalized guidance and support",
   aboutHeading: "About Wellness Coaching",
@@ -97,3 +121,6 @@ export const wellnessCoaching: ServiceContent = {
     "Ready to transform your life? Schedule a consultation to begin your personalized wellness journey.",
   ctaButton: "Schedule a Consultation",
 };
+
+/** Every service page there is. A service that is not in this list has no page. */
+export const servicePages = [energyWork, holisticHealing, moonCircles, wellnessCoaching];

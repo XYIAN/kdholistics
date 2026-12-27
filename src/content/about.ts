@@ -1,35 +1,42 @@
-// Text for the About page. Layout lives in src/features/about/AboutPage.tsx.
+// Text for the About page, in Kas's own words. Layout lives in src/features/about/AboutPage.tsx.
+// *Stars* around a word make it slanted.
 
 export const aboutCopy = {
-  title: "About Kas",
-  tagline:
-    "Holistic Health Specialist | Doctor in Training | Empowering Authentic Self-Care",
+  title: "Heart of HolisticKas",
+  /** The name of the page in search results and on the browser's tab, and the sentence under it there. */
+  pageName: "About",
+  summary: "My mission is to empower others to embrace their authentic selves through holistic healing, education, and community.",
 };
 
-/** The four cards. `icon` is a PrimeIcons class; `color` is the circle behind it. */
-export const aboutSections = [
+/** The photo beside the words. `alt` says what is in it, for people who cannot see it. */
+export const aboutPhoto = {
+  src: "/images/kas-hills.webp",
+  alt: "Kas smiling over her shoulder, with long blond hair and a patterned red and blue wrap, in front of dry hills in the sun",
+};
+
+export const aboutParts = [
   {
-    title: "My Journey",
-    content: "My name is Kas, and I am a holistic health specialist currently in medical school. I specialize in naturopathy, Reiki, and CST.",
-    icon: "pi pi-heart",
-    color: "var(--color-primary-main)",
+    heading: "Who I Am",
+    text: [
+      "I’m Kasaundra, a Doctor of Naturopathic Medicine in training, holistic practitioner, and intuitive guide devoted to empowering authentic self-care.",
+      "My work bridges modern medical education with ancient healing wisdom, blending science, energetics, and self-reflection. I’m certified in Craniosacral Therapy (CST) and Reiki, and I’m a trained numerologist, having completed multiple courses in numerology and cyclical timing.",
+      "At the heart of everything I do is the belief that healing happens when we understand ourselves — our patterns, our cycles, and our inner wisdom — and learn how to work *with* them rather than against them.",
+      "HolisticKas is where curiosity meets intention, and where self-care becomes a conscious, empowering practice.",
+    ],
   },
   {
-    title: "My Mission",
-    content: "My mission is to empower others to embrace their authentic selves through holistic healing, education, and community.",
-    icon: "pi pi-compass",
-    color: "var(--color-primary-dark)",
-  },
-  {
-    title: "Holistic Kas",
-    content: "I created Holistic Kas as a safe and supportive space where individuals can grow spiritually and personally. With a passion for both modern medicine and ancient healing practices, I integrate my knowledge to guide you on a journey of wellness and self-discovery.",
-    icon: "pi pi-globe",
-    color: "var(--color-primary-text)",
-  },
-  {
-    title: "Join Me",
-    content: "Join me as we explore the transformative power of holistic health and learn to embrace the natural flow of life, healing, and spiritual growth.",
-    icon: "pi pi-users",
-    color: "var(--color-primary-text-dark)",
+    heading: "My Mission",
+    text: [
+      "My mission is to empower others to embrace their authentic selves through holistic healing, education, and community.",
+      "I created HolisticKas as a safe and supportive space for personal and spiritual growth — a place where self-discovery is encouraged, intuition is honored, and healing is approached with compassion rather than pressure.",
+      "With a passion for both modern medicine and ancient healing practices, I integrate evidence-based knowledge with intuitive tools like numerology and energy work to help others better understand their inner landscape, navigate life’s cycles, and cultivate sustainable wellness.",
+      "This work is an invitation to reconnect with yourself — and to plan, heal, and live in alignment with who you truly are.",
+    ],
   },
 ];
+
+/** The darker band at the end. Where the button under it goes is in contact-details.ts: `waysToReach`. */
+export const aboutContact = {
+  heading: "Contact us",
+  text: ["Interested in working together?", "We can’t wait to hear from you!"],
+};

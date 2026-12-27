@@ -14,7 +14,11 @@ fs.mkdirSync(shotDir, { recursive: true });
 const site = await serve(outDir);
 const browser = await chromium.launch();
 const contexts = {};
-for (const [name, viewport] of Object.entries(VIEWPORTS)) contexts[name] = await browser.newContext({ viewport, reducedMotion: "reduce" });
+for (const [name, viewport] of Object.entries(VIEWPORTS)) {
+  contexts[name] = await browser.newContext({ viewport, reducedMotion: "reduce" });
+  // The booking calendar is another company's page. It changes by itself, which would look like a change to the site.
+  await contexts[name].route(/^https:\/\/([\w-]+\.)*calendly\.com\//, (request) => request.abort());
+}
 
 const jobs = findRoutes(outDir).flatMap((route) => Object.keys(VIEWPORTS).map((view) => ({ route, view })));
 await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), async ({ route, view }) => {

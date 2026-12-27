@@ -18,9 +18,9 @@ Live: <https://holistickas.com>
 | | |
 |---|---|
 | Framework | Next.js 16 (App Router), built as a static export (`output: "export"`) |
-| UI | React 19, PrimeReact 10, PrimeFlex, PrimeIcons |
-| Styling | SCSS partials in `src/styles`, CSS modules for the navigation and home page |
-| Animation | Framer Motion |
+| UI | React 19, PrimeReact 10, PrimeIcons 7 |
+| Styling | SCSS in `src/styles`: base, a light and a dark theme, components |
+| Animation | CSS, tied to scrolling by the browser |
 | Booking | Calendly embed on `/contact` |
 | Hosting | Netlify, deployed from `main` |
 | Tooling | TypeScript 6, ESLint 10 (flat config), GitHub Actions, Dependabot |
@@ -47,23 +47,26 @@ Then open <http://localhost:3000>.
 | `npm run build` | Static export to `out/` |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generates Next types, then `tsc --noEmit` |
+| `npm test` | Slips in `src/content`, the contrast of every theme, and tests of the checks |
+| `node scripts/check-site.mjs` | After a build: dead links, pictures, page titles and page weight |
 
 No environment variables are needed.
 
 ## Routes
 
-`/`, `/about`, `/services`, `/services/moon-circles`, `/services/mooncircles`, `/services/energy-work`, `/services/holistic-healing`, `/services/wellness-coaching`, `/events`, `/events/moonCircles`, `/credentials`, `/links`, `/social`, `/contact`.
+`/`, `/about`, `/readings/essentials`, `/readings/soul-path`, `/readings/karmic-patterns`, `/services`, `/services/moon-circles`, `/services/mooncircles`, `/services/energy-work`, `/services/holistic-healing`, `/services/wellness-coaching`, `/events`, `/events/moonCircles`, `/credentials`, `/links`, `/social`, `/contact`.
 
 ## Project layout
 
 ```text
-src/app          one short file per page: its title for search engines, and which view it shows
+src/app          one short file per page: its title for search engines, and which view it shows;
+                 services/[slug] makes a page for every service in src/content/services.ts
 src/features     the views themselves, and their parts
 src/components   header, footer and shared components
-src/content      the words, menu and list of pictures
-src/constants    events and social link data
-src/styles       SCSS partials and the theme tokens
-public           images and vectors
+src/content      words, services, events, menu, addresses, list of pictures: all that changes often
+src/styles       base (sizes), themes (colours) and components (layout)
+src/themes.ts    the themes a visitor can pick
+public           images
 ```
 
 ## Deployment
@@ -75,7 +78,9 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and
 ## Changing the site
 
 - For the owner: [`docs/for-kas.md`](docs/for-kas.md)
-- For AI assistants: [`AGENTS.md`](AGENTS.md)
+- Which component to use, with links to PrimeReact: [`docs/components.md`](docs/components.md)
+- How the code is written: [`docs/code-style.md`](docs/code-style.md)
+- For AI assistants: [`AGENTS.md`](AGENTS.md), and skills for Claude Code in [`.claude/skills`](.claude/skills)
 - Colours, type and pictures: [`docs/theme.md`](docs/theme.md)
 - How ideas and work are planned: [`docs/planning.md`](docs/planning.md)
 - How changes are proposed, checked and approved: [`docs/collaboration.md`](docs/collaboration.md)
@@ -83,18 +88,6 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and
 ## Security
 
 How to report a problem: [`SECURITY.md`](SECURITY.md). What must never go into this public repository, and what guards it: [`docs/security.md`](docs/security.md).
-
-## Known gaps
-
-- The newsletter signup component exists but is switched off; it has no backend yet ([#15](https://github.com/XYIAN/kdholistics/issues/15)).
-
-## Connect with Holistic Kas
-
-- **Instagram**: [@holistickas](https://instagram.com/holistickas)
-- **Facebook**: [Holistic Kas](https://facebook.com/holistickas)
-- **YouTube**: [@holistickas](https://youtube.com/@holistickas)
-- **Etsy Shop**: [Holistic Kas](https://etsy.com/shop/holistickas)
-- **Email**: contact@holistickas.com
 
 ## License
 
