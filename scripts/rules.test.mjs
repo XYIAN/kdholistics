@@ -10,7 +10,7 @@ const codes = (...files) => findReasons(files).map(({ code }) => code);
 const key = "ghp_" + "a".repeat(36);
 
 test("a normal change passes", () => {
-  assert.deepEqual(codes(file("src/content/home.ts", 'title: "Fetch some calm (from the script of life)",'), file("src/content/links.ts", 'link: "https://instagram.com/holistickas",'), file("src/content/images.ts", 'logo: "/images/logo.webp", // src: "/images/a.webp"'), file("src/styles/a.scss", "background: url(/images/a.webp);"), file("src/app/page.tsx", 'import { Button } from "primereact/button";')), []);
+  assert.deepEqual(codes(file("src/content/home.ts", 'title: "Fetch some calm (from the script of life)",'), file("src/content/links.ts", 'link: "https://instagram.com/holistickas",'), file("src/content/images.ts", 'logo: "/images/logo.webp", // src: "/images/a.webp"'), file("src/styles/a.scss", "background: url(/images/a.webp);"), file("src/app/page.tsx", 'import { Button } from "primereact/button";'), file("src/app/page.tsx", 'import type { Metadata } from "next";'), file("src/content/about.ts", 'text: "Away from \'home\', and from \\"here\\"",')), []);
 });
 
 test("no file waits for a person: packages, checks, settings and guides pass like any other", () => {
@@ -36,7 +36,7 @@ test("each rule stops its own kind of line, everywhere in what visitors get", ()
 });
 
 test("other spellings of the same are caught too", () => {
-  for (const line of ['import Script from "next/script";', '<iframe src="https://x.example">', 'await fetch("https://x.example")', "@import '//x.example/a.css';", "background: url(https://x.example/a.png);", '<img src="https://x.example/pixel.gif">', '<Image src={"https://x.example/a.png"} />', 'document.createElement("script")', 'document.createElement("iframe")', '<object data="https://x.example">', "// @ts-ignore"])
+  for (const line of ['import Script from "next/script";', '<iframe src="https://x.example">', 'await fetch("https://x.example")', "@import '//x.example/a.css';", "background: url(https://x.example/a.png);", '<img src="https://x.example/pixel.gif">', '<Image src={"https://x.example/a.png"} />', 'document.createElement("script")', 'document.createElement("iframe")', '<object data="https://x.example">', "// @ts-ignore", 'import "lodash/fp";', '} from "lodash";', 'export { x } from "lodash";'])
     assert.equal(codes(file("src/app/page.tsx", line)).length > 0, true, line);
 });
 

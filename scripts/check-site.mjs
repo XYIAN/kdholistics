@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import sharp from "sharp"; // comes with Next
-import { PLACE_IN_PICTURE } from "./protected-paths.mjs";
+import { PLACE_IN_PICTURE } from "./rules.mjs";
 import { siteName } from "../src/content/every-page.ts";
 
 const root = process.cwd();
@@ -88,7 +88,7 @@ const saysWhere = async (file) => {
   return Boolean(exif && ["88250004", "25880400"].some((mark) => exif.includes(Buffer.from(mark, "hex")))) || Boolean(xmp?.includes("GPSLatitude"));
 };
 for (const f of walk(path.join(root, "public")).filter((f) => /\.(png|jpe?g|webp|avif|tiff?)$/i.test(f)))
-  if (await saysWhere(f)) problems.push({ kind: "place-in-picture", key: "/" + rel(f).replace(/^public\//, ""), msg: `${rel(f)} says where it was taken (${PLACE_IN_PICTURE}: https://github.com/XYIAN/kdholistics/blob/main/docs/rules.md#${PLACE_IN_PICTURE.toLowerCase()})` });
+  if (await saysWhere(f)) problems.push({ kind: "place-in-picture", key: "/" + rel(f).replace(/^public\//, ""), msg: `${rel(f)} says where it was taken (${PLACE_IN_PICTURE}: https://github.com/XYIAN/kdholistics/blob/development/docs/rules.md#${PLACE_IN_PICTURE.toLowerCase()})` });
 for (const route of known.requiredPages)
   if (!exists(route)) problems.push({ kind: "missing-page", key: route, msg: `page ${route} is not in the build` });
 
