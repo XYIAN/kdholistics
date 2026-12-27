@@ -120,7 +120,7 @@ More in [`docs/security.md`](docs/security.md).
 | Styles of cards, buttons, the top of a page and so on | `src/styles/components/`, shared by all pages |
 | Moon Circle event page (`/events/moonCircles`) | `src/content/moon-circle-event.ts` |
 
-To find a sentence, search the repository for a few of its words. Prices are in `src/content/readings.ts` and nowhere else. People pay in her Squarespace shop, so a price that changes here has to change there too: say so.
+To find a sentence, search the repository for a few of its words. Prices are in `src/content/readings.ts` and nowhere else. People pay at the address in `shop`, today her Squarespace shop, so a price that changes here has to change there too: say so.
 
 ## Recipes
 
@@ -153,7 +153,13 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 4. Add its address to `requiredPages` in `scripts/known-issues.json`, so that it cannot disappear unnoticed.
 5. Never invent services, credentials, health claims or prices.
 
-**Change or add a reading.** One block in `src/content/readings.ts` makes the card on the home page and the page `/readings/<slug>`. A new one needs its own product in her Squarespace shop first, because the button leads there, and a photo. Any shape works; it is shown square. To stop offering one, take out its block, and its address in `requiredPages` in `scripts/known-issues.json`. A new one gets its address there.
+**Change or add a reading.** One block in `src/content/readings.ts` makes the card on the home page and the page `/readings/<slug>`. A new one needs a place where people pay for it first (see below), because the button leads there, and a photo. Any shape works; it is shown square. To stop offering one, take out its block, and its address in `requiredPages` in `scripts/known-issues.json`. A new one gets its address there.
+
+**Change where people pay for a reading.** `shop` in its block in `src/content/readings.ts` is the whole address where the button leads: a product in her Squarespace shop (`https://holistic-kas.squarespace.com/services-store/p/...`), a Stripe payment link (`https://buy.stripe.com/...`) or a Square payment link (`https://square.link/u/...`). Change that one line; the other readings stay as they are. Before you do:
+- She makes the link in her own account. You need the link and nothing else: never a key, a password or access to her account, and never Stripe's or Square's script or button inside a page ([KD-R01](docs/rules.md#kd-r01)).
+- Ask her how buyers give their birth name and birthday. Her Squarespace shop has a form for that, Stripe and Square have not, and it cannot be on this site ([KD-R05](docs/rules.md#kd-r05)). If there is no other way, advise her to leave the reading at Squarespace. The last sentence of `delivery` in the same file speaks of that form.
+- The price there and here must be the same. You cannot see hers: ask her to look, and to open the link once herself.
+`npm test` stops a link for trying out, an address that is no place to pay, and two readings with the same one.
 
 **Remove a page.** You can take its cards and its menu entry away alone. Tell her that the page is then out of sight, but still there for anyone who has its address or finds it in a search. To remove it for good, only when she says exactly that: also take away its page or its block, and its address in `requiredPages` in `scripts/known-issues.json`. Links to it from outside then lead to "Page Not Found": tell her.
 

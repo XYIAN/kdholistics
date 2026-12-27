@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { allContent } from "./lib/content.mjs";
+import { samePlace, wrongWithPayLink } from "./lib/pay.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const content = await allContent();
@@ -95,8 +96,8 @@ test("every reading has a price, a photo with words for it, and a place where it
   const slugs = readings.map(({ slug }) => slug);
   none([
     ...readings.filter(({ price }) => !/^\$\d{1,4}(\.\d\d)?$/.test(price)).map(({ title, price }) => `src/content/readings.ts: "${title}" has the price "${price}". Write it like "$44.40".`),
-    ...readings.filter(({ shop }) => !/^https:\/\/[\w.-]+\/./.test(shop)).map(({ title }) => `src/content/readings.ts: "${title}" needs the address of its page in the shop, starting with "https://".`),
-    ...readings.filter(({ shop }, i) => readings.findIndex((other) => other.shop === shop) !== i).map(({ title }) => `src/content/readings.ts: "${title}" leads to the shop page of another reading. People would buy the wrong one.`),
+    ...readings.filter(({ shop }) => wrongWithPayLink(shop)).map(({ title, shop }) => `src/content/readings.ts: "${title}": ${wrongWithPayLink(shop)}`),
+    ...readings.filter(({ shop }, i) => readings.findIndex((other) => samePlace(other.shop, shop)) !== i).map(({ title }) => `src/content/readings.ts: "${title}" leads to the shop page of another reading. People would buy the wrong one.`),
     ...readings.filter(({ photo }) => !existsSync(`${root}public${photo.src}`) || !photo.alt).map(({ title }) => `src/content/readings.ts: "${title}" needs a photo from public/images/, and "alt" words that say what is in it.`),
     ...readings.filter(({ includes }) => !includes.length).map(({ title }) => `src/content/readings.ts: "${title}" does not say what it includes.`),
     ...slugs.filter((slug, i) => slugs.indexOf(slug) !== i || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)).map((slug) => `src/content/readings.ts: the slug "${slug}" must be small letters, numbers and dashes, and not be used twice.`),
