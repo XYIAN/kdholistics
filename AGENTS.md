@@ -101,6 +101,7 @@ More in [`docs/security.md`](docs/security.md).
 | Get in Touch page (`/social`): words, which links | `src/content/social.ts` |
 | Links page: words, which links | `src/content/links.ts` |
 | Events, and the words around them | `src/content/events.ts` |
+| The quote of the day, behind the butterfly | `src/content/quotes.ts` |
 | Menu, on computers and phones | `src/content/menu.ts` |
 | The name of the site, the words on buttons every page has, the "not found" page | `src/content/every-page.ts` |
 | Which pictures are used, and what they show for people who cannot see them | `src/content/images.ts` |
@@ -123,6 +124,8 @@ Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `ad
 Then change the address in `src/content/images.ts`, and `alt` beside it if it describes the old picture. Pictures on the older pages are shown as circles: check that what matters is in the middle. On the home page the photos are whole: the row above her Instagram button takes upright ones (640 by 800 pixels), and the large one at the top has two cuts, `wide` (1600 pixels) and `tall` (900, for phones), and the title covers its lower third, so keep the face above that. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
 
 **Add an event.** Copy a whole `{ ... },` entry in `src/content/events.ts` and fill in her title, date, time and description. Write the date as year-month-day, `"2027-01-03"`; the page shows "January 3rd, 2027". For more than one day, add `lastDay: "2027-01-05"`. The button goes to the Contact page; add `link` only if she gives another address. The page puts events in order by itself, soonest first, and moves an event to "Past events" the day after. Remove one only if she asks.
+
+**Put her own quotes in.** `src/content/quotes.ts`. The quotes there are old, well-known ones, only until hers come ([#121](https://github.com/XYIAN/kdholistics/issues/121)). Hers need only `text` and `by: "Kas"`; ten are enough to start, and then the old ones go, unless she wants to keep some. Words by someone else must be old enough to be free, and you have to have read them at the source: write the book in `from` and the address in `checked`. Never from memory: many well-known quotes were never said by the one they are given to. If she does not know what to do next, this is a good thing to suggest, once.
 
 **Change an email address, a number or an account.** Once, in `src/content/contact-details.ts`; every page follows. A comment there names what still waits for her answer: do not guess, ask.
 

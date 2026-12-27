@@ -110,7 +110,7 @@ test("what moves by itself stays behind, takes no clicks, and moves nothing else
   for (const line of ["position: fixed", "z-index: -1", "pointer-events: none"]) assert.ok(rule.includes(line), `.ambient needs "${line}"`);
   const endless = [...css.matchAll(/([^{}]+){[^{}]*animation:[^;]*infinite/g)].map(([, selector]) => selector.trim());
   assert.ok(endless.length > 0, "nothing moves");
-  for (const selector of endless) assert.match(selector, /^\.ambient\b/, `${selector} never stops moving`);
+  for (const selector of endless) assert.match(selector, /^\.(ambient|butterfly)\b/, `${selector} never stops moving`);
   for (const [, name, steps] of css.matchAll(/@keyframes ([\w-]+)\s*{((?:[^{}]*{[^{}]*})*)/g))
     for (const [, property] of steps.matchAll(/([\w-]+):/g)) assert.equal(property, "transform", `@keyframes ${name} changes ${property}`);
 });

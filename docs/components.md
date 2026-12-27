@@ -14,6 +14,7 @@ In `src/components/`, already in the colors of every theme and usable with a key
 | Something that goes somewhere | `ButtonLink` (`quiet` for the less important one), or `SiteLink` for a link in a line of text. Both mark a link to another website by themselves, and say that it opens in a new tab. |
 | The same, each with a sentence | `ChannelCards` |
 | A list with check marks | `CheckList` |
+| Something that opens on top of the page | the browser's own `<dialog>`, as in `QuoteOfTheDay`: it keeps the focus inside, closes with Escape, and is nothing more to load |
 
 Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of button on one page look like a mistake.
 
@@ -37,7 +38,7 @@ The site uses **version 10.9.9**. Its documentation is at <https://v10.primereac
 | One picture that opens larger | `image` | <https://v10.primereact.org/image/> |
 | Quotes or offers in a row that moves by hand | `carousel` | <https://v10.primereact.org/carousel/> |
 | A story in steps, such as "My Journey" | `timeline` | <https://v10.primereact.org/timeline/> |
-| A short question or note on top of the page | `dialog` | <https://v10.primereact.org/dialog/> |
+| A question on top of the page that needs more than the browser's own `<dialog>` does | `dialog` | <https://v10.primereact.org/dialog/> |
 | "Full", "New" or "Online" beside a title | `tag` | <https://v10.primereact.org/tag/> |
 | A place held free while something loads | `skeleton` | <https://v10.primereact.org/skeleton/> |
 

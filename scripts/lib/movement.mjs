@@ -1,4 +1,6 @@
 // Part of check-a11y.mjs: what moves can be stilled, is behind everything, and pushes nothing around.
+import { controls } from "../../src/content/every-page.ts";
+
 const PAGES = ["/", "/about/"];
 
 /** The names of the animations that are running. Those tied to scrolling do not run by themselves. */
@@ -40,7 +42,7 @@ export async function checkMovement(browser, url) {
         return steps.some((x) => steps.some((y) => document.elementFromPoint(x * innerWidth, y * innerHeight)?.closest(".ambient")));
       });
       expect(!hit, "the light behind the page takes clicks");
-      await page.locator(".site-footer button").click();
+      await page.getByRole("button", { name: controls.stopMotion }).click();
       expect((await page.evaluate(() => document.getAnimations().length)) === 0, "something moves after the button in the footer was pressed");
       await page.context().close();
     }
