@@ -4,41 +4,19 @@ export const title = "Credentials & Training";
 export const tagline = "A journey of continuous learning and growth";
 export const picture = { src: "/images/kas-portrait.webp", alt: "Kas smiling, in a dark red top" };
 
+/**
+ * Kas's own list, by her word on 2026-12-26 (issue #52): these five and nothing else, and no memberships.
+ * Do not add, reword or round up a line without her saying so. `npm test` stops it.
+ */
 export const cards = [
   {
-    title: "Certifications",
+    title: "My Training",
     items: [
-      "Certified Reiki Master Teacher",
-      "Sound Healing Practitioner",
-      "Crystal Healing Certification",
-      "Meditation Guide Certification",
-    ],
-  },
-  {
-    title: "Specialized Training",
-    items: [
-      "Advanced Energy Work",
-      "Chakra Balancing",
-      "Lunar Cycle Ceremonies",
-      "Sacred Space Creation",
-    ],
-  },
-  {
-    title: "Continuing Education",
-    items: [
-      "Advanced Meditation Techniques",
-      "Holistic Wellness Studies",
-      "Energy Medicine",
-      "Spiritual Psychology",
-    ],
-  },
-  {
-    title: "Professional Memberships",
-    items: [
-      "International Association of Reiki Professionals",
-      "Holistic Chamber of Commerce",
-      "Sound Healing Network",
-      "Crystal Healing Federation",
+      "Reiki Level I & II Practitioner",
+      "Level 1 Craniosacral Therapy",
+      "Master Herbalist",
+      "B.S. Integrative Health (ASU)",
+      "ND student at Bastyr",
     ],
   },
 ];
