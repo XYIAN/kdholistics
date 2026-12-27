@@ -25,7 +25,7 @@ test("the guide names the version that is installed", () => {
 });
 
 test("the guide lists exactly the PrimeReact components the site uses", () => {
-  const used = globSync("src/**/*.{ts,tsx}", { cwd: root }).flatMap((f) => [...readFileSync(root + f, "utf8").matchAll(/from "primereact\/([a-z]+)"/g)].map((m) => m[1]));
+  const used = globSync("src/**/*.{ts,tsx}", { cwd: root }).flatMap((f) => [...readFileSync(root + f, "utf8").matchAll(/(?:from |import\()"primereact\/([a-z]+)"/g)].map((m) => m[1]));
   assert.deepEqual([...new Set(used)].sort(), listed(inUse).map(([, name]) => name).sort());
 });
 

@@ -92,6 +92,7 @@ Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of
 | `rows` | ![A list with one line for each link](pictures/links-rows.webp) | `LinkRows` |
 | `icons` | ![Round buttons in a row, with a word under each](pictures/links-icons.webp) | `LinkIcons` |
 | `featured` | ![One large link beside a picture](pictures/links-featured.webp) | `LinkFeature` |
+| `folded` | ![A heading that folds open, with a list of links under it](pictures/links-folded.webp) | `LinkFold`, with PrimeReact's Accordion |
 
 **Example:**
 
@@ -144,6 +145,20 @@ Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of
 ```
 
 **Kas can change:** the words, the sentence and the picture.
+
+### `LinkFold`
+
+**For:** links that only some people look for: one sees the heading, and the links open under it. The only look made with PrimeReact. A page loads the Accordion only if it has such a group.
+
+**Options:** `heading`; `text`, a sentence above the links; `links`, as for `LinkRows`.
+
+**Example:**
+
+```tsx
+<LinkFold heading="Books I like" links={[{ label: "My events", link: "/events" }]} />
+```
+
+**Kas can change:** the heading, the sentence, and the links with their order and icons.
 
 ### `CheckList`
 
@@ -323,7 +338,7 @@ The site uses **version 10.9.9**. Its documentation is at <https://v10.primereac
 
 | Component | Where | Documentation |
 |---|---|---|
-| `accordion` | journaling topics on the Moon Circle event page | <https://v10.primereact.org/accordion/> |
+| `accordion` | journaling topics on the Moon Circle event page, and groups of links with the look `folded` | <https://v10.primereact.org/accordion/> |
 
 ### Good choices for what may come
 

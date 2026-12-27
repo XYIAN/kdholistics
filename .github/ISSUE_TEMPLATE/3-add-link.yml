@@ -37,6 +37,7 @@ body:
         - "A short list, one line for each link (rows)"
         - "Round buttons in a row (icons)"
         - "One large link with a picture (featured)"
+        - "Only the heading, the links open under it (folded)"
   - type: textarea
     id: more
     attributes:

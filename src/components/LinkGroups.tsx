@@ -1,5 +1,6 @@
 import Card, { Cards } from "@/components/Card";
 import LinkFeature from "@/components/LinkFeature";
+import LinkFold from "@/components/LinkFold";
 import LinkIcons from "@/components/LinkIcons";
 import LinkRows from "@/components/LinkRows";
 import Section from "@/components/Section";
@@ -15,19 +16,25 @@ const LinkCards = ({ links }: { links: ShownLink[] }) => (
   </Cards>
 );
 
-const looks: Record<LinkLook, React.ComponentType<{ links: ShownLink[] }>> = { cards: LinkCards, rows: LinkRows, icons: LinkIcons, featured: LinkFeature };
+const looks: Record<Exclude<LinkLook, "folded">, React.ComponentType<{ links: ShownLink[] }>> = { cards: LinkCards, rows: LinkRows, icons: LinkIcons, featured: LinkFeature };
 
 /** Links in groups, each with a look of its own. A group without a link is left out. */
 export default function LinkGroups({ groups }: { groups: LinkGroup[] }) {
   return groups.map(({ heading, look, text, band, links }) => {
-    const Look = looks[look];
     const shown = withAddress(links, channels);
-    return (
-      shown.length > 0 && (
-        <Section key={heading} heading={heading} text={text} band={band}>
-          <Look links={shown} />
+    if (!shown.length) return null;
+    // Here the heading is what opens the group.
+    if (look === "folded")
+      return (
+        <Section key={heading} band={band}>
+          <LinkFold heading={heading} text={text} links={shown} />
         </Section>
-      )
+      );
+    const Look = looks[look];
+    return (
+      <Section key={heading} heading={heading} text={text} band={band}>
+        <Look links={shown} />
+      </Section>
     );
   });
 }

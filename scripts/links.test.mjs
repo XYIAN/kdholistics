@@ -20,17 +20,17 @@ test("her groups on the Links page are right", () => {
   assert.deepEqual(wrongWithGroups(linkGroups, known), []);
 });
 
-test("without a link of hers nothing is on the page, and a group without one is not there either", () => {
-  assert.equal(draw("LinkGroups", { groups: [] }), "");
-  assert.equal(draw("LinkGroups", { groups: [group("rows")] }), "");
-  assert.equal(draw("LinkGroups", { groups: [group("rows", { channel: "phone" })] }), channels.phone.link ? undefined : "", "an account whose address is not known yet");
+test("without a link of hers nothing is on the page, and a group without one is not there either", async () => {
+  assert.equal(await draw("LinkGroups", { groups: [] }), "");
+  assert.equal(await draw("LinkGroups", { groups: [group("rows")] }), "");
+  assert.equal(await draw("LinkGroups", { groups: [group("rows", { channel: "phone" })] }), channels.phone.link ? undefined : "", "an account whose address is not known yet");
 });
 
-test("every look shows the heading, and each link with its words, in her order", () => {
+test("every look shows the heading, and each link with its words, in her order", async () => {
   assert.ok(Object.keys(linkLooks).length >= 4);
   for (const look of Object.keys(linkLooks)) {
-    const html = draw("LinkGroups", { groups: [group(look, { ...song, icon: "pi pi-headphones", picture }, { ...shop, icon: "pi pi-shopping-bag", picture }, { label: "My events", link: "/events", icon: "pi pi-calendar", picture })] });
-    assert.match(html, /<h2[^>]*>(<[^>]+>)*Listen/, look);
+    const html = await draw("LinkGroups", { groups: [group(look, { ...song, icon: "pi pi-headphones", picture }, { ...shop, icon: "pi pi-shopping-bag", picture }, { label: "My events", link: "/events", icon: "pi pi-calendar", picture })] });
+    assert.match(html, /<(h2|\w+ [^>]*role="heading" aria-level="2")[^>]*>(<[^>]+>)*Listen/, `${look}: a heading, also for a screen reader`);
     const places = [song, shop, { link: "/events" }].map(({ link }) => html.indexOf(`href="${link}"`));
     assert.ok(places.every((place) => place > 0) && places.toSorted((a, b) => a - b).join() === places.join(), `${look}: ${places}`);
     for (const words of ["A song", "A shop", "My events"]) assert.ok(html.includes(words), `${look}: ${words}`);
@@ -39,13 +39,21 @@ test("every look shows the heading, and each link with its words, in her order",
   }
 });
 
-test("an account is written by its name, and its address comes from contact-details.ts", () => {
-  const html = draw("LinkGroups", { groups: [group("rows", { channel: "spotify" })] });
+test("folded: only the heading is seen at first, and it can be opened; the links are in the page all the same", async () => {
+  const html = await draw("LinkGroups", { groups: [{ ...group("folded", song), text: "What I play in a session" }, { ...group("folded", shop), heading: "Shop" }] });
+  assert.equal(html.match(/aria-expanded="false"/g)?.length, 2);
+  assert.ok(html.includes("What I play in a session") && html.includes(song.link) && html.includes(shop.link));
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id);
+  assert.equal(new Set(ids).size, ids.length, `every id once: ${ids}`);
+});
+
+test("an account is written by its name, and its address comes from contact-details.ts", async () => {
+  const html = await draw("LinkGroups", { groups: [group("rows", { channel: "spotify" })] });
   assert.ok(html.includes(channels.spotify.link) && html.includes(channels.spotify.name));
 });
 
-test("a sentence and a darker band belong to the group", () => {
-  const html = draw("LinkGroups", { groups: [{ ...group("rows", song), text: "What I play in a session", band: true }, { ...group("icons", { ...shop, icon: "pi pi-heart" }), heading: "Shop" }] });
+test("a sentence and a darker band belong to the group", async () => {
+  const html = await draw("LinkGroups", { groups: [{ ...group("rows", song), text: "What I play in a session", band: true }, { ...group("icons", { ...shop, icon: "pi pi-heart" }), heading: "Shop" }] });
   assert.ok(html.includes("What I play in a session"));
   assert.equal(html.match(/class="section band"/g).length, 1);
   assert.ok(html.indexOf("Listen") < html.indexOf("Shop"));
@@ -71,7 +79,7 @@ test("what is wrong is said in plain words, with the group and the link", () => 
   says([group("rows", song, { ...song, label: "Again" })], /"Again".*already/);
   says([group("rows", song), { ...group("rows", { ...song, label: "Again", link: "https://music.example/song/" }), heading: "More" }], /"Again".*already.*"Listen"/);
   says([group("rows", { channel: "instagram" })], /"instagram".*already.*linkCards/);
-  says([group("sparkles", song)], /"sparkles".*cards, rows, icons, featured/);
+  says([group("sparkles", song)], /"sparkles".*cards, rows, icons, featured, folded/);
   says([group("rows", { channel: "myspace" })], /"myspace".*contact-details\.ts/);
   says([group("icons", song)], /"A song".*needs an `icon`/);
   says([group("featured", song)], /"A song".*needs a `picture`/);
