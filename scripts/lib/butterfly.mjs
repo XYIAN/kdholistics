@@ -67,6 +67,17 @@ export async function checkButterfly(browser, url, routes) {
       expect(!(await dialog.isVisible()), "Escape does not close the quote");
       expect(await button.evaluate((e) => e === document.activeElement), `closing the quote does not give the focus back to ${name}`);
     }
+    // A browser says late that the quote is closed, on a slow phone a tenth of a second later. Whoever has gone on by then stays where they are.
+    const pulledBack = await page.evaluate(async () => {
+      const [quote, next] = [document.querySelector("dialog.quote"), document.querySelector(".site-footer a")];
+      document.querySelector(".butterfly").click();
+      const told = new Promise((done) => quote.addEventListener("close", () => setTimeout(done, 50), { once: true }));
+      quote.close();
+      next.focus();
+      await told;
+      return document.activeElement !== next;
+    });
+    expect(!pulledBack, "closing the quote takes the focus away from where the visitor has gone since");
     await page.locator(".butterfly").click();
     await dialog.getByRole("button", { name: quotesCopy.close }).click();
     expect(!(await dialog.isVisible()), "the X does not close the quote");
