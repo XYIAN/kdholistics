@@ -67,7 +67,7 @@ test("removing a risky line is fine, and a change too large to read is not", () 
   assert.deepEqual(codes({ filename: "package-lock.json", status: "modified", changes: 9000 }), [], "npm writes it, and it is always long");
 });
 
-test("a release is what goes from development to production in this repository, and nothing else", () => {
+test("a release is what goes between development and production in this repository, and nothing else", () => {
   const repo = { full_name: "a/b", default_branch: "development" };
   const pull = (head, base, from = repo) => ({ head: { ref: head, repo: from }, base: { ref: base, repo } });
   assert.equal(isRelease(pull("development", "production")), true);
@@ -75,6 +75,8 @@ test("a release is what goes from development to production in this repository, 
   assert.equal(isRelease(pull("development", "feat/x")), false);
   assert.equal(isRelease(pull("development", "production", { full_name: "stranger/b" })), false);
   assert.equal(isRelease(pull("development", "production", null)), false);
+  assert.equal(isRelease(pull("production", "development")), true, "the way back, after an undo on the website");
+  assert.equal(isRelease(pull("production", "development", { full_name: "stranger/b" })), false);
 });
 
 test("every rule has a code and a section in docs/rules.md, and the other way round", () => {
