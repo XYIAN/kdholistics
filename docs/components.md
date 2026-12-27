@@ -8,7 +8,7 @@ In `src/components/`, already in the colors of every theme and usable with a key
 
 | To show | Use |
 |---|---|
-| The top of a page: title, line under it, round picture or moon | `PageTop` |
+| The top of a page: title, line under it, photo, round logo or moon | `PageTop` |
 | One part of a page, with a heading | `Section` (`band` for another background, `sideBySide`, `centred` for a few words in the middle) |
 | Entries side by side, each with a sentence, maybe a link | `Cards` with `Card` |
 | Something that goes somewhere | `ButtonLink` (`quiet` for the less important one), or `SiteLink` for a link in a line of text. Both mark a link to another website by themselves, and say that it opens in a new tab. |
