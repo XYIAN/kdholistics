@@ -126,6 +126,16 @@ test("the older pages open with a photo, as her new ones do, and it says what is
   ]);
 });
 
+test("the Credentials page lists only what Kas holds", () => {
+  const { cards } = content.find(([file]) => file === "src/content/credentials.ts")[1];
+  // Her own list, 2026-12-26 (issue #52). A new line needs her word first; then it changes here too.
+  const hers = ["Reiki Level I & II Practitioner", "Level 1 Craniosacral Therapy", "Master Herbalist", "B.S. Integrative Health (ASU)", "ND student at Bastyr"];
+  assert.deepEqual(cards.flatMap((card) => card.items), hers, "src/content/credentials.ts: the list is not the one Kas gave. Ask her before adding or rewording a line.");
+  // What the page claimed before she corrected it. None of it comes back, on any page.
+  const notHers = /reiki master|membership|association of|chamber of commerce|healing (network|federation)|sound healing practitioner|(crystal healing|meditation guide) certification/i;
+  none(all.filter(({ text }) => notHers.test(text)).map(({ file, at, text }) => `${file}: ${at} says "${text}", which Kas does not hold. Take it out.`));
+});
+
 test("her name is written in one way: HolisticKas", () => {
   // The one sentence on Home is hers, letter by letter, from her own site.
   none(all.filter(({ at, text }) => /holistic kas/i.test(text) && at !== "homeCopy.heartText").map(({ file, at }) => `${file}: ${at} says "Holistic Kas"; the name is "HolisticKas".`));
