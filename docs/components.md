@@ -4,19 +4,250 @@ Look here before you build a new part of a page. First the site's own parts, the
 
 ## The site's own parts
 
-In `src/components/`, already in the colors of every theme and usable with a keyboard.
+In `src/components/`, already in the colors of every theme and usable with a keyboard. Each has an entry below: what it is for, how to write it, and what Kas can have changed by asking. **A new part gets its entry in the same pull request;** `npm test` fails without one, and also when an option is missing.
 
 | To show | Use |
 |---|---|
-| The top of a page: title, line under it, photo, round logo or moon | `PageTop` |
-| One part of a page, with a heading | `Section` (`band` for another background, `sideBySide`, `centred` for a few words in the middle) |
-| Entries side by side, each with a sentence, maybe a link | `Cards` with `Card` |
-| Something that goes somewhere | `ButtonLink` (`quiet` for the less important one), or `SiteLink` for a link in a line of text. Both mark a link to another website by themselves, and say that it opens in a new tab. |
-| The same, each with a sentence | `ChannelCards` |
-| A list with check marks | `CheckList` |
-| Something that opens on top of the page | the browser's own `<dialog>`, as in `QuoteOfTheDay`: it keeps the focus inside, closes with Escape, and is nothing more to load |
+| The top of a page | [`PageTop`](#pagetop) |
+| One part of a page, with a heading | [`Section`](#section) |
+| Entries side by side | [`Card`](#card-and-cards) |
+| Ways to reach her, each with a sentence | [`ChannelCards`](#channelcards) |
+| A list with check marks | [`CheckList`](#checklist) |
+| A button that goes somewhere | [`ButtonLink`](#buttonlink) |
+| A link in a line of text | [`SiteLink`](#sitelink) |
+| Something that opens on top of the page | the browser's own `<dialog>`, as in [`QuoteOfTheDay`](#quoteoftheday): it keeps the focus inside, closes with Escape, and is nothing more to load |
 
 Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of button on one page look like a mistake.
+
+### `PageTop`
+
+**For:** the first thing on a page: its title, the line under it, and a photo if there is one. It holds the page's only `h1`.
+
+**Options:** `title`. `lead`, one line or a list of them. `picture`, with `src` and `alt`, or `"moon"` for a drawn one. `round` for a logo in a small circle. `back`, a way back with `href` and `label`. What stands between the tags comes under the words, such as a button.
+
+**Example:**
+
+```tsx
+<PageTop title="Our Services" lead="What I offer" picture={{ src: "/images/hands-with-rings.webp", alt: "Two open hands with rings, almost touching" }} />
+```
+
+**Kas can change:** the words and the photo, or have no photo.
+
+### `Section`
+
+**For:** one part of a page, with a heading.
+
+**Options:** `heading`. `text`, one paragraph or a list of them. `band` for the darker background. `sideBySide` puts the heading on the left where there is room, `centred` puts a few words in the middle. `id` is for links that lead to this part, such as `/#readings`.
+
+**Example:**
+
+```tsx
+<Section band heading="Past events">…</Section>
+```
+
+**Kas can change:** the words, the order of the parts, and which of them have the darker band.
+
+### `Card` and `Cards`
+
+**For:** entries side by side, each with a title. `Cards` is the list around them.
+
+**Options of `Cards`:** `layout` is `"pairs"` for 1 or 2 beside each other, `"fours"` for 1, 2 or 4. Without it, as many as fit.
+
+**Options of `Card`:** `title`, `text`, `icon`. `href` makes the whole card a link, and `action` is the word that says so, such as "Learn More". `row` puts icon, words and an arrow beside each other. `level` is `2` right under the title of the page, and `3`, as without it, under a heading.
+
+**Example:**
+
+```tsx
+<Cards layout="pairs">
+  <Card title="Energy Work" text="Reiki and energy healing" icon="pi pi-sun" href="/services/energy-work" action="Learn More" />
+</Cards>
+```
+
+**Kas can change:** the words, the icons, the order, and how many stand beside each other.
+
+### `ChannelCards`
+
+**For:** ways to reach her, each with a sentence, on the Links and Get in Touch pages. The addresses come from `contact-details.ts`; one without an address is left out.
+
+**Options:** `cards`, each with the name of a `channel` and a `text`. `layout`, as for `Cards`.
+
+**Example:**
+
+```tsx
+<ChannelCards cards={[{ channel: "instagram", text: "Follow for daily wellness tips" }]} layout="pairs" />
+```
+
+**Kas can change:** which accounts are shown, their order and their sentences.
+
+### `CheckList`
+
+**For:** a short list with check marks, such as benefits.
+
+**Options:** `items`, the lines.
+
+**Example:**
+
+```tsx
+<CheckList items={["Deep relaxation", "Improved mental clarity"]} />
+```
+
+**Kas can change:** the lines and their order.
+
+### `ButtonLink`
+
+**For:** something that goes somewhere and matters on the page. A link to another website gets its mark by itself, and says that it opens in a new tab.
+
+**Options:** `href`, `label`, `icon`. `quiet` is an outline, for what is not the main thing on the page. `about` is only heard, where several buttons have the same words. `opens` is heard at the end, in place of "opens in a new tab".
+
+**Example:**
+
+```tsx
+<ButtonLink label="Reserve Your Space" about="Full Moon Circle" icon="pi pi-calendar" href="/contact" />
+```
+
+**Kas can change:** the words, the icon, where it leads, and which button is the filled one.
+
+### `SiteLink`
+
+**For:** a link in a line of text, and inside every other part that links. It decides by the address whether the link leaves the site, marks it, and opens it in a new tab.
+
+**Options:** `href`. `opens`, as for `ButtonLink`. Everything a link in Next.js takes.
+
+**Example:**
+
+```tsx
+<SiteLink href="https://instagram.com/holistickas">my Instagram</SiteLink>
+```
+
+**Kas can change:** the words and where it leads. The words "opens in a new tab" are in `src/content/every-page.ts`.
+
+### `MoonPhases`
+
+**For:** an ornament, the moon from new to full and back, in the colors of the theme. It is on the Events page while nothing is planned. It says nothing, so it is not read out.
+
+**Options:** none.
+
+**Example:**
+
+```tsx
+<MoonPhases />
+```
+
+**Kas can change:** whether it is there. Its colors are those of the theme.
+
+The parts from here on are on every page, through `src/app/layout.tsx`. A new page needs none of them.
+
+### `SiteHeader`
+
+**For:** her name, the menu and the theme button. On phones the menu is behind two lines that turn into an X; it keeps the focus inside, and closes with Escape.
+
+**Options:** none. The entries are `menuItems` in `src/content/menu.ts`.
+
+**Example:**
+
+```tsx
+<SiteHeader />
+```
+
+**Kas can change:** the entries and their order. Up to five short ones fit.
+
+### `SiteFooter`
+
+**For:** the end of every page: links, the quote of the day, and the button that stops all motion.
+
+**Options:** none. The links are `footerItems` in `src/content/menu.ts`.
+
+**Example:**
+
+```tsx
+<SiteFooter />
+```
+
+**Kas can change:** the links and their order. The motion button has to stay: people who get dizzy need it.
+
+### `MenuLinks`
+
+**For:** the list of links inside the header, the phone menu and the footer. It marks the page one is on.
+
+**Options:** `items`, each with a `label` and a `path`. `onFollow` is called when a link is followed; the phone menu closes with it.
+
+**Example:**
+
+```tsx
+<MenuLinks items={footerItems} />
+```
+
+**Kas can change:** nothing here, but the entries in `src/content/menu.ts`.
+
+### `SkipLink`
+
+**For:** the first thing the Tab key reaches, so that nobody has to go through the menu on every page. It is seen only then.
+
+**Options:** none.
+
+**Example:**
+
+```tsx
+<SkipLink />
+```
+
+**Kas can change:** nothing. Accessibility needs it as it is.
+
+### `ThemeButton`
+
+**For:** switching between the light and the dark version. The choice stays for the next visit.
+
+**Options:** none. [theme.md](theme.md) says how themes work.
+
+**Example:**
+
+```tsx
+<ThemeButton />
+```
+
+**Kas can change:** the colors of both versions.
+
+### `MotionButton`
+
+**For:** stopping everything that moves, on every page. The choice stays for the next visit.
+
+**Options:** none.
+
+**Example:**
+
+```tsx
+<MotionButton />
+```
+
+**Kas can change:** its words, `controls` in `src/content/every-page.ts`.
+
+### `QuoteOfTheDay`
+
+**For:** the button in the footer and the butterfly that both open the quote of the day. The quotes are in `src/content/quotes.ts`. Without a quote there, neither is shown.
+
+**Options:** none.
+
+**Example:**
+
+```tsx
+<QuoteOfTheDay />
+```
+
+**Kas can change:** the quotes, the words around them, and whether there are any.
+
+### `Butterfly`
+
+**For:** the butterfly behind the words. It lands only where no word, picture or button is, and sits still for people who asked for less motion. `QuoteOfTheDay` holds it.
+
+**Options:** `label`, what a screen reader says. `onPress`, what happens when it is pressed.
+
+**Example:**
+
+```tsx
+<Butterfly label="Quote of the day" onPress={open} />
+```
+
+**Kas can change:** its colors with the theme, its size, and whether it is there.
 
 ## PrimeReact
 
