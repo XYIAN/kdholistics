@@ -1,5 +1,5 @@
 // Checks the About and the Contact page of the built site in a browser: Kas's words are there without a script,
-// Instagram is the way to reach her and no page of the site shows an email address, and nothing is too wide or too pale, on a phone and in every theme.
+// Instagram and her email are the ways to reach her, no page of the site shows another email address, and nothing is too wide or too pale, on a phone and in every theme.
 // Usage, after `npm run build`: node scripts/check-about-contact.mjs [about|contact]
 // Needs `npm install --no-save playwright`.
 import fs from "node:fs";
@@ -23,11 +23,13 @@ const plain = (text) => text.replace(/\*/g, "").replace(/\s+/g, " ").trim();
 /** Every sentence in a content file; an address or a channel's name is not one. */
 const texts = (value) => (typeof value === "string" ? [value] : value && typeof value === "object" ? Object.entries(value).flatMap(([key, inside]) => (["src", "channel"].includes(key) ? [] : texts(inside))) : []);
 
-// Kas has not said which address is right, so there is none for now, on any page (issue #52).
+// One address, the one in contact-details.ts (issue #52).
+const email = content["src/content/contact-details.ts"].channels.email.link;
 for (const route of findRoutes("out")) {
   const html = fs.readFileSync(path.join("out", route, "index.html"), "utf8");
-  const [address] = html.match(/mailto:[^"\\]*|[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}/i) ?? [];
-  if (address) problems.push(`${route} shows an email address: ${address}`);
+  const others = [...html.matchAll(/(?:mailto:)?([\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,})/gi)].map(([, address]) => address).filter((address) => `mailto:${address}` !== email);
+  if (others.length) problems.push(`${route} shows another email address: ${others[0]}`);
+  if (["about", "contact", "social"].includes(route.replaceAll("/", "")) && !html.includes(`href="${email}"`)) problems.push(`${route} has no link to ${email}`);
 }
 
 const site = await serve("out");
@@ -53,6 +55,7 @@ for (const name of chosen) {
     expect((await reach.first().getAttribute("target")) === "_blank" && /noopener/.test(await reach.first().getAttribute("rel")), "the link to Instagram does not open safely in a new tab");
     expect(/Instagram/.test(await reach.first().textContent()), "the link to Instagram does not say where it goes");
   }
+  expect((await still.locator(`main a[href="${email}"]`).count()) === 1, `there is not exactly one link to ${email}`);
   expect((await still.locator("main :is(form, input, textarea, iframe, .calendar)").count()) === 0, "there is a form or a calendar");
   expect(described.length === 1 && described[0] !== "", "there is not exactly one picture with a description");
   await quiet.close();
