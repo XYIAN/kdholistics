@@ -24,6 +24,13 @@ test("every file in src is used by a page", () => {
   assert.deepEqual(code.filter((file) => !used.has(file)), [], "no page needs these files: use them or remove them");
 });
 
+test("everything the pages are made of is in src/, under one lint config", () => {
+  const files = (pattern) => globSync(pattern, { cwd: root, exclude: (name) => /^(node_modules|\.next|out|\.claude)$/.test(name) });
+  assert.deepEqual(files("**/*.{ts,tsx,jsx,scss,css}").filter((file) => !file.startsWith("src/") && file !== "next-env.d.ts"), [], "move these files into src/");
+  assert.deepEqual([...used].filter((name) => /^\.\.?\/|^(?!src\/)[^@"]*\.(ts|tsx|js|mjs)$/.test(name)), [], "a page uses code from outside src/");
+  assert.deepEqual(files("**/eslint.config.*"), ["eslint.config.mjs"], "a second lint config takes the place of the first in its folder");
+});
+
 test("every style file is part of the site", () => {
   const styles = globSync("src/styles/**/*.scss", { cwd: root });
   const inUse = new Set([...styles.flatMap((file) => [...withoutComments(read(file)).matchAll(/@(?:use|forward|import) "([^"]+)"/g)].map((m) => path.join(path.dirname(file), m[1]))), ...used]);
