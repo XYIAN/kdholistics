@@ -49,3 +49,24 @@ test("every link from one guide to another leads somewhere", () => {
   assert.ok(guides.length > 5);
   assert.deepEqual(dead, []);
 });
+
+test("guides, forms and workflows know the two branches, and none speaks of main any more", () => {
+  const files = [...guides, ...execFileSync("git", ["ls-files", ".github"], { cwd: root, encoding: "utf8" }).trim().split("\n")].filter((file) => existsSync(root + file));
+  assert.deepEqual([...new Set(files)].filter((file) => /`main`|\bon main\b|\bmain branch\b|branches: \[main\]|origin\/main\b|blob\/main\//.test(read(file))), []);
+  assert.match(read(".github/workflows/ci.yml"), /branches: \[development, production\]/);
+  for (const file of ["AGENTS.md", "docs/publishing.md", ".claude/skills/publish/SKILL.md"]) assert.match(read(file), /never push to `development` or `production`/i, file);
+});
+
+test("no guide sends anyone to wait for an approval", () => {
+  assert.deepEqual(guides.filter((file) => /kyle-approved|CODEOWNERS|code owner|protected file\b|off limits|needs Kyle/i.test(read(file).split("## Retired")[0])), []);
+});
+
+test("the copy of the branch rules asks for checks and for no person", () => {
+  const { conditions, rules } = JSON.parse(read(".github/rulesets/branches.json"));
+  const rule = (type) => rules.find((one) => one.type === type)?.parameters;
+  assert.deepEqual(conditions.ref_name.include, ["~DEFAULT_BRANCH", "refs/heads/production"]);
+  assert.deepEqual(rule("required_status_checks").required_status_checks.map(({ context }) => context), ["verify", "accessibility", "protected-files"]);
+  assert.equal(rule("pull_request").required_approving_review_count, 0);
+  assert.equal(rule("pull_request").require_code_owner_review, false);
+  assert.equal(existsSync(`${root}.github/CODEOWNERS`), false, "GitHub would ask Kyle for a review of every file in it");
+});
