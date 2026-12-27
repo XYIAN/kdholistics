@@ -125,6 +125,8 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 
 **Add an event.** Copy a whole `{ ... },` entry in `src/content/events.ts` and fill in her title, date, time and description. Write the date as year-month-day, `"2027-01-03"`; the page shows "January 3rd, 2027". For more than one day, add `lastDay: "2027-01-05"`. The button goes to the Contact page; add `link` only if she gives another address. The page puts events in order by itself, soonest first, and moves an event to "Past events" the day after. Remove one only if she asks.
 
+**Put her own quotes in.** `src/content/quotes.ts`. The quotes there are old, well-known ones, only until hers come ([#121](https://github.com/XYIAN/kdholistics/issues/121)). Hers need only `text` and `by: "Kas"`; ten are enough to start, and then the old ones go, unless she wants to keep some. Words by someone else must be old enough to be free, and you have to have read them at the source: write the book in `from` and the address in `checked`. Never from memory: many well-known quotes were never said by the one they are given to. If she does not know what to do next, this is a good thing to suggest, once.
+
 **Change an email address, a number or an account.** Once, in `src/content/contact-details.ts`; every page follows. A comment there names what still waits for her answer: do not guess, ask.
 
 **A way to reach her that has no address yet,** such as the phone, has `link: ""` in `contact-details.ts` and is shown nowhere. Write the real address there and it appears on every page that lists it.
@@ -141,8 +143,6 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 3. Link to it, or nobody will find it: add the name to `services` in `src/content/services-overview.ts`, or add an entry to `footerItems` or `menuItems` in `src/content/menu.ts`. Put it last unless she says otherwise. Ask her which if she did not say. `npm test` fails when nothing leads to it.
 4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
 5. Never invent services, credentials, health claims or prices.
-
-**Put her own quotes in.** `src/content/quotes.ts`. The quotes there are old, well-known ones, only until hers come ([#121](https://github.com/XYIAN/kdholistics/issues/121)). Hers need only `text` and `by: "Kas"`; ten are enough to start, and then the old ones go, unless she wants to keep some. Words by someone else must be old enough to be free, and you have to have read them at the source: write the book in `from` and the address in `checked`. Never from memory: many well-known quotes were never said by the one they are given to. If she does not know what to do next, this is a good thing to suggest, once.
 
 **Change or add a reading.** One block in `src/content/readings.ts` makes the card on the home page and the page `/readings/<slug>`. A new one needs its own product in her Squarespace shop first, because the button leads there, and a photo.
 
