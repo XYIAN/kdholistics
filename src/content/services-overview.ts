@@ -5,6 +5,7 @@ import { energyWork, holisticHealing, wellnessCoaching } from "@/content/service
 export const servicesOverview = {
   title: "Our Services",
   tagline: "Discover our range of holistic wellness services",
+  picture: { src: "/images/hands-with-rings.webp", alt: "Two open hands with rings, almost touching" },
   learnMore: "Learn More",
   /** Pages that are not in the menu. */
   more: [

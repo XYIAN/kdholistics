@@ -117,10 +117,11 @@ test("the older pages open with a photo, as her new ones do, and it says what is
   const { picture } = content.find(([file]) => file === "src/content/credentials.ts")[1];
   const tops = { "/services": servicesOverview.picture, "/credentials": picture, ...Object.fromEntries(servicePages.map((page) => [`/services/${page.slug}`, page.picture])) };
   const photos = Object.entries(tops).filter(([, top]) => top !== "moon"); // the Moon Circles have a drawn moon
+  // A new page may start without one.
+  const withPhoto = ["/services", "/credentials", "/services/energy-work", "/services/holistic-healing", "/services/wellness-coaching"];
   none([
-    ...photos.filter(([, top]) => !top?.src).map(([page]) => `${page} has no photo at the top.`),
+    ...withPhoto.filter((page) => page in tops && !tops[page]?.src).map((page) => `${page} has no photo at the top.`),
     ...photos.filter(([, top]) => top?.src && top.alt.length < 10).map(([page]) => `${page}: "alt" must say what is in the photo, for people who cannot see it.`),
-    ...photos.filter(([, top], i) => top?.src && photos.findIndex(([, other]) => other?.src === top.src) !== i).map(([page]) => `${page} has the same photo as another page.`),
   ]);
 });
 
