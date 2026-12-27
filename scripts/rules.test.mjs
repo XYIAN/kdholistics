@@ -28,11 +28,33 @@ const lines = {
   "KD-R08": `"${key}"`,
   "KD-R09": "process.env.X",
   "KD-R10": "// eslint-disable-next-line",
+  "KD-R11": 'import x from "../../../docs/x";',
 };
 
 test("each rule stops its own kind of line, everywhere in what visitors get", () => {
   assert.deepEqual(Object.keys(lines), CODES.filter((code) => code.startsWith("KD-R")));
   for (const [code, line] of Object.entries(lines)) for (const name of ["src/app/page.tsx", "src/app/layout.tsx", "src/lib/new.ts", "public/new.html"]) assert.deepEqual(codes(file(name, line)), [code], `${name}: ${line}`);
+});
+
+test("code beside src/ is read like code in it, wherever it is put", () => {
+  for (const name of ["components/Evil.tsx", "app/page.tsx", "pages/index.js", "lib/deep/x.mjs", "Evil.tsx", "new/index.html"]) for (const [code, line] of Object.entries(lines)) assert.ok(codes(file(name, line)).includes(code), `${name}: ${line}`);
+});
+
+test("a page uses nothing from outside src/, where nobody has read it", () => {
+  const stopped = (name, line) => assert.deepEqual(codes(file(name, line)), ["KD-R11"], `${name}: ${line}`);
+  for (const line of ['import Evil from "../../components/Evil";', '} from "../../docs/evil";', 'export * from "../../scripts/evil.mjs";', 'const x = require("../../x");', 'const x = await import("../../x");', 'import x from "@/../docs/evil";', "import x from '../..';"]) stopped("src/app/page.tsx", line);
+  stopped("src/styles/components/_card.scss", '@use "../../../docs/evil";');
+  stopped("src/components/Evil.tsx", "../../docs/evil.tsx"); // how a link to another file looks
+  for (const [name, line] of [["src/app/services/page.tsx", 'import x from "../../lib/x";'], ["src/app/page.tsx", 'import x from "@/lib/x";'], ["src/app/page.tsx", 'import x from "../../public/images/x.webp";'], ["src/styles/globals.scss", '@use "./base/tokens";'], ["src/content/home.ts", 'text: "Well ... and so on",']]) assert.deepEqual(codes(file(name, line)), [], `${name}: ${line}`);
+});
+
+test("a file that nobody has read does not become part of the site by being moved", () => {
+  const moved = (from, to) => codes({ filename: to, previous_filename: from, status: "renamed", changes: 0 });
+  assert.deepEqual(moved("docs/evil.tsx", "src/components/Evil.tsx"), ["KD-R11"]);
+  assert.deepEqual(moved("scripts/evil.mjs", "public/evil.js"), ["KD-R11"]);
+  assert.deepEqual(moved("src/components/A.tsx", "src/features/home/A.tsx"), []);
+  assert.deepEqual(moved("docs/kas.webp", "public/images/kas.webp"), []);
+  assert.deepEqual(moved("scripts/a.mjs", "scripts/lib/a.mjs"), []);
 });
 
 test("other spellings of the same are caught too", () => {
@@ -41,7 +63,7 @@ test("other spellings of the same are caught too", () => {
 });
 
 test("guides and checks may name what is not allowed, but nothing may hold a key", () => {
-  for (const name of ["docs/rules.md", "scripts/rules.test.mjs", ".github/workflows/ci.yml"]) {
+  for (const name of ["docs/rules.md", "scripts/rules.test.mjs", ".github/workflows/ci.yml", ".claude/skills/publish/SKILL.md", "AGENTS.md", "README.md", "eslint.config.mjs", "next.config.js"]) {
     assert.deepEqual(codes(file(name, "<script> <form> process.env.X")), [], name);
     assert.deepEqual(codes(file(name, key)), ["KD-R08"], name);
   }
