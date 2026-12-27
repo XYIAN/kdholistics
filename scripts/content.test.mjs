@@ -117,3 +117,13 @@ test("an account without an address is shown nowhere, also not at the end of a p
   none(footerItems.filter(({ path }) => !path).map(({ label }) => `src/content/menu.ts: "${label}" leads nowhere.`));
   assert.match(readFileSync(`${root}src/content/menu.ts`, "utf8"), /filter\(\(\{ path \}\) => path\)/);
 });
+
+test("her portrait in the white coat is on Home and on About, and nothing gives her a title she does not hold yet", () => {
+  const { siteImages } = content.find(([file]) => file === "src/content/images.ts")[1];
+  const { aboutParts } = content.find(([file]) => file === "src/content/about.ts")[1];
+  const places = { "src/content/images.ts": siteImages.social, "src/content/about.ts": aboutParts.flatMap(({ photo }) => photo ?? []) };
+  // Kas asked for it on 2026-12-26. If she wants another one some day, change these words with it.
+  none(Object.entries(places).filter(([, photos]) => !photos.some(({ alt }) => /white coat/.test(alt))).map(([file]) => `${file}: Kas in her white coat is missing.`));
+  // She is "a Doctor of Naturopathic Medicine in training", so far.
+  none(all.filter(({ text }) => /\bDr\b\.?|\b(doctor|physician)\b(?! of Naturopathic Medicine in training)/i.test(text)).map(({ file, at }) => `${file}: ${at} calls her a doctor, and she is one "in training".`));
+});

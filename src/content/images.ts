@@ -11,11 +11,11 @@ export const siteImages = {
   },
   /** Beside "Heart Behind HolisticKas" on the home page. By Ingmar, https://unsplash.com/photos/DadxVNgdRSM, free to use. */
   heart: { src: "/images/forest-sun.webp", alt: "The sun shining low between the tall trees of a forest" },
-  /** The row above the Social button on the home page. Upright, 640 by 800 pixels. */
+  /** The row above the Social button on the home page, as on her Squarespace site. Upright, 4 by 5, such as 640 by 800 pixels. On phones the first one is the large one. */
   social: [
-    { src: "/images/kas-portrait.webp", alt: "Kas smiling, in a dark red top" },
+    { src: "/images/kas-white-coat.webp", alt: "Kas smiling, in a white coat with a stethoscope around her neck" },
     { src: "/images/kas-in-the-hills.webp", alt: "Kas outdoors above a dry valley, in a patterned shawl" },
-    { src: "/images/candles-on-tray.webp", alt: "Three twisted candles burning on a mirrored tray, in blue light" },
+    { src: "/images/kas-portrait.webp", alt: "Kas smiling, in a dark red top" },
   ],
   /** Round Holistic Kas picture on the Links page. */
   logo: { src: "/images/logo-round.webp", alt: "Holistic Kas" },
