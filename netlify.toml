@@ -2,3 +2,11 @@
 # This file only pins the Node version used for builds.
 [build.environment]
   NODE_VERSION = "26"
+
+# Netlify also serves the site at an address of its own. That was a second copy, for search engines and for the
+# theme a visitor chose, so it leads to the real address: the same page, for good.
+[[redirects]]
+  from = "https://kd-holistics.netlify.app/*"
+  to = "https://holistickas.com/:splat"
+  status = 301
+  force = true

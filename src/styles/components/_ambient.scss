@@ -1,0 +1,87 @@
+// Slow, warm light behind the page, with a few specks in it. How strong it is: base/_tokens.scss.
+// scripts/theme.test.mjs checks that every text can be read on it. Bands, cards and the header lie in front of it.
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  height: 100vh;
+  height: 100lvh; // the address bar of a phone comes and goes, and the light stays
+  overflow: hidden;
+  pointer-events: none;
+
+  // Two pools of light, in no step with each other.
+  &::before,
+  &::after {
+    position: absolute;
+    width: 95vmax;
+    height: 95vmax;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) var(--ambient-light), transparent), transparent);
+    content: "";
+  }
+
+  &::before {
+    top: -35vmax;
+    left: -40vmax;
+    animation: light-above 38s ease-in-out infinite alternate;
+  }
+
+  &::after {
+    right: -45vmax;
+    bottom: -40vmax;
+    animation: light-below 53s ease-in-out infinite alternate;
+  }
+
+  // One square of specks, repeated. It drifts up by its own height, so the start and the end look the same.
+  .specks {
+    --speck: color-mix(in srgb, var(--glow) var(--ambient-specks), transparent);
+
+    position: absolute;
+    inset: 0 0 -26rem;
+    background-image:
+      radial-gradient(circle at 12% 18%, var(--speck) 1.5px, transparent 2.5px), radial-gradient(circle at 71% 9%, var(--speck) 1px, transparent 2px),
+      radial-gradient(circle at 44% 47%, var(--speck) 1px, transparent 2px), radial-gradient(circle at 88% 63%, var(--speck) 2px, transparent 3px),
+      radial-gradient(circle at 27% 82%, var(--speck) 1px, transparent 2px);
+    background-size: 26rem 26rem;
+    animation: specks-drift 80s linear infinite;
+  }
+
+  // Someone who chose their own colours, or paper, has no use for it.
+  @media print, (forced-colors: active) {
+    display: none;
+  }
+}
+
+@keyframes light-above {
+  to {
+    transform: translate(45vw, 35vh);
+  }
+}
+
+@keyframes light-below {
+  to {
+    transform: translate(-40vw, -45vh);
+  }
+}
+
+@keyframes specks-drift {
+  to {
+    transform: translateY(-26rem);
+  }
+}
+
+// The large photo stays behind a little while the page scrolls. The strip this leaves above it is already out of sight.
+@keyframes stay-behind {
+  to {
+    transform: translateY(5rem);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media screen {
+    :root[data-motion="full"] .photo-top img {
+      animation: stay-behind linear both;
+      animation-timeline: scroll();
+      animation-range: 0 46rem;
+    }
+  }
+}

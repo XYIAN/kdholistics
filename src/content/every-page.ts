@@ -12,6 +12,9 @@ export const controls = {
   menu: "Menu",
 };
 
+/** Heard by screen readers after every link to another website. Others see a small mark: a square with an arrow. */
+export const leavesText = "opens in a new tab";
+
 export const notFoundCopy = {
   title: "Page Not Found",
   text: "The page you are looking for does not exist or has been moved.",

@@ -11,7 +11,7 @@ Tell us which page or file it is, what someone could do with it, and how to see 
 
 ## What is in scope
 
-- The website <https://holistickas.com> and the code in this repository. Only the version that is live, which is `main`.
+- The website <https://holistickas.com> and the code in this repository. Only the version that is live, which is `production`.
 - Not in scope: Calendly, Netlify, GitHub and the shops and networks the site links to. Please report to them directly.
 
 The site is a set of finished pages. It has no accounts, no database and no server of its own, and it stores nothing about visitors; the colours and the motion a visitor picks may be remembered in their own browser. Bookings happen at Calendly.

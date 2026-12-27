@@ -21,7 +21,7 @@ export default function ReadingPage({ reading }: { reading: Reading }) {
         <h2>{readingsCopy.includes}</h2>
         <CheckList items={includes} />
         <div className="with-button">
-          <ButtonLink label={readingsCopy.button} href={shop} />
+          <ButtonLink label={readingsCopy.button} href={shop} opens={readingsCopy.shopOpens} />
         </div>
         <div className="delivery">
           {readingsCopy.delivery.map((paragraph) => (

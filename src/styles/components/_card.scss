@@ -141,6 +141,11 @@
     margin-top: 0.125rem;
   }
 
+  // The mark beside the title says enough.
+  &:has(.leaves) .card-arrow {
+    display: none;
+  }
+
   .card-arrow {
     color: var(--link);
     transition: transform var(--quick) ease-out;

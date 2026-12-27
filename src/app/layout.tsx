@@ -21,6 +21,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: `${themeScript};${motionScript}` }} />
       </head>
       <body>
+        <div className="ambient" aria-hidden="true">
+          <div className="specks" />
+        </div>
         <SkipLink />
         <SiteHeader />
         <main id="content" tabIndex={-1}>

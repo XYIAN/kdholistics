@@ -8,7 +8,7 @@
 | Text sizes, spaces, corners, speed | `src/styles/base/_tokens.scss` |
 | The two typefaces | [`src/styles/fonts.ts`](../src/styles/fonts.ts) |
 | How a card, button or other part is laid out | its file in `src/styles/components/` |
-| Which themes can be picked, their names, and which comes first | `src/themes.ts` and `src/styles/themes/_index.scss` (needs Kyle) |
+| Which themes can be picked, their names, and which comes first | `src/themes.ts` and `src/styles/themes/_index.scss` |
 
 ## The themes
 
@@ -55,7 +55,7 @@ If she cannot decide, make one version, let her see the pictures, and adjust. Sa
 
 ## Add a theme
 
-This needs Kyle, because the list is a protected file. Colours come in pairs, `<family>-light` and `<family>-dark`, so that the button in the header has somewhere to go.
+Colours come in pairs, `<family>-light` and `<family>-dark`, so that the button in the header has somewhere to go.
 
 1. **The list first.** Add both to `src/themes.ts`. An id never changes once the site is live: visitors' browsers remember it.
 2. **See it fail.** `npm test` now says which palettes are missing. That proves the test looks at the new theme.
@@ -67,6 +67,13 @@ With more than one family, visitors need a list to pick from as well. There was 
 ## Movement
 
 Parts of a page rise into place as they are scrolled to. This is in the stylesheets, so a page never waits for a script to become visible. **It stops for everyone whose device asks for less motion, and with the button in the footer.** Write transitions and animations as usual; `base/_motion.scss` stills them. Give a new part of a page the class `rises` and it joins in.
+
+Three more things move:
+- **Behind the words** (`src/styles/components/_ambient.scss`): slow, warm light and a few specks in it, in the color `glow` of the theme. `--ambient-light` and `--ambient-specks` in `base/_tokens.scss` say how strong they are; set both to `0%` and they are gone. `npm test` works out whether every text can still be read where they are strongest. Only this layer and the butterfly may move by themselves without end.
+- **The butterfly** (`src/components/Butterfly.tsx`) follows a visitor down the page. It flies behind the words, and lands only where no word, picture or button is. Where there is no such place it stays away. When motion is stopped it sits still.
+- **The large photo on the home page** stays behind a little while the page scrolls.
+
+Whatever moves changes only `transform`: then nothing beside it jumps, and phones keep up.
 
 ## Pictures
 

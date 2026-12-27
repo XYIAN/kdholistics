@@ -10,14 +10,17 @@
 //   7. a page that has become slow to load on a phone, because of its pictures, scripts, styles and fonts together
 //   8. a picture that says where it was taken
 //   9. the list of pages for search engines naming a page that is not there, or leaving one out
+//   10. a link to another website that does not say so: it opens in a new tab, shows a mark, and a screen reader hears it;
+//       a button that leads to where people pay says that it opens the shop
 // Known problems that already existed are listed in scripts/known-issues.json so the check
 // passes today but fails on anything new. Remove an entry when the problem is fixed.
 import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import sharp from "sharp"; // comes with Next
-import { PLACE_IN_PICTURE } from "./protected-paths.mjs";
+import { PLACE_IN_PICTURE } from "./rules.mjs";
 import { siteName } from "../src/content/every-page.ts";
+import { readings, readingsCopy } from "../src/content/readings.ts";
 
 const root = process.cwd();
 const known = JSON.parse(fs.readFileSync(path.join(root, "scripts/known-issues.json"), "utf8"));
@@ -89,7 +92,7 @@ const saysWhere = async (file) => {
   return Boolean(exif && ["88250004", "25880400"].some((mark) => exif.includes(Buffer.from(mark, "hex")))) || Boolean(xmp?.includes("GPSLatitude"));
 };
 for (const f of walk(path.join(root, "public")).filter((f) => /\.(png|jpe?g|webp|avif|tiff?)$/i.test(f)))
-  if (await saysWhere(f)) problems.push({ kind: "place-in-picture", key: "/" + rel(f).replace(/^public\//, ""), msg: `${rel(f)} says where it was taken (${PLACE_IN_PICTURE}: https://github.com/XYIAN/kdholistics/blob/main/docs/rules.md#${PLACE_IN_PICTURE.toLowerCase()})` });
+  if (await saysWhere(f)) problems.push({ kind: "place-in-picture", key: "/" + rel(f).replace(/^public\//, ""), msg: `${rel(f)} says where it was taken (${PLACE_IN_PICTURE}: https://github.com/XYIAN/kdholistics/blob/development/docs/rules.md#${PLACE_IN_PICTURE.toLowerCase()})` });
 for (const route of known.requiredPages)
   if (!exists(route)) problems.push({ kind: "missing-page", key: route, msg: `page ${route} is not in the build` });
 
@@ -109,6 +112,12 @@ for (const file of pages) {
   if (own !== undefined && own.toLowerCase().replace(/\/$/, "") !== route.toLowerCase().replace(/\/$/, ""))
     problems.push({ kind: "wrong-address", key: route, msg: `page ${route} says its address is ${own}: change the address in its page.tsx` });
   if (/<a\b[^>]*?\shref="#?"/.test(html)) problems.push({ kind: "empty-link", key: route, msg: `page ${route} has a link that goes nowhere: its address is empty` });
+  for (const [link, href] of html.matchAll(/<a\b[^>]*?\shref="(https?:[^"]*)"[\s\S]*?<\/a>/g)) {
+    const says = readings.some(({ shop }) => shop === href) ? readingsCopy.shopOpens : "in a new tab";
+    const words = link.replace(/<[^>]*>/g, "").replace(/&#x27;/g, "'");
+    if (!/\starget="_blank"/.test(link) || !/\srel="[^"]*noopener/.test(link) || !/class="[^"]*pi-external-link/.test(link) || !says || !words.includes(says))
+      problems.push({ kind: "leaves-unsaid", key: `${route} ${href}`, msg: `page ${route}: the link to ${href} does not say that it opens another website: use SiteLink or ButtonLink` });
+  }
   for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="(\/[^"#?]*)/g)) {
     if (checked.has(href) || checked.has(href.replace(/\/$/, ""))) continue;
     checked.add(href);

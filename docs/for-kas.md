@@ -1,8 +1,8 @@
 # Changing your website
 
-You decide how the site looks and what it says. You ask for a change in your own words, an AI assistant makes it, you look at pictures of the result, and you put it live with one button, or let it go live by itself. Nobody else has to say yes.
+You decide how the site looks and what it says. You ask for a change in your own words, an AI assistant makes it, you look at pictures of the result, and it goes on the website when you say so. Nobody else has to say yes.
 
-**You can always go back.** Nothing goes live until you press the button or tell Claude it may, every change is checked by a computer first, and a change that is live can be undone ([how](#if-something-looks-wrong)).
+**You can always go back.** Nothing goes live until you say so, every change is checked by a computer first, and a change that is live can be undone ([how](#if-something-looks-wrong)).
 
 ## Set up once
 
@@ -14,7 +14,7 @@ No paid Claude plan, or it will not connect? Skip to [Without Claude](#without-c
 
 ## Every time
 
-1. Start a new session in Claude Code with **XYIAN/kdholistics** chosen. One session for each change keeps things simple. Small wishes you have at the same time can go together: each time something goes live it uses up a little of the site's monthly allowance.
+1. Start a new session in Claude Code with **XYIAN/kdholistics** chosen. One session for each change keeps things simple. Small wishes you have at the same time can go on the website together: each time uses up a little of the site's monthly allowance.
 2. Paste this first, with your request at the end:
 
    > Read AGENTS.md in this repository before you do anything, and follow it. I own this website and I am not a developer, so do the technical part yourself and explain things in plain words. Change only what I ask for, open a pull request when you are done, and give me the link. Here is what I would like:
@@ -23,9 +23,14 @@ No paid Claude plan, or it will not connect? Skip to [Without Claude](#without-c
 4. When it is finished, press **Create PR** if you see that button. A "PR" (pull request) is just a proposed change, with its own page.
 5. Open the link it gives you. After about five minutes, pictures appear on that page: how it looks **now**, and **with this change**.
 6. Read the new words once more in the pictures: dates, prices, addresses, anything about health. The checks cannot tell whether they are true.
-7. Happy? At the bottom of that page, wait until every check is green, press **Merge pull request** and then **Confirm merge**. It is on the website a few minutes later.
-   In a hurry? Tell Claude "Put this one live by itself when the checks pass". It shows you the new words first, and then you do not have to press anything. The website may change before the pictures are ready, so this suits small changes best.
-   Not quite? Tell Claude, in the same session: "The heading is too dark, make it softer." The pictures update.
+7. Happy? Tell Claude, in the same session: "That looks right, put it on the website." It tells you what goes live, does the rest, and looks at the real website before it says that it is there.
+   Not quite? Say what is wrong: "The heading is too dark, make it softer." The pictures update.
+
+**In a hurry?** Say at the start: "Put this on the website as soon as the checks pass." It shows you the new words first. The website may change before the pictures are ready, so this suits small changes best.
+
+**Collecting?** Say: "That looks right, but do not put it on the website yet." Finished changes then wait in the **next version**, which is not on the website. Later you say "Put everything that is waiting on the website", and it tells you what that is.
+
+**Without Claude,** press **Merge pull request** and then **Confirm merge** on that page when every check is green. That puts the change in the next version. Ask Claude or Kyle to publish it.
 
 ## What to type
 
@@ -61,6 +66,11 @@ Give it a line for under the title, a paragraph about it, three or four things y
 
 The menu at the top is short, like on your own site. Phones show a button with two lines instead. Pages that are not in the menu are found through "Services" at the end of every page.
 
+**See the next version on your own computer**
+> Show me the next version of the website on this computer.
+
+This works with the Claude app on a computer that has the website's files; Kyle can set that up with you once.
+
 **Think about something bigger**
 > I have an idea and want to think it through with you before anything gets built: a small shop for my candles. Write down what we decide, so that we can go on another day.
 
@@ -70,19 +80,25 @@ Claude keeps the idea as a page on GitHub with what is decided, what is open and
 
 Nothing is built until you say so, and then in small steps that you can see one by one. [All ideas](https://github.com/XYIAN/kdholistics/issues?q=is%3Aopen+label%3Aidea) and the [board](https://github.com/users/XYIAN/projects/10) are there to look at any time. Anyone can read the ideas, so keep private things out of them.
 
+## When you do not know what to do next
+
+There is a butterfly on your website. Whoever presses it sees a quote of the day. The quotes are old, well-known ones, and they are only there until yours come: lines you say in readings, thoughts from your journal, what you would tell a friend. Ten are enough to start.
+
+> Put these in as quotes of the day: ...
+
 ## How long it takes
 
 - Claude making the change: usually minutes.
 - The pictures: about five minutes after that.
-- Going live: a few minutes after you press the button. By itself: a few minutes after the checks pass.
+- Going live: about ten minutes after you say so. The checks run once more first.
 
 ## If something looks wrong
 
-- **In the pictures:** tell Claude what is wrong. Nothing is live yet, unless you let this one go live by itself.
-- **A red cross on the page:** a check found a problem. Type "A check failed on the pull request, please fix it" to Claude. If the cross is next to **protected-files**, a rule stopped the change, and a comment on the page says which one. Type "A rule stopped this change, please read the comment and fix it". Most of them Claude can solve alone; if one needs Kyle, it tells you.
+- **In the pictures:** tell Claude what is wrong. Nothing is live yet, unless you told it to go live as soon as the checks pass.
+- **A red cross on the page:** a check found a problem. Type "A check failed on the pull request, please fix it" to Claude. If the cross is next to **protected-files**, a rule stopped the change, and a comment on the page says which one. Type "A rule stopped this change, please read the comment and fix it". Most of them Claude can solve alone. If there is no way round one, it tells you why.
 - **It says there are conflicts** and the button is grey: two changes touched the same words. Tell Claude "This pull request has conflicts, please bring it up to date".
-- **On the real website:** try a refresh first; your browser may be showing you the old page. Still wrong? Open the page of that change (they are all [here](https://github.com/XYIAN/kdholistics/pulls?q=is%3Apr+is%3Amerged)), press **Revert** at the bottom, then **Create pull request**, and when the checks are green **Merge pull request**. That puts the old version back. Or tell Claude "Undo my last change to the website". If you are stuck, message Kyle.
-- **You changed your mind:** press **Close pull request** at the bottom of its page. If it is not live yet, nothing happens to the website.
+- **On the real website:** try a refresh first; your browser may be showing you the old page. Still wrong? Tell Claude "Undo my last change to the website". If the whole website looks broken, say "The website is broken, put back the version before". If you are stuck, message Kyle.
+- **You changed your mind:** press **Close pull request** at the bottom of its page. If it was never merged, nothing happens to the website.
 - **Claude is going in circles:** close it, start a new session and ask for one smaller thing.
 
 ## Keep private things private
@@ -91,15 +107,17 @@ Everything you put here can be read by anyone, also after it is deleted: words, 
 
 ## Without Claude
 
-Fill in a form: <https://github.com/XYIAN/kdholistics/issues/new/choose>. Pick what you want, write it in your own words, drag in a photo if there is one, and press **Create**. Kyle or his Claude makes the change, and you get the same page with pictures to look at and the same button to press.
+Fill in a form: <https://github.com/XYIAN/kdholistics/issues/new/choose>. Pick what you want, write it in your own words, drag in a photo if there is one, and press **Create**. Kyle or his Claude makes the change, and you get the same page with pictures to look at. When you are happy with them, write "Put it on the website" under them.
 
 You can use Claude or ChatGPT to help you *write* the words first, then paste them into the form.
 
 **ChatGPT** can do what Claude does here, through its **Codex** part, on a paid plan and once Kyle has switched it on for this website. Ask him first. Paste the same first message.
 
-## Things that need Kyle
+## Things that are bigger than a change
 
-Sign-up forms, payments, anything that collects people's details, visitor statistics, your web address and email, and adding tools from other companies. Ask for them with a form; your assistant will not do them, on purpose.
+Sign-up forms, payments, anything that collects people's details, visitor statistics and tools from other companies: the checks stop these, on purpose, because somebody has to look after what they collect. Tell Claude you have an idea, and it writes it down with what it would take.
+
+Your web address, email and hosting are in Kyle's hands. For those, and whenever you want help or a second opinion, message him.
 
 ## Please remember
 

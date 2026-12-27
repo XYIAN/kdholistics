@@ -63,6 +63,8 @@ export const readingsCopy = {
   details: "Additional information",
   /** Leads to the shop. */
   button: "Begin Your Reading",
+  /** Heard by screen readers after the words on that button. */
+  shopOpens: "opens Kas’s shop in a new tab",
   includes: "Includes",
   /** On the page of every reading, under the button. */
   delivery: [

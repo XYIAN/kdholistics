@@ -28,14 +28,14 @@ Write the issue before anything is built. Three short parts are enough:
 - **Right when:** how she will see that it is right, such as "the page is in the menu and I can book from it".
 - **Not now:** what came up and can wait. Leave it out if nothing did.
 
-The issue comes before the change, and "Right when" is how both are checked. Kyle's own work goes further: guide, then a test that fails, then the change. An assistant that works for Kas leaves guides and tests alone, because those are protected files. If the change makes one of them wrong, it says so in the pull request.
+The issue comes before the change, and "Right when" is how both are checked. A change to how something works goes further: guide, then a test that fails, then the change ([code-style.md](code-style.md)). If the change makes a guide or a test wrong, it corrects that too, and says so in the pull request.
 
 A page like the ones that exist, with all its words ready, needs no issue: it counts as small.
 
 ### Large
 
 1. **Collect.** One issue with the label `idea` (the form "Idea to think about" adds it). Think together there, for as long as it takes. Nothing has to come of it.
-2. **Decide.** Look at [rules.md](rules.md) first: payments, forms, new packages and outside services need Kyle. Say which parts those are before she decides. When she says yes, make a milestone with the name of the plan, and link the idea issue in it.
+2. **Decide.** Look at [rules.md](rules.md) first: payments, forms, new packages and outside services are stopped by a rule, or need an account that somebody has to own. Say which parts those are before she decides. When she says yes, make a milestone with the name of the plan, and link the idea issue in it.
 3. **Slice.** Write small issues in the milestone, each like a medium one. A good slice goes through everything once and can go live by itself: "one product with a picture and a link to Etsy", not "all pictures" first and "all links" later.
 4. **Build the thinnest slice first,** put it live, look at it, and only then the next. What she sees will change the plan; change the issues with it.
 5. The idea issue stays open until the whole plan is live. It is where decisions and the next step are written down.
@@ -69,4 +69,4 @@ If she came with a wish of her own, do that. Mention what is waiting in one sent
 
 The issues are what counts; the board only shows them. An assistant that cannot open the board goes by the issues and says so, and nothing is lost.
 
-An assistant may write and edit issues, add the label `idea`, make milestones and move cards. It never adds or removes the label `kyle-approved`, and it closes an issue only when its change is live or she says so.
+An assistant may write and edit issues, add the label `idea`, make milestones and move cards. It closes an issue only when its change is live or she says so.

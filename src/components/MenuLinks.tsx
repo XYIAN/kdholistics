@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { outsideLink } from "@/components/ButtonLink";
+import SiteLink from "@/components/SiteLink";
 
 interface MenuLinksProps {
   items: { label: string; path: string }[];
@@ -23,9 +22,9 @@ export default function MenuLinks({ items, onFollow }: MenuLinksProps) {
     <ul className="menu-links">
       {items.map(({ label, path }) => (
         <li key={path}>
-          <Link href={path} aria-current={currentFor(path, pathname)} onClick={onFollow} {...outsideLink(path)}>
+          <SiteLink href={path} aria-current={currentFor(path, pathname)} onClick={onFollow}>
             {label}
-          </Link>
+          </SiteLink>
         </li>
       ))}
     </ul>
