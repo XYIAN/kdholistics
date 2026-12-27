@@ -10,25 +10,38 @@ const [repo, sha, headOwner, headBranch] = process.argv.slice(2);
 const dryRun = process.argv.includes("--dry-run");
 const gh = (...args) => execFileSync("gh", ["api", ...args], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
 const all = (path) => JSON.parse(gh("--paginate", "--slurp", path)).flat();
-/** The text of a file at a commit, only ever read as text. Null when it is not there; any other trouble stops the check. */
-const textAt = (file, commit) => {
+/** Null when it is not there. Any other trouble stops the check. */
+const ifThere = (...args) => {
   try {
-    return gh("-H", "Accept: application/vnd.github.raw+json", `repos/${repo}/contents/${file.split("/").map(encodeURIComponent).join("/")}?ref=${commit}`);
+    return gh(...args);
   } catch (error) {
     if (/HTTP 404/.test(error.stderr)) return null;
     throw error;
   }
 };
+/** The text of a file at a commit, only ever read as text. */
+const textAt = (file, commit) => ifThere("-H", "Accept: application/vnd.github.raw+json", `repos/${repo}/contents/${file.split("/").map(encodeURIComponent).join("/")}?ref=${commit}`);
+
+/**
+ * The commit just before the pull request that this one undoes. GitHub's button names the branch revert-<number>-<branch>.
+ * The name alone proves nothing: the pull request has to have been merged into the same branch.
+ */
+function stateBeforeUndone(base) {
+  const number = /^revert-(\d+)-/.exec(headBranch)?.[1];
+  const undone = number && JSON.parse(ifThere(`repos/${repo}/pulls/${number}`));
+  return undone?.merged && undone.base.ref === base ? JSON.parse(gh(`repos/${repo}/commits/${undone.merge_commit_sha}`)).parents[0].sha : undefined;
+}
 
 /** Checks that would be weaker with this pull request than where it started. */
 function findWeakerChecks(files, detail) {
   const touched = files.flatMap(({ filename, previous_filename }) => [filename, previous_filename]).filter((file) => file && isCheck(file));
   if (!touched.length) return [];
   const start = JSON.parse(gh(`repos/${repo}/compare/${detail.base.sha}...${sha}?per_page=1`)).merge_base_commit.sha;
+  const older = stateBeforeUndone(detail.base.ref);
   return [...new Set(touched)].flatMap((file) => {
     const after = textAt(file, sha);
-    // An undo brings back an older state, which may well have had fewer checks. It must never be held up.
-    const what = headBranch.startsWith("revert-") ? [] : weaker(file, textAt(file, start), after);
+    // An undo brings back what was there before, which may well have had fewer checks. Anything else is compared.
+    const what = older && textAt(file, older) === after ? [] : weaker(file, textAt(file, start), after);
     return [...what.map((words) => ({ code: WEAKER_CHECK, file, what: words })), ...(file === "package.json" && after && needsLicence(after) ? [NEEDS_LICENCE] : [])];
   });
 }
@@ -47,7 +60,7 @@ const reasons = [...findReasons(files), ...findWeakerChecks(files, detail)];
 if (!release && files.length !== detail.changed_files) reasons.push(INCOMPLETE);
 
 let state = "success";
-let description = release ? "A release: everything in it has passed the rules before." : "No rule stops this change.";
+let description = release ? "Between development and production: everything in it has passed the rules before." : "No rule stops this change.";
 let target = `${detail.html_url}/files`;
 if (reasons.length) {
   state = "failure";

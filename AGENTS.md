@@ -26,7 +26,7 @@ Never merge in any other way. Never merge a pull request you did not open, never
 
 **"This branch has conflicts".** Two changes touched the same lines, and the merge button stays grey. Merge the latest `development` into your branch, keep what both changes wanted, run the checks and push. If it is not clear which words should win, ask her.
 
-**Undoing a change that is live.** "To undo" in [`docs/publishing.md`](docs/publishing.md) says which way is right. If you do it by hand: a branch from the latest `development` whose name begins with `revert-`, `git revert -m 1 <the merge commit>` (without `-m 1` if it was squashed into one ordinary commit), run the checks, open a pull request as above, and publish.
+**Undoing a change that is live.** "To undo" in [`docs/publishing.md`](docs/publishing.md) says which way is right. If you do it by hand: a branch from the latest `development` named `revert-<number of the pull request>-...`, `git revert -m 1 <the merge commit>` (without `-m 1` if it was squashed into one ordinary commit), run the checks, open a pull request as above, and publish.
 
 **Several wishes.** Each time something is published it uses up a little of the site's monthly allowance, so publish wishes she has at the same time together.
 

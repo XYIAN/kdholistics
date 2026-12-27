@@ -53,7 +53,7 @@ Each release uses up a little of the site's monthly allowance. Several changes i
 
 **After a revert in `production`,** bring it back into `development` with a pull request from `production` to `development`. Without it the two versions disagree, and what was undone never comes back, also not when it is repaired. Then repair it in `development` and publish again. To get the undone changes back as they were, revert the revert.
 
-A branch that undoes something has a name that begins with `revert-`, as GitHub's button makes it. The rule against weaker checks ([KD-P06](rules.md#kd-p06)) does not hold it up.
+A branch that undoes something is named `revert-<number of the pull request>-...`, as GitHub's button makes it. Then the rule against weaker checks ([KD-P06](rules.md#kd-p06)) does not hold it up.
 
 ## To see the next version on your own computer
 

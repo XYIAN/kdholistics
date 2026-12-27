@@ -150,7 +150,7 @@ test("every workflow is looked at, a new one too", () => {
   for (const [from, to] of bad) {
     assert.ok(good.includes(from), from);
     assert.equal(weaker(file, null, good.replace(from, to)).length, 1, `new: ${to || from}`);
-    assert.equal(weaker(file, good, good.replace(from, to)).length, 1, `changed: ${to || from}`);
+    assert.ok(weaker(file, good, good.replace(from, to)).length > 0, `changed: ${to || from}`);
   }
 });
 

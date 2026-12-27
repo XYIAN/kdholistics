@@ -8,6 +8,20 @@ The check named `protected-files` reads every pull request. When something in it
 
 **When a rule itself is wrong,** the rule has to change first, in a pull request of its own. [KD-P06](#kd-p06) says how.
 
+## What this check does not see
+
+A green check means that none of these rules was broken, and no more. It does not see:
+
+- **Whether something is true, or good.** Words, prices, dates, health claims, and who is in a photo.
+- **A check that says less than its name.** A test can keep its name and test nothing. Only counting them is automatic.
+- **What a package does.** It sees that a package is new in a page, not what is inside one, and `package-lock.json` is too long for it to read.
+- **What a step from somebody else does** in a workflow, such as `uses: name/thing@v1`. It sees only which rights the workflow gives it.
+- **A forbidden thing in disguise,** put together from harmless pieces.
+- **Small settings files** it has no rule for, such as `.npmrc`.
+- **Settings outside this repository:** GitHub, Netlify, the web address, her shop.
+
+So read what you are about to send, and look at the pictures. Whoever finds a gap writes a test for it first, and then the rule.
+
 ## Files
 
 ### KD-P02
@@ -54,9 +68,14 @@ Then remove the original from the change, and use the new address in `src/conten
 
 **Why:** since nobody reads a change before it goes in, the checks are all there is. An assistant that cannot get a check to pass must not be able to solve that by switching it off.
 
-**What counts:** a file in `scripts/` or a workflow that goes; a job or a checking command that goes; `continue-on-error`, `|| true` or a new `if:` in a workflow; a rule in `scripts/rules.mjs` that is dropped or changed; fewer tests in a file, or a skipped one; a higher limit in `check-site.mjs`; a new entry in a list of known problems; a lint rule that is switched off; another meaning for `npm run lint`, `typecheck`, `test` or `build`. New checks, new rules and stricter limits are always welcome.
+**What counts:** a file in `scripts/` or a workflow that goes; a job or a checking command that goes; `continue-on-error`, `|| true` or a new `if:` in a workflow; a rule in `scripts/rules.mjs` that is dropped or changed; fewer tests in a file, or a skipped one; a higher limit in `check-site.mjs`; a new entry in a list of known problems; a lint rule that is switched off; another meaning for `npm run lint`, `typecheck`, `test` or `build`, or something new that npm runs beside them. New checks, new rules and stricter limits are always welcome.
 
-**The proper way:** put the check back and fix what it found. When a test is about something the site no longer has, replace it with a test of what it has instead. An undo is not held up: a branch whose name begins with `revert-`, as GitHub names them, is not asked about this rule.
+The settings that decide what is checked, built and sent to visitors count too:
+- **`netlify.toml`:** anything but another Node version, a new header or a redirect to a page of this site. A header that is there stays. Programs in `netlify/` are stopped as well: this site has no server.
+- **`tsconfig.json` and `next.config.js`:** types checked less strictly or in fewer files, and a build that passes with errors.
+- **Every file in `.github/workflows/`, also a new one:** `pull_request_target`, more rights to write, no `permissions:`, a secret that was not used before, or a job with the name of a required check.
+
+**The proper way:** put the check back and fix what it found. When a test is about something the site no longer has, replace it with a test of what it has instead. An undo is not held up: GitHub's **Revert** button names the branch `revert-<number>-...`, and when the checks are then exactly as they were just before pull request `<number>`, they pass. If a check was changed again since then, undo that change first.
 
 **If the check itself is wrong:** a pull request with only that change, and the reason in it. It stays red, and Kyle, who owns the repository, can merge past a red check on GitHub. That is on purpose the one thing that cannot be done alone.
 

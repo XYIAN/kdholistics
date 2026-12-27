@@ -38,10 +38,12 @@ const isPicture = (file) => /^public\/.*\.(jpe?g|png|webp|avif|gif|svg|hei[cf]|t
 const isGoodPicture = (file) => /^public\/images\/[^/]+\.(jpe?g|png|webp|avif)$/.test(file);
 
 /**
- * From development to production: all of it has passed these rules on its way into development.
+ * From development to production, or back after an undo on the website: all of it has passed these rules
+ * on its way into the one or the other.
  * @param pull GitHub's answer for one pull request
  */
-export const isRelease = ({ head, base }) => base.ref === "production" && head.ref === base.repo.default_branch && head.repo?.full_name === base.repo.full_name;
+export const isRelease = ({ head, base }) =>
+  head.repo?.full_name === base.repo.full_name && head.ref !== base.ref && [head.ref, base.ref].every((ref) => [base.repo.default_branch, "production"].includes(ref));
 
 /**
  * @param files entries of GitHub's "list pull request files" answer

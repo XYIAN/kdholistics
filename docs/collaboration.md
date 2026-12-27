@@ -56,9 +56,9 @@ It runs from `development` ([`pr-helper.yml`](../.github/workflows/pr-helper.yml
 
 When it fails, it says which rule stopped the change, with a code such as `KD-R03`, in the check itself and in one comment on the pull request. Each code leads to its section in [rules.md](rules.md): why the rule exists and the proper way to do the same thing. A test keeps the codes and the sections alike.
 
-**A release** from `development` to `production` passes it, because everything in it has passed before. `verify` and `accessibility` run again.
+**A release** from `development` to `production` passes it, because everything in it has passed before. So does the way back from `production` to `development` after an undo. `verify` and `accessibility` run again.
 
-**Its limits.** It is made to stop an assistant that wanders, not someone who sets out to cheat: a person with write access could write a workflow that reports a false result, or a test that checks less than its name says. And a rule that is wrong cannot be corrected without Kyle, who as the owner can merge past a red check. That is the one place where it takes him, and it is there on purpose.
+**Its limits.** It is made to stop an assistant that wanders, not someone who sets out to cheat: a test can check less than its name says. [What this check does not see](rules.md#what-this-check-does-not-see) has the list. And a rule that is wrong cannot be corrected without Kyle, who as the owner can merge past a red check. That is the one place where it takes him, and it is there on purpose.
 
 ## Settings
 
