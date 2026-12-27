@@ -140,7 +140,12 @@
     gap: 0;
     max-width: none;
     margin-top: var(--space-1);
-    padding: 0;
+    padding: 0 0 var(--space-1);
+    padding-inline-start: 0; // on its own too: the build makes the rule for other lists stronger than the line above
     list-style: none;
+  }
+
+  li:last-child {
+    border-bottom: 0;
   }
 }
