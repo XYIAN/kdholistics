@@ -8,7 +8,7 @@ export interface Event {
   lastDay?: string;
   time: string;
   description: string;
-  /** Where its button goes. Leave it out for the Contact page, with the booking calendar. */
+  /** Where its button goes. Leave it out for the Contact page. */
   link?: string;
 }
 

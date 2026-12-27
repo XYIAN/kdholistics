@@ -2,7 +2,7 @@ import Card, { Cards } from "@/components/Card";
 import { channels, type ChannelName } from "@/content/contact-details";
 import { reachable } from "@/lib/channels";
 
-/** Ways to reach Kas, each with a sentence. Without one, use <IconLinks>. */
+/** Ways to reach Kas, each with a sentence. */
 export default function ChannelCards({ cards, layout }: { cards: { channel: ChannelName; text: string }[]; layout?: "pairs" }) {
   return (
     <Cards layout={layout}>
