@@ -44,6 +44,19 @@ test("every link looks like one", () => {
   );
 });
 
+test("one email address on the whole site, and it is on every page that lists ways to reach her", () => {
+  const { channels, waysToReach } = content.find(([file]) => file === "src/content/contact-details.ts")[1];
+  const { socialCards } = content.find(([file]) => file === "src/content/social.ts")[1];
+  const address = channels.email.link.replace("mailto:", "");
+  assert.match(address, /^[^\s@]+@[^\s@]+$/, "src/content/contact-details.ts: `email` has no address.");
+  const found = all.flatMap(({ file, at, text }) => (text.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g) ?? []).map((one) => ({ file, at, one })));
+  none(found.filter(({ one }) => one !== address).map(({ file, at, one }) => `${file}: ${at} says ${one}, and contact-details.ts says ${address}. Write it there only.`));
+  // Kas on 2026-12-26: no such mailbox exists.
+  none(found.filter(({ one }) => /@(kdholistics|holistickas)\.com$/i.test(one)).map(({ file, at, one }) => `${file}: ${at} says ${one}, where no mail arrives.`));
+  assert.ok(waysToReach.some(({ channel }) => channel === "email"), "src/content/contact-details.ts: `waysToReach` leaves out the email.");
+  assert.ok(socialCards.some(({ channel }) => channel === "email"), "src/content/social.ts: `socialCards` leaves out the email.");
+});
+
 test("the booking calendar is one at Calendly", () => {
   const { bookingCalendar } = content.find(([file]) => file === "src/content/contact-details.ts")[1];
   assert.match(bookingCalendar, /^https:\/\/calendly\.com\/[\w-]+(\/[\w-]+)?\/?$/, "src/content/contact-details.ts: bookingCalendar must be an address at https://calendly.com/.");
