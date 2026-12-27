@@ -1,6 +1,5 @@
 import { Children } from "react";
-import Link from "next/link";
-import { outsideLink } from "@/components/ButtonLink";
+import SiteLink from "@/components/SiteLink";
 
 /** `fours`: 1, 2 or 4 beside each other, if that leaves none over. `pairs`: 1 or 2. Otherwise as many as fit. */
 export function Cards({ layout, children }: { layout?: "pairs" | "fours"; children: React.ReactNode }) {
@@ -31,9 +30,9 @@ export default function Card({ title, text, icon, href, action, row, level = 3, 
     <>
       <Heading>
         {href ? (
-          <Link href={href} className="card-link" {...outsideLink(href)}>
+          <SiteLink href={href} className="card-link">
             {title}
-          </Link>
+          </SiteLink>
         ) : (
           title
         )}

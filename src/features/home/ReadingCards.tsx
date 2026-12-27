@@ -19,7 +19,7 @@ export default function ReadingCards() {
             {readingsCopy.details}
             <span className="only-heard">: {title}</span>
           </Link>
-          <ButtonLink label={readingsCopy.button} about={title} href={shop} />
+          <ButtonLink label={readingsCopy.button} about={title} href={shop} opens={readingsCopy.shopOpens} />
         </li>
       ))}
     </ul>

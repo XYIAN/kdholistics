@@ -102,6 +102,17 @@ a {
   padding-inline: var(--page-edge);
 }
 
+// The mark on a link to another website, in the size of the words beside it.
+.leaves {
+  margin-left: 0.4em;
+  font-size: 0.75em;
+
+  .button &,
+  .button-quiet & {
+    margin-left: 0;
+  }
+}
+
 .only-heard {
   position: absolute;
   width: 1px;
