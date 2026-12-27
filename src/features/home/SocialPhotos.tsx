@@ -1,11 +1,12 @@
 import Image from "next/image";
 import ButtonLink from "@/components/ButtonLink";
 import Section from "@/components/Section";
-import { channels } from "@/content/contact-details";
+import { type Channel, channels } from "@/content/contact-details";
 import { homeCopy } from "@/content/home";
 import { siteImages } from "@/content/images";
 
 export default function SocialPhotos() {
+  const { name, link }: Channel = channels.instagram;
   return (
     <Section centred heading={homeCopy.socialHeading}>
       <ul className="social-photos">
@@ -15,9 +16,11 @@ export default function SocialPhotos() {
           </li>
         ))}
       </ul>
-      <div className="with-button">
-        <ButtonLink label={homeCopy.socialButton} about={channels.instagram.name} href={channels.instagram.link} />
-      </div>
+      {link && (
+        <div className="with-button">
+          <ButtonLink label={homeCopy.socialButton} about={name} href={link} />
+        </div>
+      )}
     </Section>
   );
 }

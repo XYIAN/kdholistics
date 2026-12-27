@@ -1,9 +1,14 @@
 .readings {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: var(--space-4) var(--space-2);
-  margin-top: var(--space-4);
+  max-width: 30rem;
+  margin: var(--space-4) auto 0;
   text-align: start;
+
+  @media (min-width: 48rem) {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    max-width: none;
+  }
 
   li {
     display: flex;
@@ -19,7 +24,6 @@
   }
 
   img {
-    width: 100%;
     transition: transform var(--slow) ease-out;
   }
 
@@ -49,14 +53,18 @@
   font-size: var(--text-lead);
 }
 
+// Square, whatever shape the photo has.
+.readings img,
+.reading-page img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
 .reading-page {
   display: grid;
   gap: var(--space-2) var(--space-5);
   padding-block: var(--space-2) var(--space-5);
-
-  img {
-    width: 100%;
-  }
 
   h2 {
     margin-top: var(--space-4);
