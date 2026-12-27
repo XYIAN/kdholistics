@@ -7,7 +7,7 @@ import { servicesOverview } from "@/content/services-overview";
 export default function ServicesOverviewPage() {
   return (
     <>
-      <PageTop title={servicesOverview.title} lead={servicesOverview.tagline} />
+      <PageTop title={servicesOverview.title} lead={servicesOverview.tagline} picture={servicesOverview.picture} />
       <Section>
         <Cards layout="pairs">
           {servicesOverview.services.map(({ slug, title, tagline, onServices, icon }) => (

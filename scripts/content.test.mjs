@@ -113,6 +113,23 @@ test("every photo on the home page says what is in it, and none is there twice",
   ]);
 });
 
+test("the older pages open with a photo, as her new ones do, and it says what is in it", () => {
+  const { picture } = content.find(([file]) => file === "src/content/credentials.ts")[1];
+  const tops = { "/services": servicesOverview.picture, "/credentials": picture, ...Object.fromEntries(servicePages.map((page) => [`/services/${page.slug}`, page.picture])) };
+  const photos = Object.entries(tops).filter(([, top]) => top !== "moon"); // the Moon Circles have a drawn moon
+  // A new page may start without one.
+  const withPhoto = ["/services", "/credentials", "/services/energy-work", "/services/holistic-healing", "/services/wellness-coaching"];
+  none([
+    ...withPhoto.filter((page) => page in tops && !tops[page]?.src).map((page) => `${page} has no photo at the top.`),
+    ...photos.filter(([, top]) => top?.src && top.alt.length < 10).map(([page]) => `${page}: "alt" must say what is in the photo, for people who cannot see it.`),
+  ]);
+});
+
+test("her name is written in one way: HolisticKas", () => {
+  // The one sentence on Home is hers, letter by letter, from her own site.
+  none(all.filter(({ at, text }) => /holistic kas/i.test(text) && at !== "homeCopy.heartText").map(({ file, at }) => `${file}: ${at} says "Holistic Kas"; the name is "HolisticKas".`));
+});
+
 test("an account without an address is shown nowhere, also not at the end of a page", () => {
   none(footerItems.filter(({ path }) => !path).map(({ label }) => `src/content/menu.ts: "${label}" leads nowhere.`));
   assert.match(readFileSync(`${root}src/content/menu.ts`, "utf8"), /filter\(\(\{ path \}\) => path\)/);

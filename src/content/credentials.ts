@@ -2,6 +2,7 @@
 
 export const title = "Credentials & Training";
 export const tagline = "A journey of continuous learning and growth";
+export const picture = { src: "/images/kas-portrait.webp", alt: "Kas smiling, in a dark red top" };
 
 export const cards = [
   {

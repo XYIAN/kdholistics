@@ -22,8 +22,8 @@ export interface ServiceContent {
   ctaHeading?: string;
   ctaText?: string;
   ctaButton: string;
-  /** Optional: draws a moon beside the title. */
-  picture?: "moon";
+  /** Optional: a photo beside the title, square or upright, or "moon" for a drawn one. `alt` says what is in it, for people who cannot see it. */
+  picture?: { src: string; alt: string } | "moon";
 }
 
 /** The same on every service page. */
@@ -32,12 +32,13 @@ export const benefitsHeading = "Benefits";
 export const energyWork: ServiceContent = {
   slug: "energy-work",
   icon: "pi pi-sun",
+  picture: { src: "/images/crystal-in-hands.webp", alt: "Two hands holding a large blue crystal" },
   onServices: "Experience transformative Reiki and energy healing sessions",
   title: "Energy Work",
   tagline: "Restore balance and vitality through powerful energy healing practices",
   aboutHeading: "About Energy Work",
   description:
-    "Energy work at Holistic Kas focuses on restoring and maintaining your body's natural energy flow. Through various modalities including Reiki, chakra balancing, and energy healing, we help clear blockages and promote harmony in your energetic system.",
+    "Energy work at HolisticKas focuses on restoring and maintaining your body's natural energy flow. Through various modalities including Reiki, chakra balancing, and energy healing, we help clear blockages and promote harmony in your energetic system.",
   approachesHeading: "Our Approaches",
   approaches: [
     { title: "Reiki Healing", description: "Traditional Japanese energy healing for balance and wellness", icon: "pi pi-heart" },
@@ -63,12 +64,13 @@ export const energyWork: ServiceContent = {
 export const holisticHealing: ServiceContent = {
   slug: "holistic-healing",
   icon: "pi pi-heart-fill",
+  picture: { src: "/images/twisted-candles.webp", alt: "Three burning candles on a mirrored tray, two of them twisted" },
   onServices: "Comprehensive wellness approaches for mind-body balance",
   title: "Holistic Healing",
   tagline: "Experience comprehensive wellness through natural healing practices",
   aboutHeading: "About Holistic Healing",
   description:
-    "At Holistic Kas, we embrace a comprehensive approach to healing that addresses the physical, emotional, mental, and spiritual aspects of well-being. Our holistic healing services are designed to support your body's natural healing abilities while promoting balance and harmony in all areas of your life.",
+    "At HolisticKas, we embrace a comprehensive approach to healing that addresses the physical, emotional, mental, and spiritual aspects of well-being. Our holistic healing services are designed to support your body's natural healing abilities while promoting balance and harmony in all areas of your life.",
   approachesHeading: "Our Approaches",
   approaches: [
     { title: "Natural Remedies", description: "Using nature's healing power for optimal wellness", icon: "pi pi-sparkles" },
@@ -94,12 +96,13 @@ export const holisticHealing: ServiceContent = {
 export const wellnessCoaching: ServiceContent = {
   slug: "wellness-coaching",
   icon: "pi pi-users",
+  picture: { src: "/images/kas-in-the-hills.webp", alt: "Kas outdoors above a dry valley, in a patterned shawl" },
   onServices: "Personalized guidance for optimal health and well-being",
   title: "Wellness Coaching",
   tagline: "Achieve your wellness goals with personalized guidance and support",
   aboutHeading: "About Wellness Coaching",
   description:
-    "Wellness coaching at Holistic Kas is a collaborative journey that empowers you to achieve your optimal health and well-being. Through personalized guidance and support, we help you develop sustainable lifestyle practices that align with your unique needs and goals.",
+    "Wellness coaching at HolisticKas is a collaborative journey that empowers you to achieve your optimal health and well-being. Through personalized guidance and support, we help you develop sustainable lifestyle practices that align with your unique needs and goals.",
   approachesHeading: "Our Approach",
   approaches: [
     { title: "Holistic Assessment", description: "Comprehensive evaluation of your wellness needs and goals", icon: "pi pi-chart-line" },
