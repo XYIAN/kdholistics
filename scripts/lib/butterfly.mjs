@@ -85,9 +85,9 @@ export async function checkButterfly(browser, url, routes) {
       await other.waitForTimeout(5500);
       const touched = await inTheWay(other);
       expect(!touched.length, `at ${top} px the butterfly landed on "${touched[0]}"`);
-      landed += await other.evaluate(() => { const r = document.querySelector(".butterfly").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
+      landed += await other.evaluate(() => { const r = document.querySelector(".butterfly").getBoundingClientRect(); return r.top >= document.querySelector(".site-header").getBoundingClientRect().bottom - 1 && r.bottom <= innerHeight + 1; });
     }
-    expect(landed > 0, "the butterfly does not follow the visitor down the page");
+    expect(landed === 3, `the butterfly came along to ${landed} of 3 places down the page only`);
     await lively.close();
   }
   return problems;

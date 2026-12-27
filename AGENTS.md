@@ -101,6 +101,7 @@ More in [`docs/security.md`](docs/security.md).
 | Get in Touch page (`/social`): words, which links | `src/content/social.ts` |
 | Links page: words, which links | `src/content/links.ts` |
 | Events, and the words around them | `src/content/events.ts` |
+| The quote of the day, behind the butterfly | `src/content/quotes.ts` |
 | Menu, on computers and phones | `src/content/menu.ts` |
 | The name of the site, the words on buttons every page has, the "not found" page | `src/content/every-page.ts` |
 | Which pictures are used, and what they show for people who cannot see them | `src/content/images.ts` |
@@ -140,6 +141,8 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 3. Link to it, or nobody will find it: add the name to `services` in `src/content/services-overview.ts`, or add an entry to `footerItems` or `menuItems` in `src/content/menu.ts`. Put it last unless she says otherwise. Ask her which if she did not say. `npm test` fails when nothing leads to it.
 4. In the pull request, note for Kyle that the page is new, so he can add it to the list of pages that must exist.
 5. Never invent services, credentials, health claims or prices.
+
+**Put her own quotes in.** `src/content/quotes.ts`. The quotes there are old, well-known ones, only until hers come ([#121](https://github.com/XYIAN/kdholistics/issues/121)). Hers need only `text` and `by: "Kas"`; ten are enough to start, and then the old ones go, unless she wants to keep some. Words by someone else must be old enough to be free, and you have to have read them at the source: write the book in `from` and the address in `checked`. Never from memory: many well-known quotes were never said by the one they are given to. If she does not know what to do next, this is a good thing to suggest, once.
 
 **Change or add a reading.** One block in `src/content/readings.ts` makes the card on the home page and the page `/readings/<slug>`. A new one needs its own product in her Squarespace shop first, because the button leads there, and a photo.
 

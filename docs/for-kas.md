@@ -70,6 +70,12 @@ Claude keeps the idea as a page on GitHub with what is decided, what is open and
 
 Nothing is built until you say so, and then in small steps that you can see one by one. [All ideas](https://github.com/XYIAN/kdholistics/issues?q=is%3Aopen+label%3Aidea) and the [board](https://github.com/users/XYIAN/projects/10) are there to look at any time. Anyone can read the ideas, so keep private things out of them.
 
+## When you do not know what to do next
+
+There is a butterfly on your website. Whoever presses it sees a quote of the day. The quotes are old, well-known ones, and they are only there until yours come: lines you say in readings, thoughts from your journal, what you would tell a friend. Ten are enough to start.
+
+> Put these in as quotes of the day: ...
+
 ## How long it takes
 
 - Claude making the change: usually minutes.
