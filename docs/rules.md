@@ -71,7 +71,7 @@ Then remove the original from the change, and use the new address in `src/conten
 **What counts:** a file in `scripts/` or a workflow that goes; a job or a checking command that goes; `continue-on-error`, `|| true` or a new `if:` in a workflow; a rule in `scripts/rules.mjs` that is dropped or changed; fewer tests in a file, or a skipped one; a higher limit in `check-site.mjs`; a new entry in a list of known problems; a lint rule that is switched off; another meaning for `npm run lint`, `typecheck`, `test` or `build`, or something new that npm runs beside them. New checks, new rules and stricter limits are always welcome.
 
 The settings that decide what is checked, built and sent to visitors count too:
-- **`netlify.toml`:** anything but another Node version, a new header or a redirect to a page of this site. A header that is there stays. Programs in `netlify/` are stopped as well: this site has no server.
+- **`netlify.toml`:** anything but another Node version, a new header or a redirect to a page of this site, also when `https://holistickas.com/` is written out. A header that is there stays. Programs in `netlify/` are stopped as well: this site has no server.
 - **`tsconfig.json` and `next.config.js`:** types checked less strictly or in fewer files, and a build that passes with errors.
 - **Every file in `.github/workflows/`, also a new one:** `pull_request_target`, more rights to write, no `permissions:`, a secret that was not used before, or a job with the name of a required check.
 
