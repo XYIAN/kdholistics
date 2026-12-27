@@ -6,7 +6,6 @@
 # ... except what Kas and her assistant change by themselves. The same list as OPEN in
 # scripts/protected-paths.mjs; a test keeps the two alike. Capital letters matter here.
 /src/content/
-/src/constants/
 /src/styles/
 /src/features/
 /src/components/
@@ -20,5 +19,5 @@
 /public/images/*.webp
 /public/images/*.avif
 
-# Inside those folders, but Kyle's: it collects email addresses and is switched off on purpose.
-/src/features/home/EmailSignup.tsx @XYIAN
+# Inside those folders, but Kyle's: which themes there are, and which one visitors see first.
+/src/styles/themes/_index.scss @XYIAN

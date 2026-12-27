@@ -1,5 +1,5 @@
-// Accessibility check: opens every page of the built site, runs axe (WCAG 2 A and AA rules) and tries the
-// menu with a keyboard.
+// Accessibility check: opens every page of the built site, runs axe (WCAG 2 A and AA rules) in
+// every theme, and tries the menu and the choices in the footer with a keyboard.
 // Usage: node scripts/check-a11y.mjs [--update]
 // Needs `npm install --no-save playwright @axe-core/playwright`.
 // scripts/known-a11y.json lists the problems that already existed, as "rule: element". Another event or
@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
+import { themes } from "../src/themes.ts";
 import { checkKeyboard } from "./lib/keyboard.mjs";
 import { VIEWPORTS, findRoutes, openSettled, pool, serve } from "./lib/site.mjs";
 
@@ -41,6 +42,7 @@ const findCovered = (page) =>
       const r = e.getBoundingClientRect();
       const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
       if (!top || e.contains(top) || top.contains(e)) continue;
+      if (top.closest(".card-link") && e.closest(".card")?.contains(top)) continue; // the link of a card lies over the whole card on purpose
       e.setAttribute("data-covered", i);
       covered.push({ selector: `[data-covered="${i}"]`, text: e.textContent.trim().slice(0, 60), by: `<${top.tagName.toLowerCase()} class="${top.getAttribute("class") ?? ""}">` });
     }
@@ -52,12 +54,22 @@ const jobs = findRoutes("out").flatMap((route) => Object.keys(VIEWPORTS).map((vi
 await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), async ({ route, view }) => {
   const context = await browser.newContext({ viewport: VIEWPORTS[view], reducedMotion: "reduce" });
   const page = await openSettled(context, site.url + route);
-  // The booking calendar is another company's page; its problems are not ours to fix.
-  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).exclude("iframe").analyze();
-  for (const v of violations)
-    for (const n of v.nodes) {
-      const problem = `${v.id}: ${await nameElement(page, String(n.target[0]))}`;
-      if (!found.has(problem)) found.set(problem, `${route} (${view}): ${v.help}. ${n.any[0]?.message ?? ""}\n          ${n.html.slice(0, 160)}`);
+  const tryAxe = async (where) => {
+    // The booking calendar is another company's page; its problems are not ours to fix.
+    const axe = new AxeBuilder({ page }).exclude("iframe");
+    const { violations } = await axe.withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    for (const v of violations)
+      for (const n of v.nodes) {
+        const problem = `${v.id}: ${await nameElement(page, String(n.target[0]))}`;
+        if (!found.has(problem)) found.set(problem, `${where}: ${v.help}. ${n.any[0]?.message ?? ""}\n          ${n.html.slice(0, 160)}`);
+      }
+  };
+  await tryAxe(`${route} (${view})`);
+  // The other themes have the same layout, so one width is enough.
+  if (view === "desktop")
+    for (const { id } of themes.slice(1)) {
+      await page.evaluate((id) => (document.documentElement.dataset.theme = id), id);
+      await tryAxe(`${route} (${id})`);
     }
   for (const { selector, text, by } of await findCovered(page)) {
     const problem = `covered: ${await nameElement(page, selector)}`;

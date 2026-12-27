@@ -42,19 +42,24 @@ Attach the photo to the same message; any size is fine. If Claude says it cannot
 **Add an event**
 > Add an event: Full Moon Circle, January 3rd, 2027, 7:00 PM to 9:30 PM. Description: "Join us to welcome the new year under the full moon."
 
-Say if older events should come off.
+The page puts events in order by itself. When one is over, it moves to "Past events" the next day. Ask if you want it gone altogether.
 
 **Change the colours**
 > Make the whole site feel a little warmer, more like honey and terracotta. Keep the text easy to read.
 
-Describe the feeling, or attach a picture you like. Expect to go back and forth once or twice.
+The site has a light and a dark version. Visitors see the one their phone or computer is set to and can switch at the top of every page, so say which one you mean if it is only one of them. Describe the feeling, or attach a picture you like. Expect to go back and forth once or twice.
+
+**Change a price or a reading**
+> The Soul Path Reading is $120 from now on.
+
+Change it in your Squarespace shop as well: that is where people pay, and the two do not know about each other.
 
 **Add a page**
 > Add a page called Sound Baths that looks like the Energy Work page. Put it on the Services page too. Here are the words: …
 
 Give it a line for under the title, a paragraph about it, three or four things you offer with a sentence each, the benefits, what the button should say, and one sentence for its card on the Services page. If you like, add a heading and a sentence to go above the button.
 
-The menu at the top fits five entries comfortably. If you want a sixth, tablets will show the menu button that phones have.
+The menu at the top is short, like on your own site. Phones show a button with two lines instead. Pages that are not in the menu are found through "Services" at the end of every page.
 
 **Think about something bigger**
 > I have an idea and want to think it through with you before anything gets built: a small shop for my candles. Write down what we decide, so that we can go on another day.

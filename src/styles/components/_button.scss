@@ -1,0 +1,57 @@
+.button,
+.button-quiet,
+.button-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: var(--control-size);
+  padding: 0.5rem var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font: 400 var(--text-body) / 1.25 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--quick) ease-out,
+    box-shadow var(--quick) ease-out,
+    background-color var(--quick) ease-out;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.button {
+  min-height: 3rem;
+  background: var(--accent);
+  color: var(--on-accent);
+
+  &:hover {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent);
+    transform: translateY(-1px);
+  }
+}
+
+.button-quiet,
+.button-icon {
+  border-color: var(--control-edge);
+  background: transparent;
+  color: var(--text);
+
+  &:hover {
+    background: var(--surface);
+  }
+}
+
+footer .button-quiet {
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.button-icon {
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  font-size: 1.125rem;
+}

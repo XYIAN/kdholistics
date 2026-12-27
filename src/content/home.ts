@@ -1,45 +1,25 @@
 // Text for the home page. Layout lives in src/features/home/HomePage.tsx.
-// `path` is the folder name under src/app/services/.
+// The readings and their prices are in readings.ts.
 
 export const homeCopy = {
-  title: "Holistic Kas",
-  line1: "Holistic Health & Wellness",
-  line2: "Nurturing Mind, Body, and Spirit",
-  heroButton: "Schedule Your Session",
-  servicesHeading: "Our Services",
-  learnMore: "Learn More",
-  aboutHeading: "About Us",
-  aboutText:
-    "Dedicated to providing holistic wellness solutions that nurture your complete well-being. Our approach combines traditional wisdom with modern practices.",
-  aboutButton: "Read More",
-  connectHeading: "Connect with Kas",
-  connectText: "Begin your wellness journey today",
-  connectButton: "Contact Kas",
+  /** On the photo. */
+  title: "Reconnect With the Wisdom Within You.",
+  /** The name of the page in search results and on the browser's tab. */
+  pageName: "Holistic Health & Wellness",
+  /** Under the name in search results. */
+  pageText: "A space for intentional healing and self-discovery, led by Kasaundra. Personalized numerology readings designed to support self-discovery, reflection, and alignment.",
+  heartHeading: "Heart Behind HolisticKas",
+  heartText:
+    "Holistic Kas is a space for intentional healing and self-discovery. Led by Kasaundra, a Doctor of Naturopathic Medicine in training, certified Reiki and Craniosacral practitioner, and numerologist, this work blends science, intuition, and ancient wisdom to support authentic self-care and aligned living.",
+  heartButton: "Learn more",
+  socialHeading: "Follow on social",
+  /** Leads to her Instagram. */
+  socialButton: "Social",
+  connectHeading: "Connect",
+  connectText: [
+    "Have a question, curiosity, or interest in working together?",
+    "Feel free to reach out — I’m always happy to connect.",
+    "Whether you’re looking for guidance, learning more about numerology, or exploring holistic offerings, this space is open.",
+  ],
+  connectButton: "Contact",
 };
-
-export const homeServices = [
-  {
-    title: "Holistic Healing",
-    description: "Comprehensive wellness approaches for mind-body balance",
-    icon: "pi pi-heart-fill",
-    path: "holistic-healing",
-  },
-  {
-    title: "Energy Work",
-    description: "Reiki and energy healing sessions",
-    icon: "pi pi-sun",
-    path: "energy-work",
-  },
-  {
-    title: "Moon Circles",
-    description: "Sacred gatherings for spiritual growth and connection",
-    icon: "pi pi-moon",
-    path: "moon-circles",
-  },
-  {
-    title: "Wellness Coaching",
-    description: "Personalized guidance for optimal health",
-    icon: "pi pi-users",
-    path: "wellness-coaching",
-  },
-];

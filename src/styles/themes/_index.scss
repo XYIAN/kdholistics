@@ -1,0 +1,49 @@
+@use "palettes/linen-light";
+@use "palettes/linen-dark";
+
+@mixin colours($palette) {
+  @each $name, $value in $palette {
+    --#{$name}: #{$value};
+  }
+}
+
+@mixin dark($palette) {
+  color-scheme: dark;
+  @include colours($palette);
+  --if-dark: inline;
+  --if-light: none;
+}
+
+@mixin light($palette) {
+  color-scheme: light;
+  @include colours($palette);
+  --if-dark: none;
+  --if-light: inline;
+}
+
+// Until someone chooses, the site goes by the device.
+:root {
+  @include light(linen-light.$palette);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark(linen-dark.$palette);
+  }
+}
+
+:root[data-theme="linen-light"] {
+  @include light(linen-light.$palette);
+}
+
+:root[data-theme="linen-dark"] {
+  @include dark(linen-dark.$palette);
+}
+
+.when-dark {
+  display: var(--if-dark);
+}
+
+.when-light {
+  display: var(--if-light);
+}

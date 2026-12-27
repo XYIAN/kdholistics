@@ -1,67 +1,80 @@
 # The look of the site
 
-Almost everything visual comes from one file, [`src/styles/theme.scss`](../src/styles/theme.scss). Change a value there and every place that uses it follows. Page files and `theme.ts` only point at these names, so nothing has to be changed twice, apart from the see-through colours noted below.
+**Base owns size, the theme owns colour, components own layout.** No component names a colour, so one palette changes the whole site.
 
-## Colours
+| To change | Edit |
+|---|---|
+| The colours of one theme | its file in `src/styles/themes/palettes/` |
+| Text sizes, spaces, corners, speed | `src/styles/base/_tokens.scss` |
+| The two typefaces | [`src/styles/fonts.ts`](../src/styles/fonts.ts) |
+| How a card, button or other part is laid out | its file in `src/styles/components/` |
+| Which themes can be picked, their names, and which comes first | `src/themes.ts` and `src/styles/themes/_index.scss` (needs Kyle) |
 
-| Name | Value in December 2026 | What it colours |
-|---|---|---|
-| `--color-primary-light` | `#faf6f0` cream | page background, lighter end |
-| `--color-primary-soft` | `#f5e6d3` sand | page background, deeper end |
-| `--color-card`, `--color-card-tint` | `#fff`, `#fdf8f3` | cards |
-| `--color-primary-main` | `#d4a373` honey | buttons, icons, borders |
-| `--color-primary-dark` | `#b08968` clay | darker end of buttons |
-| `--color-primary-text` | `#8b5e34` brown | headings, menu |
-| `--color-primary-text-dark` | `#6b4423` dark brown | ordinary text |
-| `--color-accent` and the four like it | lavender | Moon Circle parts of the site |
-| `--color-moon-heading`, `--gradient-moon-page`, `--gradient-moon-panel` | purples | Moon Circle event page |
-| `--color-card-shadow`, `--color-button-shadow`, `--color-sparkle-light`, `--color-sparkle-dark` | see-through honey and brown | soft shadows and sparkles. Written as separate numbers, so after a colour change bring them close to `--color-primary-main` and `--color-primary-dark` by hand |
+## The themes
 
-The page, card and button gradients are built from the names above, so they follow by themselves.
+| Name | For |
+|---|---|
+| `linen-light` | warm beige and dark brown, from Kas's own site. **What most people see first** |
+| `linen-dark` | the same browns at night |
 
-**The rule for text.** The two text colours must stay easy to read on the cream, sand and card colours: at least 4.5 to 1 contrast. `npm test` measures it and says which colour to move. `--color-primary-text` on sand is only just above the limit (4.57), so if the sand gets deeper, the text has to get darker.
+A new visitor gets the one their device is set to. The button in the header switches, and the browser remembers the choice.
 
-**Text on buttons** is not measured, and the brown on some honey buttons is already hard to read (the ones on the Events page set it in `src/features/events/EventpreviewCard.tsx`). If the buttons get darker, check that text and change it if needed. The same goes for `--color-primary-main` where it is used for words, such as the dates on the Events page.
+## The colours
 
-The colours of Instagram, Etsy and the other brands (in `src/content/contact.ts` and `src/constants/socialLinks.ts`) are those companies' own. Leave them.
+| Name | For |
+|---|---|
+| `page`, `surface`, `band` | the background, the cards on it, and the parts of a page that are set apart |
+| `text`, `text-soft` | words, and quieter words |
+| `link` | links, icons and dates |
+| `accent`, `on-accent` | the main button, and the words on it |
+| `edge` | quiet lines. Never the only sign of something |
+| `control-edge` | the border of buttons and fields |
+| `focus` | the ring around what the keyboard is on |
+| `glow` | the drawn moons, and the shadow under a card |
+| `on-photo`, `photo-shade` | words on a photo, and the shade under them. The same in both themes, because the photo is |
 
-## Turning a feeling into a change
+## Change the colours
 
-Change two to four main values (plus the shadows and sparkles that belong to them), not all of them, and keep the light-to-dark order.
+1. **Which theme?** If she names none, change both, so that they still belong together. Say so.
+2. Edit the values in the palette, as six-digit hex. Keep the change to a few values.
+3. Run `npm test`. A failure names the pair and its contrast, such as `link on page: 3.90, needs 4.5`. **Change the colour, never the test.**
+4. Look at the pictures of every page in the pull request. They show the light theme only: open the dark one yourself, or say that you did not.
 
 | She says | Try |
 |---|---|
-| Warmer | Move `primary-soft`, `primary-main` and `primary-dark` a little towards orange or red. Keep the text colours, or darken them slightly. |
-| Calmer, softer | Less saturated `primary-main` and `primary-dark`; `primary-soft` closer to `primary-light`. |
-| Fresher, more natural | Move `primary-main` and `primary-dark` towards sage green; keep the brown text. |
-| More contrast, easier to read | Darken `primary-text` and `primary-text-dark`. |
-| More room, airier | Raise `--spacing-lg` and `--spacing-xl` by a quarter. |
-| Softer shapes | Raise `--border-radius-md` and `--border-radius-lg`. |
-| Bigger text | Raise `--font-size-sm` first, then `--font-size-md`; look at the phone pictures. |
+| Warmer | `page`, `surface` and `band` a little towards red or brown; `glow` towards honey |
+| Calmer, softer | less saturated `accent` and `glow`; `surface` closer to `page` |
+| Fresher, more natural | `glow` and `link` towards green |
+| More contrast, easier to read | `text-soft` closer to `text` |
+| Brighter | ask first: the light half of the theme may be what she means |
+| More room, airier | raise `--space-4` and `--space-5` by a quarter |
+| Softer or sharper shapes | raise or lower `--radius` |
+| Bigger text | `--text-body` first, then `--text-lead` |
 
-An example of "a little warmer", checked against the rule for text:
+If she cannot decide, make one version, let her see the pictures, and adjust. Say which values changed in the pull request, so it is easy to go back.
 
-```scss
---color-primary-soft: #f7e3cf;
---color-primary-main: #d99a66;
---color-primary-dark: #b87f58;
---color-primary-text: #85552c;
-```
+## Add a theme
 
-**"The whole site" means the honey and brown pages.** The Moon Circle event page is purple and Get in Touch is pink on purpose, as far as anyone knows. Leave them, say so, and ask whether she wants them to match.
+This needs Kyle, because the list is a protected file. Colours come in pairs, `<family>-light` and `<family>-dark`, so that the button in the header has somewhere to go.
 
-If she cannot decide, make one version, let her see the pictures, and adjust. Say which names changed in the pull request, so it is easy to go back.
+1. **The list first.** Add both to `src/themes.ts`. An id never changes once the site is live: visitors' browsers remember it.
+2. **See it fail.** `npm test` now says which palettes are missing. That proves the test looks at the new theme.
+3. **Then the colours.** Copy both files of a family in `palettes/` under the new name and change the values. In `src/styles/themes/_index.scss`, copy its two `@use` lines and its two `:root[data-theme="…"]` blocks. The name is in each block **twice**.
+4. `npm test` until every pair of colours can be read, then the accessibility check, which tries every rule on every page in every theme.
 
-## Type
+With more than one family, visitors need a list to pick from as well. There was one: `git show 42c4a8f:src/components/ThemePicker.tsx`.
 
-The two typefaces are in [`src/styles/fonts.ts`](../src/styles/fonts.ts): `bodyFont` (Inter, all text and page headings) and `brandFont` (Playfair Display, the name in the menu). Any Google font can replace either one. Sizes, weights and line heights are in `theme.scss`.
+## Movement
+
+Parts of a page rise into place as they are scrolled to. This is in the stylesheets, so a page never waits for a script to become visible. **It stops for everyone whose device asks for less motion, and with the button in the footer.** Write transitions and animations as usual; `base/_motion.scss` stills them. Give a new part of a page the class `rises` and it joins in.
 
 ## Pictures
 
-[`src/content/images.ts`](../src/content/images.ts) says which picture is used for the background, the round logo, the About page and the night sky. Files go in `public/images/`: JPEG, PNG, WebP or AVIF, under 500 KB (under 300 KB is better).
+[`src/content/images.ts`](../src/content/images.ts) says which pictures are used. On the older pages they are shown as circles, so what matters has to be in the middle. On the home page they are whole. The large one has two cuts, one for computers and one for phones, with the title over the lower third; the photos of the readings are shown square, and the row above the Social button upright. Files go in `public/images/`: JPEG, PNG, WebP or AVIF, under 500 KB (under 300 KB is better). The moon on the Moon Circles pages is drawn by the stylesheet in the colours of the theme.
 
-What fits the site: natural light, warm or neutral tones, calm backgrounds. The background picture sits under a cream layer that covers most of it, so use something soft without words or faces.
+## What the tests check
 
-## Not covered by the theme
-
-The Get in Touch page (`src/styles/_socialPage.scss`) has its own pinks and greys. Some see-through whites and blacks used for glass effects and shadows, and a few purples deep inside the Moon Circle event page, are also still written where they are used. The Moon Circle event page also has a blue-violet button in the colour of the PrimeReact theme that `src/app/layout.tsx` loads. When one of these needs to change, use a name from `theme.scss` in its place, or add one.
+- Text is at least 4.5 to 1 on every background it can stand on; control edges and the focus ring at least 3 to 1 (WCAG AA).
+- Colours are written in the palettes and nowhere else.
+- Every theme that can be picked shows the colours of its own palette, and has a partner.
+- In a real browser: no accessibility problem on any page, in every theme, the theme of the device until someone chooses, and a chosen theme that is still there on the next page.

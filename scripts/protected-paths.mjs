@@ -6,8 +6,7 @@
 export const APPROVAL_LABEL = "kyle-approved";
 
 const OPEN = [
-  /^src\/content\//, // the words, events, menu and social links
-  /^src\/constants\//,
+  /^src\/content\//, // the words, events, services, menu and addresses
   /^src\/styles\//, // theme and page styles
   /^src\/app\/(.+\/)?page\.tsx$/, // pages, including new ones
   /^src\/app\/(.+\/)?page\.module\.css$/,
@@ -17,7 +16,7 @@ const OPEN = [
 ];
 
 const PROTECTED_INSIDE_OPEN = [
-  /^src\/features\/home\/EmailSignup\.tsx$/, // switched off on purpose, collects email addresses
+  /^src\/styles\/themes\/_index\.scss$/, // which themes there are, and which one visitors see first
 ];
 
 export const isProtected = (file) => !OPEN.some((r) => r.test(file)) || PROTECTED_INSIDE_OPEN.some((r) => r.test(file));
@@ -38,7 +37,7 @@ const RISKY = [
   ["KD-R04", "shows another website inside a page", /<(iframe|object|embed)\b|srcdoc/i],
   ["KD-R05", "sends or collects data", /\bfetch\(|XMLHttpRequest|sendBeacon|<form\b/i],
   ["KD-R06", "builds a part of the page by script", /createElement\(\s*["'`](script|iframe|form|object|embed)|(?<!dangerouslySet)innerHTML|insertAdjacentHTML|document\.write/i],
-  ["KD-R07", "uses a package the site does not already use", /from\s+["'](?!\.|@\/|react["']|next\/(image|link|navigation|font\/google)["']|framer-motion["']|prime(react|icons|flex)\b)[^"']+["']/],
+  ["KD-R07", "uses a package the site does not already use", /from\s+["'](?!\.|@\/|react["']|next\/(image|link|navigation|font\/google)["']|prime(react|icons)\b)[^"']+["']/],
   ["KD-R08", "has something that looks like a secret key", /\bsk[-_](live|test|ant|proj)[-_]?\w{8,}|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_\w{20,}|\bAIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY/],
   ["KD-R09", "reads a private setting", /process\.env/],
 ];

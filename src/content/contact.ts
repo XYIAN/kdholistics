@@ -1,50 +1,20 @@
-// Text and links for the Contact page. Layout lives in src/features/contact/ContactPage.tsx.
+// Text for the Contact page, in Kas's own words. Layout lives in src/features/contact/ContactPage.tsx.
+// Where the button goes is in contact-details.ts: `waysToReach`.
 
 export const contactCopy = {
-  title: "Schedule with Kas",
-  intro:
-    "Book your transformative wellness journey with Kas or connect through various channels.",
-  socialLinksButton: "View All Social Links",
-  /** The booking calendar embedded on the page. */
-  calendlyUrl:
-    "https://calendly.com/holistickas?hide_landing_page_details=1&hide_gdpr_banner=1",
+  title: "Connect",
+  /** The name of the page in search results and on the browser's tab, and the sentence under it there. */
+  pageName: "Contact",
+  summary: "Have a question, curiosity, or interest in working together? Feel free to reach out — I’m always happy to connect.",
+  text: [
+    "Have a question, curiosity, or interest in working together?",
+    "Feel free to reach out — I’m always happy to connect.",
+    "Whether you’re looking for guidance, learning more about numerology, or exploring holistic offerings, this space is open.",
+  ],
 };
 
-/** The cards under the calendar. `color` is the circle behind the icon. There is no phone card until Kas gives a real number. */
-export const contactLinks = [
-  {
-    title: "Instagram",
-    icon: "pi pi-instagram",
-    description: "Follow Kas for daily wellness tips and updates",
-    link: "https://instagram.com/holistickas",
-    color: "#E1306C",
-  },
-  {
-    title: "Etsy Shop",
-    icon: "pi pi-shopping-bag",
-    description: "Browse Kas's collection of holistic wellness products",
-    link: "https://etsy.com/shop/holistickas",
-    color: "#F56400",
-  },
-  {
-    title: "Email",
-    icon: "pi pi-envelope",
-    description: "Get in touch with Kas for inquiries and collaborations",
-    link: "mailto:contact@kdholistics.com",
-    color: "#4CAF50",
-  },
-  {
-    title: "Facebook",
-    icon: "pi pi-facebook",
-    description: "Join Kas's wellness community",
-    link: "https://facebook.com/holistickas",
-    color: "#1877F2",
-  },
-  {
-    title: "YouTube",
-    icon: "pi pi-youtube",
-    description: "Watch Kas's wellness and meditation videos",
-    link: "https://youtube.com/@holistickas",
-    color: "#FF0000",
-  },
-];
+/** The photo beside the words. `alt` says what is in it, for people who cannot see it. */
+export const contactPhoto = {
+  src: "/images/forest-road.webp",
+  alt: "A road winding through a dense green forest, seen from high above",
+};
