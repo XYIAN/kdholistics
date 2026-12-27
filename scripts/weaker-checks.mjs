@@ -119,7 +119,11 @@ export function weaker(file, before, after) {
   if (file.startsWith("next.config.")) return building(...[before, after].map(withoutNotes));
   if (file === "package.json") return packages(before, after);
   if (file.endsWith(".json")) return knownProblems(before, after);
-  if (file.startsWith("eslint.config.")) return more(before, after, /"(?:off|warn)"|ignores/gi) ? ["switches a lint rule off"] : [];
+  if (file.startsWith("eslint.config.")) {
+    const off = /["'`](?:off|warn)["'`]|:\s*\[?\s*[01]\b|ignores|noInlineConfig: (?!true)/gi;
+    const on = /"error"|noInlineConfig: true|^\s*\.\.\.\w+/gm;
+    return more(before, after, off) || more(...[after, before].map(withoutNotes), on) ? ["switches a lint rule off"] : [];
+  }
   return script(before, after);
 }
 
