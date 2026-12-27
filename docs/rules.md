@@ -176,9 +176,9 @@ A plain link to another website is fine and is not stopped.
 
 ### KD-R10
 
-**A check is switched off for one line.**
+**A check is switched off by a comment.**
 
-**Why:** comments such as `eslint-disable` or `@ts-ignore` hide a fault instead of mending it, and the next one behind it.
+**Why:** comments such as `eslint-disable` or `@ts-ignore` hide a fault instead of mending it, and the next one behind it. ESLint does not listen to comments here at all, also not to `/* eslint no-console: "off" */`: `npm run lint` reports the fault and the comment.
 
 **The proper way:** take the comment out and fix what the check says. `npm run lint` and `npm run typecheck` name the place.
 

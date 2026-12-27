@@ -40,7 +40,7 @@ test("a check does not learn to pass by itself", () => {
   assert.ok(change("eslint.config.mjs", "rules: {", 'rules: { "no-undef": "off",').length > 0);
   assert.ok(change("eslint.config.mjs", "noInlineConfig: true", "noInlineConfig: false").length > 0, "comments may switch rules off again");
   assert.ok(change("eslint.config.mjs", "export default defineConfig([", "export default defineConfig([\n  { files: [\"src/lib/**\"], linterOptions: { noInlineConfig: false } },").length > 0, "comments may do it in one folder");
-  for (const [from, to] of [["  linterOptions: { noInlineConfig: true },\n", ""], ['"no-console": "error", ', ""], ['"no-console": "error"', '"no-console": 0'], ['"no-console": "error"', "\"no-console\": 'off'"], ["  ...nextVitals,\n", ""]]) assert.ok(change("eslint.config.mjs", from, to).length > 0, `${from} becomes ${to || "nothing"}`);
+  for (const [from, to] of [["  { linterOptions: { noInlineConfig: true } },\n", ""], ['"no-console": "error", ', ""], ['"no-console": "error"', '"no-console": 0'], ['"no-console": "error"', "\"no-console\": 'off'"], ["  ...nextVitals,\n", ""]]) assert.ok(change("eslint.config.mjs", from, to).length > 0, `${from} becomes ${to || "nothing"}`);
   assert.deepEqual(change("eslint.config.mjs", '"import/no-cycle": "error"', '"import/no-cycle": "error", "no-alert": "error"'), []);
 });
 

@@ -23,7 +23,7 @@ const RISKY = [
   ["KD-R07", "uses a package the site does not already use", /^\+\s*(?:import\b|export\b[^"']*\bfrom\b|\}\s*from\b)[^"']*["'](?!\.|@\/|node:|react["']|next(?:\/(?:image|link|navigation|font\/google))?["']|prime(?:react|icons)\b)[^"']+["']/],
   ["KD-R08", "has something that looks like a secret key", /\bsk[-_](live|test|ant|proj)[-_]?\w{8,}|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_\w{20,}|\bAIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY/],
   ["KD-R09", "reads a private setting", /process\.env/],
-  ["KD-R10", "switches a check off for one line", /eslint-disable|@ts-(ignore|nocheck|expect-error)/],
+  ["KD-R10", "switches a check off with a comment", /eslint-disable|@ts-(ignore|nocheck|expect-error)/],
 ];
 
 /** Found by leavesSite and in moved files, not by a pattern alone: it depends on where the file is. */
