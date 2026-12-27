@@ -18,6 +18,11 @@ export default function QuoteOfTheDay() {
     dialog.current?.showModal();
   };
   const close = () => dialog.current?.close();
+  /** Browsers say this late. By then the visitor may have gone on. In Safari the focus may still be in the closed quote. */
+  const closed = () => {
+    const at = document.activeElement;
+    if (!at || at === document.body || dialog.current?.contains(at)) opener.current?.focus({ preventScroll: true });
+  };
 
   return (
     <>
@@ -26,7 +31,7 @@ export default function QuoteOfTheDay() {
       </button>
       <Butterfly label={quotesCopy.title} onPress={open} />
       {/* The browser's own dialog keeps the focus inside, and closes with Escape or a click beside it. Some browsers do not give the focus back. */}
-      <dialog ref={dialog} className="quote" aria-labelledby="quote-title" onClose={() => opener.current?.focus({ preventScroll: true })} closedby="any">
+      <dialog ref={dialog} className="quote" aria-labelledby="quote-title" onClose={closed} closedby="any">
         <div className="paper">
           <button type="button" className="button-icon" onClick={close}>
             <i className="pi pi-times" aria-hidden="true" />
