@@ -11,6 +11,7 @@ import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import { themes } from "../src/themes.ts";
 import { checkKeyboard } from "./lib/keyboard.mjs";
+import { checkButterfly } from "./lib/butterfly.mjs";
 import { checkMovement } from "./lib/movement.mjs";
 import { VIEWPORTS, findRoutes, openSettled, pool, serve } from "./lib/site.mjs";
 
@@ -81,7 +82,7 @@ await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), 
   await context.close();
 });
 const keyboard = await checkKeyboard(browser, site.url, findRoutes("out"));
-const movement = await checkMovement(browser, site.url);
+const movement = [...(await checkMovement(browser, site.url)), ...(await checkButterfly(browser, site.url, findRoutes("out")))];
 await browser.close();
 site.close();
 
