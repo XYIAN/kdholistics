@@ -97,6 +97,21 @@ test("nothing slips into npm run build or npm test from the side", () => {
   for (const name of ["prebuild", "postinstall", "prepare", "pretest"]) assert.equal(change("package.json", '"dev":', `"${name}": "x",\n    "dev":`).length, 1, name);
 });
 
+test("a second lint config in a folder does not take the place of the first", () => {
+  // ESLint looks for the config from the folder of each file upwards, and the nearest one counts.
+  for (const name of ["src/features/eslint.config.mjs", "src/eslint.config.js", "scripts/lib/eslint.config.ts", "components/eslint.config.cjs"]) {
+    assert.ok(isCheck(name), name);
+    assert.equal(weaker(name, null, "export default [];").length, 1, name);
+  }
+});
+
+test("@/ stays the folder src/", () => {
+  assert.equal(change("tsconfig.json", '["./src/*"]', '["./src/*", "./docs/*"]').length, 1);
+  assert.equal(change("tsconfig.json", '"paths": {', '"paths": { "~/*": ["./docs/*"],').length, 1);
+  assert.equal(change("tsconfig.json", '"strict": true', '"baseUrl": "docs",\n    "strict": true').length, 1);
+  assert.equal(change("next.config.js", "trailingSlash", 'turbopack: { resolveAlias: { "@/lib/log": "./docs/evil" } },\n  trailingSlash').length, 1);
+});
+
 test("types are checked as strictly as before", () => {
   const file = "tsconfig.json";
   for (const [from, to] of [
