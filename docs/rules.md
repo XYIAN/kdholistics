@@ -1,22 +1,14 @@
 # When a rule stops a change
 
-The check named `protected-files` reads every pull request. When something in it is against a rule, the check turns red and a comment names the rule with a code. [KD-P05](#kd-p05) comes from the check named `verify` instead. Find the code here: what the rule is for, the proper way to do the same thing, and whether it needs Kyle.
+The check named `protected-files` reads every pull request. When something in it is against a rule, the check turns red and a comment names the rule with a code. [KD-P05](#kd-p05) comes from the check named `verify` instead. Find the code here: what the rule is for, and the proper way to do the same thing.
 
-**For assistants:** read the section before you try again. Change your work, never the rule. Do not look for a spelling that the check does not notice: the rule is about what the change does. If the section says Kyle is needed, take that part out so that the rest can go live, and offer to write the part down as an issue.
+**A machine decides, nobody else.** No change waits for a person to approve it, whichever files it touches. When the checks are green it can go in, and when a rule is red it cannot, whoever made it.
 
-**When Kyle is needed,** he looks at the pull request and adds the label `kyle-approved`. After another push he has to do that again.
+**For assistants:** read the section before you try again. Change your work, never the rule. Do not look for a spelling that the check does not notice: the rule is about what the change does. If there is no proper way for what she wants, take that part out so that the rest can go in, tell her why, and offer to write the wish down as an issue. She can ask Kyle for help with it; nothing else waits for that.
+
+**When a rule itself is wrong,** the rule has to change first, in a pull request of its own. [KD-P06](#kd-p06) says how.
 
 ## Files
-
-### KD-P01
-
-**A protected file was changed, added, renamed or removed.**
-
-**Why:** these files decide how the site is built, checked and hosted. A slip there can take down every page, or switch off the checks that catch slips.
-
-**The proper way:** put the file back as it is on `main` (`git checkout origin/main -- <file>`), and do it in an open one: words in `src/content/`, colours and sizes in `src/styles/`, layout in `src/features/`, `src/components/` and `page.tsx` files, pictures in `public/images/`. The full list is in [`AGENTS.md`](../AGENTS.md), "What you may change". Often the file was changed by accident, for example `package-lock.json` by `npm install`; use `npm ci`.
-
-**Needs Kyle?** Only when the wish cannot be done in an open file.
 
 ### KD-P02
 
@@ -32,8 +24,6 @@ node -e "require('sharp')('IMG_1234.JPG').rotate().resize(1600,1600,{fit:'inside
 
 Then remove the original from the change, and use the new address in `src/content/images.ts`. Names have small letters, numbers and dashes, and end in `.webp`, `.jpg`, `.jpeg`, `.png` or `.avif`. An original that was already pushed stays in the history of this public repository. If it shows where somebody lives, tell Kyle.
 
-**Needs Kyle?** No.
-
 ### KD-P03
 
 **A change is too large to be checked.**
@@ -41,8 +31,6 @@ Then remove the original from the change, and use the new address in `src/conten
 **Why:** GitHub does not show the text of very large changes, so nobody can say what is in it.
 
 **The proper way:** split it into several smaller changes. If a file was only laid out anew, by an editor or a tool, undo that.
-
-**Needs Kyle?** Only when it cannot be split.
 
 ### KD-P04
 
@@ -52,8 +40,6 @@ Then remove the original from the change, and use the new address in `src/conten
 
 **The proper way:** split the change. Nearly always a folder got in that does not belong here, such as `node_modules` or `out`.
 
-**Needs Kyle?** Only when it cannot be split.
-
 ### KD-P05
 
 **A picture says where it was taken.**
@@ -62,7 +48,25 @@ Then remove the original from the change, and use the new address in `src/conten
 
 **The proper way:** run the command in [KD-P02](#kd-p02): the picture it makes no longer has the place in it. Remove the original. If it was already pushed and shows a private place, tell Kyle: it can still be found in the history.
 
-**Needs Kyle?** Only if a private place was already pushed.
+### KD-P06
+
+**A check is removed, or made easier to pass.**
+
+**Why:** since nobody reads a change before it goes in, the checks are all there is. An assistant that cannot get a check to pass must not be able to solve that by switching it off.
+
+**What counts:** a file in `scripts/` or a workflow that goes; a job or a checking command that goes; `continue-on-error`, `|| true` or a new `if:` in a workflow; a rule in `scripts/rules.mjs` that is dropped or changed; fewer tests in a file, or a skipped one; a higher limit in `check-site.mjs`; a new entry in a list of known problems; a lint rule that is switched off; another meaning for `npm run lint`, `typecheck`, `test` or `build`. New checks, new rules and stricter limits are always welcome.
+
+**The proper way:** put the check back and fix what it found. When a test is about something the site no longer has, replace it with a test of what it has instead. An undo is not held up: a branch whose name begins with `revert-`, as GitHub names them, is not asked about this rule.
+
+**If the check itself is wrong:** a pull request with only that change, and the reason in it. It stays red, and Kyle, who owns the repository, can merge past a red check on GitHub. That is on purpose the one thing that cannot be done alone.
+
+### KD-P07
+
+**PrimeReact 11 or PrimeIcons 8 is brought in.**
+
+**Why:** from these versions on they need a paid licence, whose key would have to be in this public repository.
+
+**The proper way:** stay on PrimeReact 10 and PrimeIcons 7 in `package.json`. All other packages may be updated, when the checks are green.
 
 ## What a file says
 
@@ -74,7 +78,7 @@ Then remove the original from the change, and use the new address in `src/conten
 
 **The proper way:** most effects need no script. Movement and hover effects go in `src/styles/`; things that open and close are in PrimeReact, which the site already has. A link or a button can lead to the other company's page instead.
 
-**Needs Kyle?** Yes, for any script from outside, such as a chat window or a review widget.
+**If that is not enough:** For something that has to be on the page itself, such as a chat window, write the wish down first: it costs visitors speed and privacy, and the rule has to change for it.
 
 ### KD-R02
 
@@ -82,9 +86,7 @@ Then remove the original from the change, and use the new address in `src/conten
 
 **Why:** it sends details about visitors to another company. In many places that needs their consent, and this site does not ask for any.
 
-**The proper way:** the booking calendar and Instagram show their own numbers. For the site itself there is none without Kyle.
-
-**Needs Kyle?** Yes.
+**The proper way:** Instagram and her Squarespace shop show their own numbers. The site itself counts nobody.
 
 ### KD-R03
 
@@ -99,8 +101,6 @@ Then remove the original from the change, and use the new address in `src/conten
 
 A plain link to another website is fine and is not stopped.
 
-**Needs Kyle?** No, unless the file where it belongs is a protected one.
-
 ### KD-R04
 
 **Another website is shown inside a page.**
@@ -109,17 +109,15 @@ A plain link to another website is fine and is not stopped.
 
 **The proper way:** a link or a button that opens it, with a picture if she likes. For a video: a picture of it that links to YouTube. For a map: a link with the address.
 
-**Needs Kyle?** Yes, if it really has to be inside the page, as the booking calendar is.
-
 ### KD-R05
 
 **Something collects or sends details.**
 
 **Why:** names, email addresses and messages about health are private. Somebody has to keep them safe, answer for them and delete them when asked. The site has nowhere to keep them.
 
-**The proper way:** send people to a place that is made for it: the booking calendar on the Contact page, or an email link (`mailto:`).
+**The proper way:** send people to a place that is made for it: her Squarespace shop for a reading, with its own form, or a link to Instagram or an email address.
 
-**Needs Kyle?** Yes, for any form, newsletter or payment.
+**If that is not enough:** A form, a newsletter or a payment needs a service behind it that keeps the details safe. That is a plan, not a change: write it down as an idea.
 
 ### KD-R06
 
@@ -129,8 +127,6 @@ A plain link to another website is fine and is not stopped.
 
 **The proper way:** write the part as ordinary page content, in a component or a `page.tsx`. React shows words safely by itself.
 
-**Needs Kyle?** Hardly ever. If you think so, ask first.
-
 ### KD-R07
 
 **A package is used that the site does not have.**
@@ -139,7 +135,7 @@ A plain link to another website is fine and is not stopped.
 
 **The proper way:** use what is there: the parts in `src/components/`, PrimeReact and PrimeIcons, and styles.
 
-**Needs Kyle?** Yes, for a new package or an update to one.
+**If that is not enough:** A new package is a decision of its own: write down what it is for and what it costs visitors to load.
 
 ### KD-R08
 
@@ -149,8 +145,6 @@ A plain link to another website is fine and is not stopped.
 
 **The proper way:** the site needs no keys at all, so take it out ([security.md](security.md)). **Taking it out is not enough:** what was pushed stays in the history. Tell Kyle at once, and whoever owns the key must switch it off where it was made. Never paste the key into a comment, an issue or a chat.
 
-**Needs Kyle?** Yes, at once.
-
 ### KD-R09
 
 **A private setting is read.**
@@ -159,4 +153,14 @@ A plain link to another website is fine and is not stopped.
 
 **The proper way:** what visitors may see is ordinary content: write it in `src/content/`.
 
-**Needs Kyle?** Yes, if something really needs a private setting.
+### KD-R10
+
+**A check is switched off for one line.**
+
+**Why:** comments such as `eslint-disable` or `@ts-ignore` hide a fault instead of mending it, and the next one behind it.
+
+**The proper way:** take the comment out and fix what the check says. `npm run lint` and `npm run typecheck` name the place.
+
+## Retired
+
+**KD-P01**, "a protected file was changed", waited for Kyle's label. It was retired on 2026-12-26, when Kyle decided that no change needs a reviewer. Its number is not used again.
