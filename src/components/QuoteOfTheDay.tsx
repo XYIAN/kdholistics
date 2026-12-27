@@ -18,9 +18,10 @@ export default function QuoteOfTheDay() {
     dialog.current?.showModal();
   };
   const close = () => dialog.current?.close();
-  /** Browsers say this late. By then most have given the focus back, and the visitor may have gone on. */
+  /** Browsers say this late. By then the visitor may have gone on. In Safari the focus may still be in the closed quote. */
   const closed = () => {
-    if (document.activeElement === document.body) opener.current?.focus({ preventScroll: true });
+    const at = document.activeElement;
+    if (!at || at === document.body || dialog.current?.contains(at)) opener.current?.focus({ preventScroll: true });
   };
 
   return (
