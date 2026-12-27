@@ -9,6 +9,7 @@
 //   6. a link in the built pages that goes nowhere, however its address was put together
 //   7. a page that has become slow to load on a phone, because of its pictures, scripts, styles and fonts together
 //   8. a picture that says where it was taken
+//   9. the list of pages for search engines naming a page that is not there, or leaving one out
 // Known problems that already existed are listed in scripts/known-issues.json so the check
 // passes today but fails on anything new. Remove an entry when the problem is fixed.
 import fs from "node:fs";
@@ -92,10 +93,12 @@ for (const f of walk(path.join(root, "public")).filter((f) => /\.(png|jpe?g|webp
 for (const route of known.requiredPages)
   if (!exists(route)) problems.push({ kind: "missing-page", key: route, msg: `page ${route} is not in the build` });
 
+const pages = walk(path.join(root, "out")).filter((f) => path.basename(f) === "index.html" && !/\/(404|_not-found)\//.test(rel(f)));
+const routeOf = (file) => rel(path.dirname(file)).replace(/^out/, "") || "/";
 const checked = new Set(linkRefs.keys());
-for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) === "index.html" && !/\/(404|_not-found)\//.test(rel(f)))) {
+for (const file of pages) {
   const html = fs.readFileSync(file, "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
-  const route = rel(path.dirname(file)).replace(/^out/, "") || "/";
+  const route = routeOf(file);
   for (const [what, pattern] of [["title", /<title>[^<]+<\/title>/], ["description", /<meta name="description" content="[^"]+"/], ["heading", /<h1[^>]*>\s*[^<\s]/]])
     if (!pattern.test(html)) problems.push({ kind: "empty-page", key: `${route} ${what}`, msg: `page ${route} has no ${what} in its HTML` });
   // Without a title of its own a page gets the site's name, which only the Links page is called.
@@ -113,13 +116,22 @@ for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) =
   }
 }
 
+const sitemapFile = path.join(root, "out/sitemap.xml");
+if (fs.existsSync(sitemapFile)) {
+  const tidy = (route) => route.toLowerCase().replace(/\/$/, "") || "/";
+  const listed = new Set([...fs.readFileSync(sitemapFile, "utf8").matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => tidy(m[1])));
+  const built = new Set(pages.map((file) => tidy(routeOf(file))));
+  for (const route of listed) if (!built.has(route)) problems.push({ kind: "sitemap", key: route, msg: `the list for search engines (src/app/sitemap.ts) names ${route}, which is no page` });
+  for (const route of built) if (!listed.has(route)) problems.push({ kind: "sitemap", key: route, msg: `the list for search engines (src/app/sitemap.ts) leaves out ${route}` });
+}
+
 let heaviest = { total: 0 };
 const sent = new Map(); // file -> bytes
 const bytesSent = (file) => {
   if (!sent.has(file)) sent.set(file, /\.(html|js|css|svg)$/.test(file) ? gzipSync(fs.readFileSync(file)).length : fs.statSync(file).size);
   return sent.get(file);
 };
-for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) === "index.html" && !/\/(404|_not-found)\//.test(rel(f)))) {
+for (const file of pages) {
   // Everything the page itself asks for. noModule scripts are for browsers from before 2018.
   const html = fs.readFileSync(file, "utf8").replace(/<script[^>]*\snoModule[^>]*>/gi, "");
   // Of a photo in several cuts, a visitor gets one. The heaviest counts.
@@ -128,7 +140,7 @@ for (const file of walk(path.join(root, "out")).filter((f) => path.basename(f) =
   );
   const parts = new Set([...html.replace(/<picture>[\s\S]*?<\/picture>/g, "").matchAll(/<(?:img|script|link)\b[^>]*?\s(?:src|href)="(\/(?:_next|images)\/[^"?]+)/g)].map((m) => path.join(root, "out", m[1])).filter((f) => fs.existsSync(f)));
   const total = [file, ...parts, ...cuts.filter(Boolean)].reduce((sum, f) => sum + bytesSent(f), 0);
-  const route = rel(path.dirname(file)).replace(/^out/, "") || "/";
+  const route = routeOf(file);
   heaviest = total > heaviest.total ? { route, total } : heaviest;
   if (total > MAX_PAGE_BYTES) problems.push({ kind: "heavy-page", key: route, msg: `page ${route} is ${(total / 1024).toFixed(0)} KB to load (limit ${MAX_PAGE_BYTES / 1024} KB): a new picture is the likely cause` });
 }

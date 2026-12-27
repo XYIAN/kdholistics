@@ -14,7 +14,7 @@ const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "check-si
 
 const filled = '<html><head><title>T</title><meta name="description" content="D"/></head><body><h1 class="x">H</h1></body></html>';
 
-function run(source, { home = filled, event = filled, big = 1, menuPath = "/events/moonCircles", photo } = {}) {
+function run(source, { home = filled, event = filled, big = 1, menuPath = "/events/moonCircles", photo, sitemap } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-site-"));
   const write = (file, text) => {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -27,6 +27,7 @@ function run(source, { home = filled, event = filled, big = 1, menuPath = "/even
   write("out/events/moonCircles/index.html", event);
   write("public/images/Logo.png", "x");
   for (const n of [1, 2]) write(`out/images/big-${n}.webp`, "x".repeat(big));
+  if (sitemap) write("out/sitemap.xml", sitemap.map((route) => `<url><loc>https://example.com${route}</loc></url>`).join(""));
   if (photo) write("public/images/photo.webp", photo);
   const result = spawnSync(process.execPath, [script], { cwd: dir, encoding: "utf8" });
   fs.rmSync(dir, { recursive: true, force: true });
@@ -110,4 +111,10 @@ test("a photo that says where it was taken fails, also in another format, and on
     assert.match(stdout, /ERROR\s+public\/images\/photo\.webp says where it was taken \(KD-P05/);
   }
   assert.equal(run("", { photo: await plain().jpeg().withExif({ IFD0: { Make: "Phone" } }).toBuffer() }).status, 0);
+});
+
+test("the list for search engines names every page, and nothing else", () => {
+  assert.equal(run("", { sitemap: ["/", "/events/mooncircles/"] }).status, 0);
+  assert.match(run("", { sitemap: ["/"] }).stdout, /ERROR\s+the list for search engines .* leaves out \/events\/mooncircles/);
+  assert.match(run("", { sitemap: ["/", "/events/mooncircles/", "/readings/[slug]/"] }).stdout, /ERROR\s+the list for search engines .* names \/readings\/\[slug\]/);
 });
