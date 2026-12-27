@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { allContent } from "./lib/content.mjs";
+import { samePlace, wrongWithPayLink } from "./lib/pay.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const content = await allContent();
@@ -95,8 +96,8 @@ test("every reading has a price, a photo with words for it, and a place where it
   const slugs = readings.map(({ slug }) => slug);
   none([
     ...readings.filter(({ price }) => !/^\$\d{1,4}(\.\d\d)?$/.test(price)).map(({ title, price }) => `src/content/readings.ts: "${title}" has the price "${price}". Write it like "$44.40".`),
-    ...readings.filter(({ shop }) => !/^https:\/\/[\w.-]+\/./.test(shop)).map(({ title }) => `src/content/readings.ts: "${title}" needs the address of its page in the shop, starting with "https://".`),
-    ...readings.filter(({ shop }, i) => readings.findIndex((other) => other.shop === shop) !== i).map(({ title }) => `src/content/readings.ts: "${title}" leads to the shop page of another reading. People would buy the wrong one.`),
+    ...readings.filter(({ shop }) => wrongWithPayLink(shop)).map(({ title, shop }) => `src/content/readings.ts: "${title}": ${wrongWithPayLink(shop)}`),
+    ...readings.filter(({ shop }, i) => readings.findIndex((other) => samePlace(other.shop, shop)) !== i).map(({ title }) => `src/content/readings.ts: "${title}" leads to the shop page of another reading. People would buy the wrong one.`),
     ...readings.filter(({ photo }) => !existsSync(`${root}public${photo.src}`) || !photo.alt).map(({ title }) => `src/content/readings.ts: "${title}" needs a photo from public/images/, and "alt" words that say what is in it.`),
     ...readings.filter(({ includes }) => !includes.length).map(({ title }) => `src/content/readings.ts: "${title}" does not say what it includes.`),
     ...slugs.filter((slug, i) => slugs.indexOf(slug) !== i || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)).map((slug) => `src/content/readings.ts: the slug "${slug}" must be small letters, numbers and dashes, and not be used twice.`),
@@ -111,6 +112,23 @@ test("every photo on the home page says what is in it, and none is there twice",
     ...photos.filter(({ alt }) => alt.length < 10).map(({ src }) => `${src}: "alt" must say what is in the photo, for people who cannot see it.`),
     ...photos.filter(({ src }, i) => photos.findIndex((other) => other.src === src) !== i).map(({ src }) => `${src} is on the home page twice.`),
   ]);
+});
+
+test("the older pages open with a photo, as her new ones do, and it says what is in it", () => {
+  const { picture } = content.find(([file]) => file === "src/content/credentials.ts")[1];
+  const tops = { "/services": servicesOverview.picture, "/credentials": picture, ...Object.fromEntries(servicePages.map((page) => [`/services/${page.slug}`, page.picture])) };
+  const photos = Object.entries(tops).filter(([, top]) => top !== "moon"); // the Moon Circles have a drawn moon
+  // A new page may start without one.
+  const withPhoto = ["/services", "/credentials", "/services/energy-work", "/services/holistic-healing", "/services/wellness-coaching"];
+  none([
+    ...withPhoto.filter((page) => page in tops && !tops[page]?.src).map((page) => `${page} has no photo at the top.`),
+    ...photos.filter(([, top]) => top?.src && top.alt.length < 10).map(([page]) => `${page}: "alt" must say what is in the photo, for people who cannot see it.`),
+  ]);
+});
+
+test("her name is written in one way: HolisticKas", () => {
+  // The one sentence on Home is hers, letter by letter, from her own site.
+  none(all.filter(({ at, text }) => /holistic kas/i.test(text) && at !== "homeCopy.heartText").map(({ file, at }) => `${file}: ${at} says "Holistic Kas"; the name is "HolisticKas".`));
 });
 
 test("an account without an address is shown nowhere, also not at the end of a page", () => {

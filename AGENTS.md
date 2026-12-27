@@ -120,7 +120,7 @@ More in [`docs/security.md`](docs/security.md).
 | Styles of cards, buttons, the top of a page and so on | `src/styles/components/`, shared by all pages |
 | Moon Circle event page (`/events/moonCircles`) | `src/content/moon-circle-event.ts` |
 
-To find a sentence, search the repository for a few of its words. Prices are in `src/content/readings.ts` and nowhere else. People pay in her Squarespace shop, so a price that changes here has to change there too: say so.
+To find a sentence, search the repository for a few of its words. Prices are in `src/content/readings.ts` and nowhere else. People pay at the address in `shop`, today her Squarespace shop, so a price that changes here has to change there too: say so.
 
 ## Recipes
 
@@ -130,7 +130,7 @@ Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `ad
 
 **Swap a picture.** Add the new file to `public/images/` under a new lowercase name with dashes, such as `kas-portrait.webp`. The ending too: `IMG_1234.JPG` is stopped (`KD-P02`), and the command below makes a good one of it. Resize it first to at most 1600 pixels on its longest side and save it as WebP or JPEG; aim for under 300 KB (over 500 KB fails). Remove location data: converting to WebP with `sharp` does, and it comes with the site's packages:
 `node -e "require('sharp')('in.jpg').rotate().resize(1600,1600,{fit:'inside',withoutEnlargement:true}).webp({quality:80}).toFile('public/images/kas-portrait.webp')"`
-Then change the address in `src/content/images.ts`, and `alt` beside it if it describes the old picture. Pictures on the older pages are shown as circles: check that what matters is in the middle. On the home page the photos are whole: the row above her Instagram button takes upright ones (640 by 800 pixels), and the large one at the top has two cuts, `wide` (1600 pixels) and `tall` (900, for phones), and the title covers its lower third, so keep the face above that. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
+Then change the address in `src/content/images.ts`, and `alt` beside it if it describes the old picture. The photo at the top of a service page, of Services and of Credentials is in the file with the words of that page, as `picture`. It is shown square, on phones a little wider than high: check that what matters is in the middle. On the home page the photos are whole: the row above her Instagram button takes upright ones (640 by 800 pixels), and the large one at the top has two cuts, `wide` (1600 pixels) and `tall` (900, for phones), and the title covers its lower third, so keep the face above that. If you cannot get at the picture she attached, ask her to attach it to a "Swap a photo" issue on GitHub. Before using a photo of other people, ask whether they agreed to be on the website.
 
 **Add an event.** Copy a whole `{ ... },` entry in `src/content/events.ts` and fill in her title, date, time and description. Write the date as year-month-day, `"2027-01-03"`; the page shows "January 3rd, 2027". For more than one day, add `lastDay: "2027-01-05"`. The button goes to the Contact page; add `link` only if she gives another address. The page puts events in order by itself, soonest first, and moves an event to "Past events" the day after. Remove one only if she asks.
 
@@ -147,20 +147,26 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 **Change the menu.** `src/content/menu.ts`. `menuItems` is the menu, `footerItems` the end of every page, which also leads to what is not in the menu. The menu is short on purpose, like on her own site; up to five short entries fit. Phones show a button with two lines instead, which turn into an X.
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
-1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. `slug` becomes its address, `/services/<slug>`: small letters, numbers and dashes. Leave out `ctaHeading` and `ctaText` if she gave none, and `onServices` if she gave no sentence for that card: it then shows the line under the title. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file.
+1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. `slug` becomes its address, `/services/<slug>`: small letters, numbers and dashes. Leave out `ctaHeading` and `ctaText` if she gave none, and `onServices` if she gave no sentence for that card: it then shows the line under the title. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file. `picture` is the photo beside the title: take hers, or leave it out.
 2. Add the new name to `servicePages` at the end of that file. That makes the page. There is no page file to write.
 3. Link to it, or nobody will find it: add the name to `services` in `src/content/services-overview.ts`, or add an entry to `footerItems` or `menuItems` in `src/content/menu.ts`. Put it last unless she says otherwise. Ask her which if she did not say. `npm test` fails when nothing leads to it.
 4. Add its address to `requiredPages` in `scripts/known-issues.json`, so that it cannot disappear unnoticed.
 5. Never invent services, credentials, health claims or prices.
 
-**Change or add a reading.** One block in `src/content/readings.ts` makes the card on the home page and the page `/readings/<slug>`. A new one needs its own product in her Squarespace shop first, because the button leads there, and a photo. Any shape works; it is shown square. To stop offering one, take out its block, and its address in `requiredPages` in `scripts/known-issues.json`. A new one gets its address there.
+**Change or add a reading.** One block in `src/content/readings.ts` makes the card on the home page and the page `/readings/<slug>`. A new one needs a place where people pay for it first (see below), because the button leads there, and a photo. Any shape works; it is shown square. To stop offering one, take out its block, and its address in `requiredPages` in `scripts/known-issues.json`. A new one gets its address there.
+
+**Change where people pay for a reading.** `shop` in its block in `src/content/readings.ts` is the whole address where the button leads: a product in her Squarespace shop (`https://holistic-kas.squarespace.com/services-store/p/...`), a Stripe payment link (`https://buy.stripe.com/...`) or a Square payment link (`https://square.link/u/...`). Change that one line; the other readings stay as they are. Before you do:
+- She makes the link in her own account. You need the link and nothing else: never a key, a password or access to her account, and never Stripe's or Square's script or button inside a page ([KD-R01](docs/rules.md#kd-r01)).
+- Ask her how buyers give their birth name and birthday. Her Squarespace shop has a form for that, Stripe and Square have not, and it cannot be on this site ([KD-R05](docs/rules.md#kd-r05)). If there is no other way, advise her to leave the reading at Squarespace. The last sentence of `delivery` in the same file speaks of that form.
+- The price there and here must be the same. You cannot see hers: ask her to look, and to open the link once herself.
+`npm test` stops a link for trying out, an address that is no place to pay, and two readings with the same one.
 
 **Remove a page.** You can take its cards and its menu entry away alone. Tell her that the page is then out of sight, but still there for anyone who has its address or finds it in a search. To remove it for good, only when she says exactly that: also take away its page or its block, and its address in `requiredPages` in `scripts/known-issues.json`. Links to it from outside then lead to "Page Not Found": tell her.
 
 ## Traps
 
 - `/services/moon-circles` (no page leads to it at the moment) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
-- `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp` and `hk-bg-lg2.webp` are the originals of pictures in use or used before; keep them all.
+- `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp`, `hk-bg-lg2.webp` and `lotus-round.webp` are the originals of pictures in use or used before; keep them all.
 - `npm test` reads everything in `src/content/` and says in plain words what is wrong: an empty text, a link that is none, a made-up number, a date that does not exist, a service without a card.
 - All pages share the same parts, so a change to a card or a button shows everywhere. Look at the pictures of all pages, not only yours.
 - A colour written anywhere but in a palette fails `npm test`, also one written by its name, such as `white`. So does an icon name that PrimeIcons does not have. So does `var()` inside `@media (...)`, where it never works.

@@ -10,7 +10,7 @@ export const moonCircles: ServiceContent = {
   tagline: "Connect with lunar wisdom and community in sacred gathering spaces",
   aboutHeading: "About Moon Circles",
   description:
-    "Moon Circles at Holistic Kas are sacred gatherings that honor the lunar cycles and their influence on our lives. These intimate ceremonies provide a space for connection, reflection, and intentional manifestation work.",
+    "Moon Circles at HolisticKas are sacred gatherings that honor the lunar cycles and their influence on our lives. These intimate ceremonies provide a space for connection, reflection, and intentional manifestation work.",
   aboutExtra:
     "Each circle combines meditation, ritual, sharing, and energy work to create a powerful container for transformation and community connection.",
   approachesHeading: "Circle Elements",

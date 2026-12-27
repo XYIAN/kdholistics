@@ -57,7 +57,18 @@ The site has a light and a dark version. Visitors see the one their phone or com
 **Change a price or a reading**
 > The Soul Path Reading is $120 from now on.
 
-Change it in your Squarespace shop as well: that is where people pay, and the two do not know about each other.
+Change it where people pay as well, which is your Squarespace shop today: the two do not know about each other.
+
+**Change where people pay for a reading**
+> People should pay for the Karmic Patterns Reading through Stripe from now on. This is the payment link: …
+
+Each reading has its own address for paying: its page in your Squarespace shop, a payment link from Stripe, or a payment link from Square. You can move one reading and leave the others.
+
+1. Make the link in your own Stripe or Square account, with the same price as on the website.
+2. Give Claude the link, and nothing else. **Never a key or a password**, even if a page offers you one. A payment link is meant to be public; a key is not.
+3. Decide first how people give you their birth name and birthday. Your Squarespace shop asks for them with its form. Stripe and Square do not have that form, and this website must not collect such things. Without another way, leave the readings at Squarespace.
+
+A link for trying out, which takes no real money, does not get onto the website: the checks stop it.
 
 **Add a page**
 > Add a page called Sound Baths that looks like the Energy Work page. Put it on the Services page too. Here are the words: …

@@ -86,6 +86,10 @@ test("how the website is built and sent does not change unnoticed", () => {
   assert.equal(weaker("netlify/functions/mail.mjs", null, "export default () => {}").length, 1, "a program on the server");
   assert.equal(weaker("public/_redirects", null, "/* https://x.example/:splat 200").length, 1);
   assert.deepEqual(weaker("public/_redirects", null, "/old /services 301"), []);
+  // Her own address is this website, also written out. One that only begins like it is not.
+  const to = (address) => says(`${now}\n[[redirects]]\n  from = "/old"\n  to = "${address}"\n`).length + weaker("public/_redirects", null, `/old ${address} 301`).length;
+  for (const own of ["https://holistickas.com/", "https://holistickas.com/:splat", "https://holistickas.com"]) assert.equal(to(own), 0, own);
+  for (const other of ["https://holistickas.com.x.example/", "https://holistickas.com@x.example/", "https://x.example/holistickas.com/", "//x.example/", "https://holistickas.community/"]) assert.equal(to(other), 2, other);
   assert.ok(["netlify/functions/mail.mjs", "public/_redirects", "public/_headers"].every(isCheck));
 });
 
@@ -131,7 +135,7 @@ test("a second settings file does not take the place of the first", () => {
 test("every workflow is looked at, a new one too", () => {
   const file = ".github/workflows/new.yml";
   const good = "name: New\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  hello:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hello\n";
-  assert.ok([file, ".github/workflows/label-changed.yml", ".github/workflows/x.yaml", ".github/actions/x/action.yml"].every(isCheck));
+  assert.ok([file, ".github/workflows/x.yml", ".github/workflows/x.yaml", ".github/actions/x/action.yml"].every(isCheck));
   assert.deepEqual(weaker(file, null, good), []);
   assert.deepEqual(weaker(file, null, `# no secrets, and never pull_request_target\n${good}`), [], "a comment does nothing");
   const bad = [
@@ -159,7 +163,8 @@ test("a workflow keeps what it has, and gets no more", () => {
   assert.equal(change(helper, "      issues: read", "      issues: write").length, 1);
   assert.equal(change(helper, "permissions: {}\n", "").length, 1);
   assert.deepEqual(change(helper, "      contents: write # pushes", "      contents: read # pushes"), []);
-  const label = ".github/workflows/label-changed.yml";
-  assert.equal(change(label, "permissions: {}", "permissions: write-all").length, 1);
-  assert.deepEqual(weaker(label, read(label), null), [], "it checks nothing, so it may go");
+  const idle = ".github/workflows/idle.yml";
+  const nothing = "on: push\npermissions: {}\njobs:\n  noted:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo\n";
+  assert.equal(weaker(idle, nothing, nothing.replace("{}", "write-all")).length, 1);
+  assert.deepEqual(weaker(idle, nothing, null), [], "it checks nothing, so it may go");
 });

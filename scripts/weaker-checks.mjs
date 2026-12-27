@@ -88,7 +88,8 @@ const NODE = /^NODE_VERSION *=/;
 const HARMLESS = /^(\[build(\.environment)?\]|\[\[headers\]\]|\[headers\.values\]|for *=|(X|[A-Z][a-z]+)(-[\w-]+)? *=)/;
 const hosting = (file, before, after) => {
   const [was, is] = [lines(before), lines(after)];
-  const away = is.filter((line) => /^to *= *["'](https?:)?\/\/|^\/\S*\s+(https?:)?\/\//.test(line) && !was.includes(line));
+  // Her own address, written out, is this website: https://holistickas.com/...
+  const away = is.filter((line) => /^(to *= *["']|\/\S*\s+)(?!https:\/\/holistickas\.com(\/|["'\s]|$))(https?:)?\/\//.test(line) && !was.includes(line));
   const dropped = gone(was, is).filter((line) => !REDIRECT.test(line) && !NODE.test(line));
   const strange = gone(is, was).filter((line) => !REDIRECT.test(line) && !NODE.test(line) && !HARMLESS.test(line));
   return [

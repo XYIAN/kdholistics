@@ -1,4 +1,4 @@
-// The first thing on every page: the title and maybe a round picture.
+// The first thing on every page: the title and maybe a photo, a round logo or a moon.
 .page-top {
   > .inside {
     display: grid;
@@ -16,6 +16,24 @@
     &.with-picture > .inside {
       grid-template-columns: minmax(0, 34rem) minmax(0, 20rem);
       justify-content: space-between;
+    }
+
+    > .inside:has(> .photo) {
+      grid-template-columns: minmax(0, 34rem) minmax(0, 28rem);
+    }
+  }
+}
+
+.page-top .photo {
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    object-fit: cover;
+    object-position: 50% 35%;
+
+    @media (min-width: 48rem) {
+      aspect-ratio: 1;
     }
   }
 }
