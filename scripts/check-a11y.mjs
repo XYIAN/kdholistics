@@ -46,6 +46,7 @@ const findCovered = (page) =>
       const range = document.createRange();
       const texts = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
       while (texts.nextNode()) {
+        if (texts.currentNode.parentElement.getBoundingClientRect().width <= 1) continue; // only for screen readers: nothing to see
         range.selectNodeContents(texts.currentNode);
         lines.push(...[...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1));
       }
