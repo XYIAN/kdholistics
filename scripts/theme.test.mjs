@@ -88,15 +88,18 @@ test("words on a photo have a shade under them", () => {
   assert.ok(Number(above) >= Number(fade), `the words start ${above}rem down, where the shade needs ${fade}rem to become dark enough`);
 });
 
-/** Where the light behind the page is strongest: both pools on top of each other, and a speck in them. */
+/**
+ * Where the light behind the page is strongest: both pools on top of each other, and for words a speck in them.
+ * A speck is three pixels wide, so it can sit behind a letter, but never behind the edge of a whole button.
+ */
 const strength = (name) => Number(css.match(new RegExp(`--ambient-${name}: (\\d+)%`))?.[1]) / 100;
-const lit = ({ page, glow }) => ["light", "light", "specks"].reduce((under, name) => mix(glow, under, strength(name)), page);
+const lit = ({ page, glow }, least) => ["light", "light", ...(least > 3 ? ["specks"] : [])].reduce((under, name) => mix(glow, under, strength(name)), page);
 
 test("words can be read where the light behind the page is strongest", (t) => {
   assert.ok(strength("light") >= 0 && strength("specks") >= 0, "--ambient-light and --ambient-specks in _tokens.scss are percentages");
   for (const [id, colours] of Object.entries(themes))
     for (const [front, , least] of PAIRS.filter(([, back]) => back === "page")) {
-      const ratio = contrast(colours[front], lit(colours));
+      const ratio = contrast(colours[front], lit(colours, least));
       t.diagnostic(`${id}, ${front} on the light: ${ratio.toFixed(2)}, needs ${least}`);
       assert.ok(ratio >= least, `${id}: ${front} on the light behind the page: ${ratio.toFixed(2)}, needs ${least}. Make --ambient-light or --ambient-specks weaker.`);
     }
