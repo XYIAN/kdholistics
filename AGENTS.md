@@ -105,7 +105,7 @@ More in [`docs/security.md`](docs/security.md).
 | Energy Work, Holistic Healing, Wellness Coaching: the page and its cards | `src/content/services.ts` |
 | Both Moon Circles service pages and their cards | `src/content/moon-circles.ts` |
 | Credentials page | `src/content/credentials.ts` |
-| **Any address, number or account:** email, phone, Etsy, Instagram and so on, and the booking calendar | `src/content/contact-details.ts`, for all pages at once |
+| **Any address, number or account:** email, phone, Etsy, Instagram and so on | `src/content/contact-details.ts`, for all pages at once |
 | Contact page: words, which links it shows | `src/content/contact.ts` |
 | Get in Touch page (`/social`): words, which links | `src/content/social.ts` |
 | Links page: words, which links | `src/content/links.ts` |

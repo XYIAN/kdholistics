@@ -70,3 +70,9 @@ test("the copy of the branch rules asks for checks and for no person", () => {
   assert.equal(rule("pull_request").require_code_owner_review, false);
   assert.equal(existsSync(`${root}.github/CODEOWNERS`), false, "GitHub would ask Kyle for a review of every file in it");
 });
+
+test("no guide says that a merge into development goes live", () => {
+  const live = /(press(es|ing)?|click(s|ing)?) \*{0,2}(confirm )?merge[^.\n]{0,60}\b(is|goes|be|it) (then )?(live|published)|once (it is )?merged,?[^.\n]{0,40}\blive\b|merg(e|es|ed|ing) (it )?into `?development`?[^.\n]{0,40}\b(goes live|is live|publishes)\b/i;
+  for (const old of ["Press **Merge** and it is live.", "Once merged, the change is live.", "Merging into `development` publishes the site."]) assert.match(old, live);
+  assert.deepEqual(guides.filter((file) => live.test(read(file))), []);
+});

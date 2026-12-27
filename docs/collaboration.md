@@ -79,7 +79,7 @@ Rulesets work on public repositories with a free account ([documentation](https:
 
 **Pictures, now, for free.** CI builds the site twice, as it is and with the change, takes a picture of every page at computer, tablet and phone width, and compares them. `pr-helper.yml` puts the pairs that differ in a comment. GitHub Actions is free for public repositories, and Netlify is not involved: it is set to build only `production`. The pictures are stored on branches named `pr-pictures/<number>`, which can be deleted at any time.
 
-What pictures cannot show: movement, menus opening, the booking calendar working, and how it feels to scroll.
+What pictures cannot show: movement, menus opening, and how it feels to scroll.
 
 **A real preview, if Kyle turns it on.** Netlify can publish a copy of each pull request at its own address, which anyone with the address can open. What it costs depends on the plan:
 

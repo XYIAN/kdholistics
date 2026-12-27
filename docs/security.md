@@ -29,9 +29,8 @@ Nobody gets in trouble for telling. Waiting is what makes it worse.
 | Service | What for | What it learns |
 |---|---|---|
 | Netlify | sends the pages to visitors | what every web host sees, such as the visitor's internet address |
-| Calendly | the booking calendar on the Contact page, the only thing from outside that is loaded into a page | who opens the Contact page, and what they type when they book |
 
-Fonts and pictures come from the site itself. The other services are plain links. The rules stop anything new here: a script, a visitor count, a form, another website inside a page, a new package. Why, and what to do instead, is in [rules.md](rules.md).
+Fonts and pictures come from the site itself, and nothing from outside is loaded into a page. Her shop, Instagram and the others are plain links. The rules stop anything new here: a script, a visitor count, a form, another website inside a page, a new package. Why, and what to do instead, is in [rules.md](rules.md).
 
 ## What guards all this
 
