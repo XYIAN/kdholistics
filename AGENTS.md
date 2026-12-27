@@ -147,6 +147,7 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 - `rows`: a short list, one line for each link; can have an `icon`
 - `icons`: round buttons in a row; each needs an `icon`
 - `featured`: one large link; needs a `picture` with `src` and `alt`, and can have a `text`
+- `folded`: only the heading is seen, and the links open under it, like `rows`; can have an `icon`. Made with PrimeReact
 
 The order in the file is the order on the page. `text` under a heading and `band: true` are for the whole group. To move one of the accounts at the top into a group, take its line out of `linkCards`, because a link is on the page only once. To remove a group, take out its block; to remove all of it, leave `linkGroups: LinkGroup[] = []`. Never make up a link, also not to show her how it would look: [`docs/components.md`](docs/components.md#linkgroups) has pictures. `npm test` says which link in which group is wrong.
 

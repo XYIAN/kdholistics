@@ -82,7 +82,7 @@ The menu at the top is short, like on your own site. Phones show a button with t
 
 Your Links page is <https://holistickas.com/links/>. Under the cards of your accounts you can have links to anything you like, in groups. You do not have to: without them the page stays as it is. For each group you can choose:
 
-- **the look:** cards with a sentence (`cards`), a short list (`rows`), round buttons (`icons`), or one large link with a picture (`featured`). [Here is what they look like](components.md#linkgroups).
+- **the look:** cards with a sentence (`cards`), a short list (`rows`), round buttons (`icons`), one large link with a picture (`featured`), or only the heading, with the links folding open under it (`folded`). [Here is what they look like](components.md#linkgroups).
 - **the heading,** a sentence under it, and a darker band behind it
 - **the links:** the words, the order, a small icon, a picture
 

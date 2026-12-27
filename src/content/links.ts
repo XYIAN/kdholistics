@@ -23,6 +23,7 @@ export const linkLooks = {
   rows: ["icon"],
   icons: ["icon"],
   featured: ["text", "picture"],
+  folded: ["icon"],
 } satisfies Record<string, ("text" | "icon" | "picture")[]>;
 
 export type LinkLook = keyof typeof linkLooks;

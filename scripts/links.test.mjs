@@ -30,13 +30,21 @@ test("every look shows the heading, and each link with its words, in her order",
   assert.ok(Object.keys(linkLooks).length >= 4);
   for (const look of Object.keys(linkLooks)) {
     const html = draw("LinkGroups", { groups: [group(look, { ...song, icon: "pi pi-headphones", picture }, { ...shop, icon: "pi pi-shopping-bag", picture }, { label: "My events", link: "/events", icon: "pi pi-calendar", picture })] });
-    assert.match(html, /<h2[^>]*>(<[^>]+>)*Listen/, look);
+    assert.match(html, /<(h2|\w+ [^>]*role="heading" aria-level="2")[^>]*>(<[^>]+>)*Listen/, `${look}: a heading, also for a screen reader`);
     const places = [song, shop, { link: "/events" }].map(({ link }) => html.indexOf(`href="${link}"`));
     assert.ok(places.every((place) => place > 0) && places.toSorted((a, b) => a - b).join() === places.join(), `${look}: ${places}`);
     for (const words of ["A song", "A shop", "My events"]) assert.ok(html.includes(words), `${look}: ${words}`);
     assert.equal(html.match(/opens in a new tab/g)?.length, 2, `${look}: the two links that leave the site say so, and the one that stays does not`);
     assert.ok(look !== "featured" || html.match(/alt="Three lit candles"/g)?.length === 3, "featured shows the picture");
   }
+});
+
+test("folded: only the heading is seen at first, and it can be opened; the links are in the page all the same", () => {
+  const html = draw("LinkGroups", { groups: [{ ...group("folded", song), text: "What I play in a session" }, { ...group("folded", shop), heading: "Shop" }] });
+  assert.equal(html.match(/aria-expanded="false"/g)?.length, 2);
+  assert.ok(html.includes("What I play in a session") && html.includes(song.link) && html.includes(shop.link));
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id);
+  assert.equal(new Set(ids).size, ids.length, `every id once: ${ids}`);
 });
 
 test("an account is written by its name, and its address comes from contact-details.ts", () => {
@@ -71,7 +79,7 @@ test("what is wrong is said in plain words, with the group and the link", () => 
   says([group("rows", song, { ...song, label: "Again" })], /"Again".*already/);
   says([group("rows", song), { ...group("rows", { ...song, label: "Again", link: "https://music.example/song/" }), heading: "More" }], /"Again".*already.*"Listen"/);
   says([group("rows", { channel: "instagram" })], /"instagram".*already.*linkCards/);
-  says([group("sparkles", song)], /"sparkles".*cards, rows, icons, featured/);
+  says([group("sparkles", song)], /"sparkles".*cards, rows, icons, featured, folded/);
   says([group("rows", { channel: "myspace" })], /"myspace".*contact-details\.ts/);
   says([group("icons", song)], /"A song".*needs an `icon`/);
   says([group("featured", song)], /"A song".*needs a `picture`/);
