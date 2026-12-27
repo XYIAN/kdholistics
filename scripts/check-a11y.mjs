@@ -33,7 +33,8 @@ const nameElement = (page, selector) =>
 
 /**
  * Text and buttons that something else lies on top of. axe does not notice these: a whole page once
- * looked empty because its background was in front of it.
+ * looked empty because its background was in front of it. It looks along every line of words, not at the box
+ * around them: a heading is as wide as the page, and the butterfly may sit in the empty part beside its words.
  */
 const findCovered = (page) =>
   page.evaluate(() => {
@@ -41,10 +42,18 @@ const findCovered = (page) =>
     for (const [i, e] of document.querySelectorAll("main :is(h1, h2, h3, h4, p, li, a, button)").entries()) {
       if (!e.textContent.trim() || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
       e.scrollIntoView({ block: "center", behavior: "instant" });
-      const r = e.getBoundingClientRect();
-      const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-      if (!top || e.contains(top) || top.contains(e)) continue;
-      if (top.closest(".card-link") && e.closest(".card")?.contains(top)) continue; // the link of a card lies over the whole card on purpose
+      const lines = [];
+      const range = document.createRange();
+      const texts = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      while (texts.nextNode()) {
+        range.selectNodeContents(texts.currentNode);
+        lines.push(...[...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1));
+      }
+      const points = lines.flatMap((r) => Array.from({ length: Math.ceil(r.width / 20) }, (_, i) => [r.x + (i + 0.5) * (r.width / Math.ceil(r.width / 20)), r.y + r.height / 2]));
+      const top = points.map(([x, y]) => document.elementFromPoint(x, y)).find((top) =>
+        top && !e.contains(top) && !top.contains(e)
+        && !(top.closest(".card-link") && e.closest(".card")?.contains(top))); // the link of a card lies over the whole card on purpose
+      if (!top) continue;
       e.setAttribute("data-covered", i);
       covered.push({ selector: `[data-covered="${i}"]`, text: e.textContent.trim().slice(0, 60), by: `<${top.tagName.toLowerCase()} class="${top.getAttribute("class") ?? ""}">` });
     }
