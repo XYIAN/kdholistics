@@ -121,7 +121,7 @@ export function weaker(file, before, after) {
   if (file.endsWith(".json")) return knownProblems(before, after);
   if (file.startsWith("eslint.config.")) {
     const off = /["'`](?:off|warn)["'`]|:\s*\[?\s*[01]\b|ignores|noInlineConfig: (?!true)/gi;
-    const on = /"error"|noInlineConfig: true|^\s*\.\.\.\w+/gm;
+    const on = /"error"|noInlineConfig: true|\.\.\.\w+/g;
     return more(before, after, off) || more(...[after, before].map(withoutNotes), on) ? ["switches a lint rule off"] : [];
   }
   return script(before, after);
