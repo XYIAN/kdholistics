@@ -4,7 +4,7 @@ For whoever changes more than words: an assistant, or Kyle. The site is small an
 
 ## In which order
 
-**Guide, check, code.** This is for Kyle's own work. Guides, tests and `src/lib/` are protected files, so an assistant that works for Kas writes what will be true in the issue, uses the checks that exist, and stays in the open folders ([AGENTS.md](../AGENTS.md)).
+**Guide, check, code.** This is for a change to how something works. Words, pictures, events and colors need none of it: the checks that exist cover them ([AGENTS.md](../AGENTS.md)).
 
 Say in the issue or the guide what will be true. Write a test that fails because it is not true yet, and look at the reason it gives. Then write the code that makes it pass. One commit for each, in that order.
 

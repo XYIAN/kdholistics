@@ -1,6 +1,6 @@
 // Shows the before/after pictures of a CI run as one comment on the pull request.
 // Usage: node scripts/post-pictures.mjs <owner/repo> <CI run id> <commit> <head owner> <head branch>
-// Run by .github/workflows/pr-helper.yml from main. The pictures come from a pull request's own code,
+// Run by .github/workflows/pr-helper.yml from development. The pictures come from a pull request's own code,
 // so they are treated as untrusted: only expected file names and real JPEG files are passed on.
 // They are stored on a branch of their own (pr-pictures/<number>), which Netlify does not build.
 import { execFileSync } from "node:child_process";

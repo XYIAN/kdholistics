@@ -31,7 +31,7 @@ Nobody gets in trouble for telling. Waiting is what makes it worse.
 | Netlify | sends the pages to visitors | what every web host sees, such as the visitor's internet address |
 | Calendly | the booking calendar on the Contact page, the only thing from outside that is loaded into a page | who opens the Contact page, and what they type when they book |
 
-Fonts and pictures come from the site itself. The other services are plain links. Anything new here needs Kyle: a script, a visitor count, a form, a payment, another website inside a page, a new package. Why, and what to do instead, is in [rules.md](rules.md).
+Fonts and pictures come from the site itself. The other services are plain links. The rules stop anything new here: a script, a visitor count, a form, another website inside a page, a new package. Why, and what to do instead, is in [rules.md](rules.md).
 
 ## What guards all this
 
@@ -41,7 +41,8 @@ Fonts and pictures come from the site itself. The other services are plain links
 | `protected-files` | stops outside scripts, tracking, forms, new packages and things that look like keys, and says how to do it properly ([rules.md](rules.md)) |
 | `verify` | fails when a picture says where it was taken |
 | `.gitignore` | keeps `.env` files, the usual place for keys, out of commits |
-| `CODEOWNERS` and the ruleset | checks, settings and packages change only with Kyle |
+| the ruleset | nothing gets into `development` or `production` without green checks |
+| `protected-files`, again | stops a change that removes a check or makes it easier to pass |
 | Dependabot | tells Kyle about known holes in packages; `package-lock.json` pins every version, and `npm ci` installs exactly those |
 
 ## What nothing guards
