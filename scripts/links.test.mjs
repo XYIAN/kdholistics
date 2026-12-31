@@ -3,21 +3,37 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { allContent } from "./lib/content.mjs";
-import { isAddress, wrongWithGroups } from "./lib/links.mjs";
+import { isAddress, wrongWithLinks } from "./lib/links.mjs";
 import { draw } from "./lib/parts.mjs";
+import { withAddress } from "../src/lib/links.ts";
 
 const content = Object.fromEntries(await allContent());
-const { linkCards, linkGroups, linkLooks } = content["src/content/links.ts"];
+const { pageLinks, linkGroups, linkLooks } = content["src/content/links.ts"];
 const { channels } = content["src/content/contact-details.ts"];
-const known = { looks: linkLooks, channels, cards: linkCards };
+const known = { looks: linkLooks, channels };
 
 const song = { label: "A song", link: "https://music.example/song" };
 const shop = { label: "A shop", link: "https://shop.example/" };
 const picture = { src: "/images/twisted-candles.webp", alt: "Three lit candles" };
 const group = (look, ...links) => ({ heading: "Listen", look, links });
 
-test("her groups on the Links page are right", () => {
-  assert.deepEqual(wrongWithGroups(linkGroups, known), []);
+test("the links on the Links page are right", () => {
+  assert.deepEqual(wrongWithLinks(pageLinks, linkGroups, known), []);
+  assert.ok(withAddress(pageLinks, channels).length > 0, "src/content/links.ts: every link in `pageLinks` is hidden, so the page is empty. Show at least one.");
+});
+
+test("the large buttons are in the order of the list, each with its words, and a hidden one is not on the page", async () => {
+  const list = [{ ...shop, text: "What I make", icon: "pi pi-heart" }, { ...song, hidden: true }, { channel: "youtube", text: "What I say" }, { channel: "instagram", hidden: true }, { label: "My events", link: "/events", hidden: false }];
+  const html = await draw("LinkButtons", { links: withAddress(list, channels) });
+  const places = [shop.link, channels.youtube.link, "/events"].map((link) => html.indexOf(`href="${link}"`));
+  assert.ok(places.every((place) => place > 0) && places.toSorted((a, b) => a - b).join() === places.join(), String(places));
+  for (const words of ["A shop", "What I make", "YouTube", "What I say", "My events"]) assert.ok(html.includes(words), words);
+  for (const words of ["A song", song.link, channels.instagram.link]) assert.ok(!html.includes(words), `${words} is hidden`);
+});
+
+test("a hidden link is hidden in a group too, and a group with nothing else in it goes with it", async () => {
+  const html = await draw("LinkGroups", { groups: [group("rows", song, { ...shop, hidden: true }), { ...group("rows", { ...shop, hidden: true }), heading: "Shop" }] });
+  assert.ok(html.includes("A song") && !html.includes("A shop") && !html.includes("Shop"));
 });
 
 test("without a link of hers nothing is on the page, and a group without one is not there either", async () => {
@@ -65,21 +81,26 @@ test("an address is one", () => {
 });
 
 test("what is wrong is said in plain words, with the group and the link", () => {
-  const says = (groups, words) => {
-    const found = wrongWithGroups(groups, known);
+  const says = (groups, words, top = []) => {
+    const found = wrongWithLinks(top, groups, known);
     assert.equal(found.length, 1, found.join("\n"));
     assert.match(found[0], words);
     assert.match(found[0], /^src\/content\/links\.ts: /);
   };
-  assert.deepEqual(wrongWithGroups([group("rows", song, shop), { ...group("featured", { ...shop, link: "https://other.example/", picture }), heading: "Shop" }], known), []);
+  assert.deepEqual(wrongWithLinks([], [group("rows", song, shop), { ...group("featured", { ...shop, link: "https://other.example/", picture }), heading: "Shop" }], known), []);
   says([group("rows", { ...song, link: "music.example" })], /"Listen", link 1 "A song".*"music\.example".*https:\/\//);
   says([group("rows", { ...song, label: " " })], /"Listen", link 1.*no words/);
   says([{ ...group("rows", song), heading: "" }], /group 1.*no heading/);
   says([group("rows", song), { ...group("rows", shop), heading: "Listen" }], /two groups.*"Listen"/);
   says([group("rows", song, { ...song, label: "Again" })], /"Again".*already/);
   says([group("rows", song), { ...group("rows", { ...song, label: "Again", link: "https://music.example/song/" }), heading: "More" }], /"Again".*already.*"Listen"/);
-  says([group("rows", { channel: "instagram" })], /"instagram".*already.*linkCards/);
-  says([group("sparkles", song)], /"sparkles".*cards, rows, icons, featured, folded/);
+  says([group("rows", { channel: "instagram" })], /"instagram".*already.*pageLinks/, [{ channel: "instagram" }]);
+  says([], /`pageLinks`, link 1 "A song".*"http:\/\/music\.example".*https:\/\//, [{ ...song, link: "http://music.example" }]);
+  says([], /`pageLinks`, link 2.*no words/, [shop, { link: song.link }]);
+  says([], /`pageLinks`, link 2 "Again".*already.*`pageLinks`/, [song, { ...song, label: "Again" }]);
+  says([], /`pageLinks`, link 2 "Again".*already.*hidden/, [{ ...song, hidden: true }, { ...song, label: "Again" }]);
+  says([], /`pageLinks`, link 1 "myspace".*contact-details\.ts/, [{ channel: "myspace" }]);
+  says([group("sparkles", song)], /"sparkles".*buttons, cards, rows, icons, featured, folded/);
   says([group("rows", { channel: "myspace" })], /"myspace".*contact-details\.ts/);
   says([group("icons", song)], /"A song".*needs an `icon`/);
   says([group("featured", song)], /"A song".*needs a `picture`/);

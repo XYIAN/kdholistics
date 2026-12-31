@@ -12,13 +12,29 @@ In `src/components/`, already in the colors of every theme and usable with a key
 | One part of a page, with a heading | [`Section`](#section) |
 | Entries side by side | [`Card`](#card-and-cards) |
 | Ways to reach her, each with a sentence | [`ChannelCards`](#channelcards) |
+| Large buttons under each other, as on the Links page | [`LinkButtons`](#linkbuttons) |
 | Links of her own, in groups | [`LinkGroups`](#linkgroups) |
+| What lies behind the words of a page | [`Ambient`](#ambient), which is on every page already |
 | A list with check marks | [`CheckList`](#checklist) |
 | A button that goes somewhere | [`ButtonLink`](#buttonlink) |
 | A link in a line of text | [`SiteLink`](#sitelink) |
 | Something that opens on top of the page | the browser's own `<dialog>`, as in [`QuoteOfTheDay`](#quoteoftheday): it keeps the focus inside, closes with Escape, and is nothing more to load |
 
 Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of button on one page look like a mistake.
+
+### `Ambient`
+
+**For:** the quiet light behind every page. It is in `src/app/layout.tsx` once, so a page never adds its own. Which page has which layer is written in `src/content/ambient.ts`.
+
+**Options:** none.
+
+**Example:**
+
+```tsx
+<Ambient />
+```
+
+**Kas can change:** the layer of all pages or of one, and how strong it is: [how-to/background.md](how-to/background.md).
 
 ### `PageTop`
 
@@ -82,12 +98,13 @@ Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of
 
 ### `LinkGroups`
 
-**For:** links of any kind, in groups under a heading, each group with a look of its own. It is on the Links page, where the groups are `linkGroups` in `src/content/links.ts`. Without a group it shows nothing at all, and a group without a link is left out.
+**For:** links of any kind, in groups under a heading, each group with a look of its own. It is on the Links page, under the large buttons, where the groups are `linkGroups` in `src/content/links.ts`. Without a group it shows nothing at all, and a group without a link, or with hidden ones only, is left out.
 
 **Options:** `groups`. Each has a `heading`, a `look`, its `links`, and if she likes a `text` under the heading and a `band`.
 
 | `look` | | Made of |
 |---|---|---|
+| `buttons` | ![Large buttons under each other, the first one filled](pictures/links-buttons.webp) | `LinkButtons` |
 | `cards` | ![Cards, each with an icon and a sentence](pictures/links-cards.webp) | `Card` |
 | `rows` | ![A list with one line for each link](pictures/links-rows.webp) | `LinkRows` |
 | `icons` | ![Round buttons in a row, with a word under each](pictures/links-icons.webp) | `LinkIcons` |
@@ -103,6 +120,20 @@ Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of
 **Kas can change:** the look of each group, the headings and sentences, which links are there, their order, icons and pictures, and the band. Each look works alone or beside others.
 
 **For another look:** its name goes into `linkLooks` in `src/content/links.ts`, its part into `LinkGroups`, and an example into `scripts/check-link-looks.mjs`, which tries every look on a phone and a computer in all themes, and takes the pictures above with `--pictures`. The site itself never has made-up links.
+
+### `LinkButtons`
+
+**For:** a page of links, such as the Links page: large buttons under each other, easy to press with a thumb. The first one is filled, so the link that matters most goes first.
+
+**Options:** `links`, each with a `label` and a `link`, and maybe a `text` and an `icon`.
+
+**Example:**
+
+```tsx
+<LinkButtons links={[{ label: "Numerology Offerings", link: "/#readings", icon: "pi pi-sparkles" }, { label: "Contact", link: "/contact" }]} />
+```
+
+**Kas can change:** which links are there, their order, the words, the sentences and the icons, and hide one for a while: [how-to/links.md](how-to/links.md).
 
 ### `LinkRows`
 
