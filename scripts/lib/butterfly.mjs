@@ -1,6 +1,6 @@
 // Part of check-a11y.mjs: the butterfly is never in the way, and the quote opens and closes for everyone.
 import { quotes, quotesCopy } from "../../src/content/quotes.ts";
-import { quoteFor } from "../../src/lib/quotes.ts";
+import { linesOf, quoteFor } from "../../src/lib/quotes.ts";
 
 /** Words, pictures and buttons that the sitting butterfly touches. */
 const inTheWay = (page) =>
@@ -58,7 +58,7 @@ export async function checkButterfly(browser, url, routes) {
       await button.press("Enter");
       expect(await dialog.isVisible(), `Enter on ${name} does not open the quote`);
       const text = await dialog.innerText();
-      expect(text.includes(today.text) && text.includes(today.by), `${name} does not show the quote of the day, and whose it is`);
+      expect(linesOf(today.text).every((line) => text.includes(line)) && text.includes(today.by), `${name} does not show the quote of the day, and whose it is`);
       for (let i = 0; i < 4; i++) {
         await page.keyboard.press("Tab");
         expect(await page.evaluate(() => document.activeElement === document.body || Boolean(document.activeElement?.closest("dialog"))), "Tab leaves the open quote for the page behind it");

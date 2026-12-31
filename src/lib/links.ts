@@ -10,9 +10,10 @@ export interface ShownLink {
   picture?: { src: string; alt: string };
 }
 
-/** Gives the links that name an account its name, icon and address. One whose address is not known yet is left out. */
+/** Gives the links that name an account its name, icon and address. One that is hidden, or whose address is not known yet, is left out. */
 export const withAddress = (links: OwnLink[], channels: Record<ChannelName, Channel>): ShownLink[] =>
   links
+    .filter(({ hidden }) => !hidden)
     .map((one) => {
       if (!("channel" in one)) return one;
       const { name, icon, link } = channels[one.channel];

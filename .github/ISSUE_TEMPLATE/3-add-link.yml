@@ -6,7 +6,7 @@ body:
     id: action
     attributes:
       label: What would you like?
-      options: [Add a new link, Change a link, Take a link off]
+      options: [Add a new link, Change a link, Move a link, Hide a link for a while, Take a link off]
     validations:
       required: true
   - type: input
@@ -25,14 +25,15 @@ body:
   - type: input
     id: group
     attributes:
-      label: Under which heading?
-      description: A heading that is there already, or a new one, such as Listen or Shop.
+      label: Under a heading?
+      description: Leave it empty for a large button in the list. Or a heading for a group under the list, such as Listen or Shop.
   - type: dropdown
     id: look
     attributes:
       label: How should that group look?
       description: Leave it empty if you do not mind.
       options:
+        - "Large buttons, as in the list (buttons)"
         - "Cards, each with a sentence (cards)"
         - "A short list, one line for each link (rows)"
         - "Round buttons in a row (icons)"

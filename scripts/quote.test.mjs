@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { quotes } from "../src/content/quotes.ts";
 import { freeSpots } from "../src/lib/free-spots.ts";
-import { quoteFor } from "../src/lib/quotes.ts";
+import { linesOf, quoteFor } from "../src/lib/quotes.ts";
 
 test("the quote stays the same all day, and the next day brings the next one", () => {
   const list = ["a", "b", "c"];
@@ -11,6 +11,11 @@ test("the quote stays the same all day, and the next day brings the next one", (
   const week = [...Array(7).keys()].map((i) => quoteFor(list, new Date(2027, 2, 11 + i, 12))); // the clocks change on the 14th
   for (const [i, quote] of week.entries()) assert.equal(quote, list[(list.indexOf(week[0]) + i) % 3], `day ${i}`);
   assert.equal(quoteFor([], new Date()), undefined);
+});
+
+test("a verse has its lines, and other words stay in one piece", () => {
+  assert.deepEqual(linesOf("Hope is the thing / That perches"), ["Hope is the thing", "That perches"]);
+  assert.deepEqual(linesOf("Open 24/7, and kind"), ["Open 24/7, and kind"]);
 });
 
 test("every quote says who said it and where it was checked, and promises no health", () => {

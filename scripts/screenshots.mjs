@@ -16,6 +16,8 @@ const browser = await chromium.launch();
 const contexts = {};
 for (const [name, viewport] of Object.entries(VIEWPORTS)) {
   contexts[name] = await browser.newContext({ viewport, reducedMotion: "reduce" });
+  // The butterfly takes one of the free places by chance. Here it is always the same one, or every page would look changed.
+  await contexts[name].addInitScript(() => (Math.random = () => 0.5));
   // The booking calendar is another company's page. It changes by itself, which would look like a change to the site.
   await contexts[name].route(/^https:\/\/([\w-]+\.)*calendly\.com\//, (request) => request.abort());
 }

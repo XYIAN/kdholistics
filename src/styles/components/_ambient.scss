@@ -1,5 +1,11 @@
-// Slow, warm light behind the page, with a few specks in it. How strong it is: base/_tokens.scss.
-// scripts/theme.test.mjs checks that every text can be read on it. Bands, cards and the header lie in front of it.
+// What lies behind the page. Which page has which layer: src/content/ambient.ts. How strong they are: base/_tokens.scss.
+// Bands, cards and the header lie in front of it. Without more said it is "light": two pools of warm light, and a few specks.
+//
+// A new layer is one more [data-layer] below, a name in ambient.ts and a row in docs/how-to/background.md. It
+// - draws light only with ::before and ::after of .ambient, once each, and points only with .specks, at most 3px wide.
+//   scripts/theme.test.mjs works out from that whether every text can be read, and scripts/ambient.test.mjs holds it to that;
+// - moves only with transform, slowly: a round takes half a minute or more;
+// - ends where it began, or goes there and back, so that it never jumps.
 .ambient {
   position: fixed;
   inset: 0;
@@ -45,6 +51,74 @@
     animation: specks-drift 80s linear infinite;
   }
 
+  // Two wide bands instead of the pools. They go past each other, sideways.
+  &[data-layer="mist"] {
+    &::before,
+    &::after {
+      left: -60vw;
+      width: 220vw;
+      height: 60vh;
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) var(--ambient-light), transparent) 30%, transparent);
+    }
+
+    &::before {
+      top: -5vh;
+      animation: mist-above 44s ease-in-out infinite alternate;
+    }
+
+    &::after {
+      right: auto;
+      bottom: -5vh;
+      animation: mist-below 61s ease-in-out infinite alternate;
+    }
+
+    .specks {
+      display: none;
+    }
+  }
+
+  // Many points instead of the pools, near ones and far ones. The far ones go sideways, and more slowly.
+  &[data-layer="stars"] {
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    .specks {
+      background-image:
+        radial-gradient(circle at 12% 18%, var(--speck) 2px, transparent 3px), radial-gradient(circle at 71% 9%, var(--speck) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 44% 47%, var(--speck) 2px, transparent 3px), radial-gradient(circle at 88% 63%, var(--speck) 2px, transparent 3px),
+        radial-gradient(circle at 27% 82%, var(--speck) 1.5px, transparent 2.5px), radial-gradient(circle at 62% 91%, var(--speck) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 6% 56%, var(--speck) 1.5px, transparent 2.5px);
+      background-size: 26rem 26rem;
+
+      &::before {
+        position: absolute;
+        inset: 0 -19rem 0 0;
+        background-image:
+          radial-gradient(circle at 8% 12%, var(--speck) 1px, transparent 1.5px), radial-gradient(circle at 34% 28%, var(--speck) 1px, transparent 1.5px),
+          radial-gradient(circle at 81% 21%, var(--speck) 1px, transparent 1.5px), radial-gradient(circle at 57% 52%, var(--speck) 1px, transparent 1.5px),
+          radial-gradient(circle at 19% 69%, var(--speck) 1px, transparent 1.5px), radial-gradient(circle at 92% 77%, var(--speck) 1px, transparent 1.5px),
+          radial-gradient(circle at 46% 94%, var(--speck) 1px, transparent 1.5px);
+        background-size: 19rem 19rem;
+        content: "";
+        animation: stars-drift 130s linear infinite;
+      }
+    }
+  }
+
+  &[data-layer="still"] {
+    &::before,
+    &::after,
+    .specks {
+      animation: none;
+    }
+  }
+
+  &[data-layer="none"] {
+    display: none;
+  }
+
   // Someone who chose their own colours, or paper, has no use for it.
   @media print, (forced-colors: active) {
     display: none;
@@ -66,6 +140,24 @@
 @keyframes specks-drift {
   to {
     transform: translateY(-26rem);
+  }
+}
+
+@keyframes mist-above {
+  to {
+    transform: translateX(45vw);
+  }
+}
+
+@keyframes mist-below {
+  to {
+    transform: translateX(-45vw);
+  }
+}
+
+@keyframes stars-drift {
+  to {
+    transform: translateX(-19rem);
   }
 }
 

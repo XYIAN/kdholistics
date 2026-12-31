@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Ambient from "@/components/Ambient";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import SkipLink from "@/components/SkipLink";
@@ -21,9 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: `${themeScript};${motionScript}` }} />
       </head>
       <body>
-        <div className="ambient" aria-hidden="true">
-          <div className="specks" />
-        </div>
+        <Ambient />
         <SkipLink />
         <SiteHeader />
         <main id="content" tabIndex={-1}>

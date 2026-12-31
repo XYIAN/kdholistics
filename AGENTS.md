@@ -108,13 +108,14 @@ More in [`docs/security.md`](docs/security.md).
 | **Any address, number or account:** email, phone, Etsy, Instagram and so on | `src/content/contact-details.ts`, for all pages at once |
 | Contact page: words, which links it shows | `src/content/contact.ts` |
 | Get in Touch page (`/social`): words, which links | `src/content/social.ts` |
-| Links page: words, which accounts, and links of her own in groups | `src/content/links.ts` |
+| Links page: its links, their order, which are hidden, and groups | `src/content/links.ts`; [`docs/how-to/links.md`](docs/how-to/links.md) |
+| What moves behind the pages, or behind one | `src/content/ambient.ts`; [`docs/how-to/background.md`](docs/how-to/background.md) |
 | Events, and the words around them | `src/content/events.ts` |
 | The quote of the day, behind the butterfly | `src/content/quotes.ts` |
 | Menu, on computers and phones | `src/content/menu.ts` |
 | The name of the site, the words on buttons every page has, the "not found" page | `src/content/every-page.ts` |
 | Which pictures are used, and what they show for people who cannot see them | `src/content/images.ts` |
-| Colours | the palettes in `src/styles/themes/palettes/`; `docs/theme.md` says how |
+| Colours, or another theme | the palettes in `src/styles/themes/palettes/`; [`docs/how-to/colors.md`](docs/how-to/colors.md), and `docs/theme.md` for the details |
 | Type sizes, spacing, corners | `src/styles/base/_tokens.scss` |
 | The two typefaces | `src/styles/fonts.ts` |
 | Styles of cards, buttons, the top of a page and so on | `src/styles/components/`, shared by all pages |
@@ -124,7 +125,7 @@ To find a sentence, search the repository for a few of its words. Prices are in 
 
 ## Recipes
 
-Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `add-page`, `add-event`, `add-link`, `publish` and `what-is-allowed`.
+Claude Code also finds these as skills in `.claude/skills/`: `change-theme`, `change-background`, `add-page`, `add-event`, `add-link`, `publish` and `what-is-allowed`.
 
 **Change words.** Edit the text between the quotes and leave the rest of the line alone. Apostrophes are fine inside double quotes; write a double quote as `\"`.
 
@@ -140,18 +141,23 @@ Then change the address in `src/content/images.ts`, and `alt` beside it if it de
 
 **A way to reach her that has no address yet,** such as the phone, has `link: ""` in `contact-details.ts` and is shown nowhere. Write the real address there and it appears on every page that lists it.
 
-**Add or remove an account or a way to reach her.** The address goes into `src/content/contact-details.ts` under a short name. The pages then show it by that name: `contactChannels` in `contact.ts`, `linkCards` in `links.ts`, `socialCards` in `social.ts`. Ask her which pages. To remove one, take the name out of those lists and the entry out of `contact-details.ts`; `npm run typecheck` names a place you missed.
+**Add or remove an account or a way to reach her.** The address goes into `src/content/contact-details.ts` under a short name. The pages then show it by that name: `contactChannels` in `contact.ts`, `pageLinks` in `links.ts`, `socialCards` in `social.ts`. Ask her which pages. To remove one, take the name out of those lists and the entry out of `contact-details.ts`; `npm run typecheck` names a place you missed.
 
-**Add a link of her own.** `linkGroups` in `src/content/links.ts` holds links of any kind, in groups, on the Links page under the cards of her accounts. It is there if she wants it: while it is empty, nothing of it is on the page. A link is one line, `{ label: "...", link: "https://..." }`, and a group is one block with a `heading`, a `look` and its `links`. An account from `contact-details.ts` is written by its name instead: `{ channel: "spotify" }`. The looks:
+**Add, change, hide or move a link.** [`docs/how-to/links.md`](docs/how-to/links.md). The large buttons on the Links page are `pageLinks` in `src/content/links.ts`, one line for each: `{ label: "...", link: "https://..." }`. An account from `contact-details.ts` is written by its name instead: `{ channel: "youtube" }`. `hidden: true` keeps a link in the file and off the page.
+
+**Put links under a heading.** `linkGroups` in the same file holds groups, under the buttons. It is there if she wants it: while it is empty, nothing of it is on the page. A group is one block with a `heading`, a `look` and its `links`. The looks:
+- `buttons`: large buttons, as at the top; can have a `text` (one sentence) and an `icon`
 - `cards`: a card for each link; can have a `text` (one sentence) and an `icon`
 - `rows`: a short list, one line for each link; can have an `icon`
 - `icons`: round buttons in a row; each needs an `icon`
 - `featured`: one large link; needs a `picture` with `src` and `alt`, and can have a `text`
 - `folded`: only the heading is seen, and the links open under it, like `rows`; can have an `icon`. Made with PrimeReact
 
-The order in the file is the order on the page. `text` under a heading and `band: true` are for the whole group. To move one of the accounts at the top into a group, take its line out of `linkCards`, because a link is on the page only once. To remove a group, take out its block; to remove all of it, leave `linkGroups: LinkGroup[] = []`. Never make up a link, also not to show her how it would look: [`docs/components.md`](docs/components.md#linkgroups) has pictures. `npm test` says which link in which group is wrong.
+The order in the file is the order on the page. `text` under a heading and `band: true` are for the whole group. To move a button from the top into a group, take its line out of `pageLinks`, because a link is on the page only once. To remove a group, take out its block; to remove all of it, leave `linkGroups: LinkGroup[] = []`. Never make up a link, also not to show her how it would look: [`docs/components.md`](docs/components.md#linkgroups) has pictures. `npm test` says which link in which group is wrong.
 
-**Change colours or the overall feel.** Follow `docs/theme.md`. Change values in the palettes, not in components or pages.
+**Change colours or the overall feel, or switch to another theme.** Follow [`docs/how-to/colors.md`](docs/how-to/colors.md). Change values in the palettes, not in components or pages.
+
+**Change what moves behind the pages.** [`docs/how-to/background.md`](docs/how-to/background.md). One word in `src/content/ambient.ts`, for all pages or for one.
 
 **Change the menu.** `src/content/menu.ts`. `menuItems` is the menu, `footerItems` the end of every page, which also leads to what is not in the menu. The menu is short on purpose, like on her own site; up to five short entries fit. Phones show a button with two lines instead, which turn into an X.
 

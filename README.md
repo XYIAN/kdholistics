@@ -82,6 +82,7 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and
 - How the code is written: [`docs/code-style.md`](docs/code-style.md)
 - For AI assistants: [`AGENTS.md`](AGENTS.md), and skills for Claude Code in [`.claude/skills`](.claude/skills)
 - Colours, type and pictures: [`docs/theme.md`](docs/theme.md)
+- One task on a page, each with an example: [links](docs/how-to/links.md), [colors](docs/how-to/colors.md), [what moves behind the pages](docs/how-to/background.md)
 - How ideas and work are planned: [`docs/planning.md`](docs/planning.md)
 - How changes are proposed and checked: [`docs/collaboration.md`](docs/collaboration.md), and put live: [`docs/publishing.md`](docs/publishing.md)
 
