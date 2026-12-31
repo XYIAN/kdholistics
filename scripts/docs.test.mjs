@@ -77,6 +77,27 @@ test("no guide, and no comment under a pull request, says that a merge into deve
   assert.deepEqual([...guides, "scripts/post-pictures.mjs", "scripts/rules.mjs"].filter((file) => live.test(read(file))), []);
 });
 
+/** What is wrong with a changelog, in plain words. */
+const changelogFaults = (text) => {
+  const [first, ...dated] = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  const isDay = (day) => /^\d{4}-\d\d-\d\d$/.test(day) && new Date(`${day}T00:00:00Z`).toJSON()?.startsWith(day);
+  return [
+    ...(first === "Unreleased" ? [] : ['the first heading has to be "Unreleased"']),
+    ...dated.filter((day) => !isDay(day)).map((day) => `"${day}" is not a date such as 2027-01-03`),
+    ...dated.filter((day, i) => i > 0 && day >= dated[i - 1]).map((day) => `"${day}" is not older than the date above it`),
+    ...[...text.matchAll(/^### (.+)$/gm)].filter(([, kind]) => !["Added", "Changed", "Fixed", "Removed"].includes(kind)).map(([, kind]) => `"${kind}" is not Added, Changed, Fixed or Removed`),
+  ];
+};
+
+test("the changelog begins with what is not live yet, then goes back day by day", () => {
+  const good = "## Unreleased\n\n## 2027-01-03\n\n### Added\n\n- A page.\n\n## 2026-12-31\n";
+  assert.deepEqual(changelogFaults(good), []);
+  for (const bad of [good.replace("## Unreleased\n", ""), good.replace("2027-01-03", "2027-02-30"), good.replace("2027-01-03", "2026-12-30"), good.replace("2027-01-03", "2026-12-31"), good.replace("Added", "New")]) assert.notDeepEqual(changelogFaults(bad), [], bad);
+  assert.ok(existsSync(`${root}CHANGELOG.md`), "there is no CHANGELOG.md");
+  assert.deepEqual(changelogFaults(read("CHANGELOG.md")), []);
+  for (const guide of ["AGENTS.md", "docs/publishing.md", ".github/pull_request_template.md"]) assert.match(read(guide), /CHANGELOG\.md/, guide);
+});
+
 test("two pictures of the same page are the same", () => {
   // The butterfly takes one of the free places by chance. In the pictures it has to be the same one, or every page looks changed.
   if (/Math\.random/.test(read("src/components/Butterfly.tsx"))) assert.match(read("scripts/screenshots.mjs"), /addInitScript\(\(\) => \(?Math\.random = /);

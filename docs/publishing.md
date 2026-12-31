@@ -25,22 +25,23 @@ The skill [`publish`](../.claude/skills/publish/SKILL.md) has the same steps for
 
    An open issue with the label `not-yet` names something in `development` that is only half done. Then nothing is published before it is closed.
 2. **Ask her once,** unless she has just said so: "These three things go on the website now. All right?"
-3. **Open the release,** a pull request from `development` to `production`:
+3. **Date the changelog.** In [`CHANGELOG.md`](../CHANGELOG.md), put a heading with today's date, such as `## 2027-01-03`, between "Unreleased" and the lines that go live now. "Unreleased" stays at the top, empty. This goes into `development` like every change. If she wants a change live at once, do it in the pull request of that change, and no second one is needed.
+4. **Open the release,** a pull request from `development` to `production`:
 
    ```bash
    gh pr create --base production --head development --title "Publish: the new events" --body "What goes live: ..."
    ```
 
    After a few minutes a comment shows every page as it is on the website now and as it will be.
-4. **Let it go in** when the checks pass: `gh pr merge <number> --auto --merge`. Always as a merge, never squashed: the next release would find conflicts everywhere.
-5. **Look at the website,** not at GitHub. Netlify needs a few minutes and does not report back here. Take a few new words and ask for the page until they are there:
+5. **Let it go in** when the checks pass: `gh pr merge <number> --auto --merge`. Always as a merge, never squashed: the next release would find conflicts everywhere.
+6. **Look at the website,** not at GitHub. Netlify needs a few minutes and does not report back here. Take a few new words and ask for the page until they are there:
 
    ```bash
    curl -s https://holistickas.com/events/ | grep -c "New Moon Circle"
    ```
 
    `1` or more means it is live. Look at a second changed page as well. Not there after fifteen minutes: say so, do not guess. Kyle can see in Netlify what happened.
-6. **Tell her** what is live now, with the address.
+7. **Tell her** what is live now, with the address.
 
 Each release uses up a little of the site's monthly allowance. Several changes in one release cost the same as one.
 
