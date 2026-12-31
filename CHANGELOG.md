@@ -6,6 +6,8 @@ The kinds are Added, Changed, Fixed and Removed. This list began on December 31,
 
 ## Unreleased
 
+## 2026-12-31
+
 ### Added
 
 - For Kas: links can be hidden without deleting them, or put in groups under a heading ([how](docs/how-to/links.md)).
