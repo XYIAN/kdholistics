@@ -6,3 +6,6 @@ export function quoteFor<Quote>(quotes: Quote[], now: Date): Quote | undefined {
   const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY;
   return quotes[day % quotes.length];
 }
+
+/** The lines of a verse, which are written with " / " between them. */
+export const linesOf = (text: string) => text.split(" / ");

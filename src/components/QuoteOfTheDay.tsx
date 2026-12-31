@@ -3,7 +3,7 @@
 import { Fragment, useRef, useState } from "react";
 import Butterfly from "@/components/Butterfly";
 import { type Quote, quotes, quotesCopy } from "@/content/quotes";
-import { quoteFor } from "@/lib/quotes";
+import { linesOf, quoteFor } from "@/lib/quotes";
 
 /** A button, and a butterfly somewhere on the page, that both open the quote of the day. The button is there because a moving thing is hard to press. */
 export default function QuoteOfTheDay() {
@@ -39,7 +39,7 @@ export default function QuoteOfTheDay() {
           </button>
           <h2 id="quote-title">{quotesCopy.title}</h2>
           <blockquote>
-            {quote?.text.split(" / ").map((line, i) => (
+            {linesOf(quote?.text ?? "").map((line, i) => (
               <Fragment key={line}>
                 {i > 0 && <br />}
                 {line}
