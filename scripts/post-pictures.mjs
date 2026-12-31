@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { mergeNote } from "./lib/merge-note.mjs";
 
 const [repo, runId, sha, headOwner, headBranch] = process.argv.slice(2);
 const MARK = "<!-- page-pictures -->";
@@ -62,7 +63,7 @@ if (!hasPictures) {
   };
   const label = (c) => `${c.page.replace(/_/g, " / ").replace(/-/g, " ").replace(/^./, (l) => l.toUpperCase())}, on a ${c.view === "desktop" ? "computer" : c.view}`;
   body = safe.length
-    ? `### Pictures of this change\n\n${safe.length} of ${compared} pictures look different. Pages not shown here look the same as before. If this is what you wanted and every check is green, press **Merge pull request**: that puts it into the next version of the site. Nothing is live before you tell Claude "Put it on the website".\n\n` +
+    ? `### Pictures of this change\n\n${safe.length} of ${compared} pictures look different. Pages not shown here look the same as before. ${mergeNote(pr.base.ref)}\n\n` +
       safe.map((c, i) => `<details${i < 6 ? " open" : ""}><summary><b>${label(c)}</b></summary>\n\n| Now | With this change |\n|---|---|\n| ${show(c, "before")} | ${show(c, "after")} |\n\n</details>`).join("\n")
     : `### Pictures of this change\n\nAll ${compared} pictures look the same as before. If you expected to see a difference, tell your assistant.`;
 }
