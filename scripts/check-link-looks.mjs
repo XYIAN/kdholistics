@@ -19,6 +19,7 @@ const groups = [
   { heading: "Look: icons", look: "icons", links: [{ label: "Music", link: "https://a.example/5", icon: "pi pi-headphones" }, { label: "Shop", link: "https://a.example/6", icon: "pi pi-shopping-bag" }, { label: "Videos", link: "https://a.example/7", icon: "pi pi-youtube" }, { label: "Events", link: "/events", icon: "pi pi-calendar" }] },
   { heading: "Look: featured", look: "featured", text: "A sentence under the heading", links: [{ label: "One large link", link: "https://a.example/8", text: "A sentence about it", picture }] },
   { heading: "Look: folded", look: "folded", text: "A sentence above the links", links: [{ label: "A book", link: "https://a.example/9", icon: "pi pi-book" }, { label: "Where I like to walk", link: "https://a.example/10", icon: "pi pi-map" }] },
+  { heading: "Look: buttons", look: "buttons", links: [{ label: "The one that matters most", link: "https://a.example/11", text: "A sentence about it", icon: "pi pi-sparkles" }, { label: "A link with a name so long that it needs a second line on a small phone", link: "https://a.example/12", icon: "pi pi-book" }, { label: "One without an icon", link: "/events" }] },
 ];
 
 const copy = ".next/looks";

@@ -37,7 +37,8 @@ Three pairs are ready to take out of the drawer: `honey`, `sage` and `moonlit`. 
    for mode in light dark; do git show 42c4a8f:src/styles/themes/palettes/_sage-$mode.scss > src/styles/themes/palettes/_sage-$mode.scss; done
    ```
 
-   If that says `bad object`, run `git fetch --unshallow origin` first.
+   If that says `bad object` or `invalid object name`, run `git fetch --unshallow origin` first.
+   Then add the two lines that these older files lack, at the end of both, as they are in Linen: `"on-photo": #f6f3ec,` and `"photo-shade": #1c1713,`.
 2. **Add it to the list** in `src/themes.ts`, above Linen, because the first pair is the one that visitors see:
 
    ```ts
@@ -49,7 +50,7 @@ Three pairs are ready to take out of the drawer: `honey`, `sage` and `moonlit`. 
    ```scss
    "sage": (sage-light.$palette, sage-dark.$palette),
    ```
-4. `npm test`. It names the colors that the older pair does not have yet. Take them from Linen and fit them to the new colors, until every pair can be read.
+4. `npm test`. Honey and Sage pass as they are. Moonlit needs its quieter words a little lighter at night: in `_moonlit-dark.scss`, `"text-soft": #cfc6e4`.
 
 A theme of her own is made the same way, from a copy of the two Linen files under a new name. To go back, move Linen to the top again in both lists. Never rename a theme that was live: visitors' browsers remember the name.
 

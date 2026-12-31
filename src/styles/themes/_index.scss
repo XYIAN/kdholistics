@@ -1,5 +1,13 @@
+@use "sass:list";
+@use "sass:map";
 @use "palettes/linen-light";
 @use "palettes/linen-dark";
+
+// Each family with its light and its dark colours. The first one is what visitors see until they choose.
+// The same names, in the same order, are in src/themes.ts. How to add one: docs/how-to/colors.md
+$families: (
+  "linen": (linen-light.$palette, linen-dark.$palette),
+);
 
 @mixin colours($palette) {
   @each $name, $value in $palette {
@@ -22,22 +30,26 @@
 }
 
 // Until someone chooses, the site goes by the device.
+$first: list.nth(map.values($families), 1);
+
 :root {
-  @include light(linen-light.$palette);
+  @include light(list.nth($first, 1));
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    @include dark(linen-dark.$palette);
+    @include dark(list.nth($first, 2));
   }
 }
 
-:root[data-theme="linen-light"] {
-  @include light(linen-light.$palette);
-}
+@each $family, $pair in $families {
+  :root[data-theme="#{$family}-light"] {
+    @include light(list.nth($pair, 1));
+  }
 
-:root[data-theme="linen-dark"] {
-  @include dark(linen-dark.$palette);
+  :root[data-theme="#{$family}-dark"] {
+    @include dark(list.nth($pair, 2));
+  }
 }
 
 .when-dark {

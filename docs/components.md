@@ -84,14 +84,14 @@ Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of
 
 ### `ChannelCards`
 
-**For:** ways to reach her, each with a sentence, on the Links and Get in Touch pages. The addresses come from `contact-details.ts`; one without an address is left out.
+**For:** ways to reach her, each with a sentence, on the Get in Touch page. The addresses come from `contact-details.ts`; one without an address is left out.
 
-**Options:** `cards`, each with the name of a `channel` and a `text`. `layout`, as for `Cards`.
+**Options:** `cards`, each with the name of a `channel` and a `text`.
 
 **Example:**
 
 ```tsx
-<ChannelCards cards={[{ channel: "instagram", text: "Follow for daily wellness tips" }]} layout="pairs" />
+<ChannelCards cards={[{ channel: "instagram", text: "Follow for daily wellness tips" }]} />
 ```
 
 **Kas can change:** which accounts are shown, their order and their sentences.
