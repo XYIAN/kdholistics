@@ -71,8 +71,34 @@ test("the copy of the branch rules asks for checks and for no person", () => {
   assert.equal(existsSync(`${root}.github/CODEOWNERS`), false, "GitHub would ask Kyle for a review of every file in it");
 });
 
-test("no guide says that a merge into development goes live", () => {
-  const live = /(press(es|ing)?|click(s|ing)?) \*{0,2}(confirm )?merge[^.\n]{0,60}\b(is|goes|be|it) (then )?(live|published)|once (it is )?merged,?[^.\n]{0,40}\blive\b|merg(e|es|ed|ing) (it )?into `?development`?[^.\n]{0,40}\b(goes live|is live|publishes)\b/i;
-  for (const old of ["Press **Merge** and it is live.", "Once merged, the change is live.", "Merging into `development` publishes the site."]) assert.match(old, live);
-  assert.deepEqual(guides.filter((file) => live.test(read(file))), []);
+test("no guide, and no comment under a pull request, says that a merge into development goes live", () => {
+  const live = /(press(es|ing)?|click(s|ing)?) \*{0,2}(confirm )?merge[^.\n]{0,60}\b(is|goes|be|it) (then )?(live|published)|once (it is )?merged,?[^.\n]{0,40}\blive\b|merg(e|es|ed|ing) (it )?into `?development`?[^.\n]{0,40}\b(goes live|is live|publishes)\b|live until (this|it) is merged|merge( pull request)?\*{0,2} to put it live/i;
+  for (const old of ["Press **Merge** and it is live.", "Once merged, the change is live.", "Merging into `development` publishes the site.", "Nothing is live until this is merged.", "Press **Merge pull request** to put it live."]) assert.match(old, live);
+  assert.deepEqual([...guides, "scripts/post-pictures.mjs", "scripts/rules.mjs"].filter((file) => live.test(read(file))), []);
+});
+
+/** What is wrong with a changelog, in plain words. */
+const changelogFaults = (text) => {
+  const [first, ...dated] = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  const isDay = (day) => /^\d{4}-\d\d-\d\d$/.test(day) && new Date(`${day}T00:00:00Z`).toJSON()?.startsWith(day);
+  return [
+    ...(first === "Unreleased" ? [] : ['the first heading has to be "Unreleased"']),
+    ...dated.filter((day) => !isDay(day)).map((day) => `"${day}" is not a date such as 2027-01-03`),
+    ...dated.filter((day, i) => i > 0 && day >= dated[i - 1]).map((day) => `"${day}" is not older than the date above it`),
+    ...[...text.matchAll(/^### (.+)$/gm)].filter(([, kind]) => !["Added", "Changed", "Fixed", "Removed"].includes(kind)).map(([, kind]) => `"${kind}" is not Added, Changed, Fixed or Removed`),
+  ];
+};
+
+test("the changelog begins with what is not live yet, then goes back day by day", () => {
+  const good = "## Unreleased\n\n## 2027-01-03\n\n### Added\n\n- A page.\n\n## 2026-12-31\n";
+  assert.deepEqual(changelogFaults(good), []);
+  for (const bad of [good.replace("## Unreleased\n", ""), good.replace("2027-01-03", "2027-02-30"), good.replace("2027-01-03", "2026-12-30"), good.replace("2027-01-03", "2026-12-31"), good.replace("Added", "New")]) assert.notDeepEqual(changelogFaults(bad), [], bad);
+  assert.ok(existsSync(`${root}CHANGELOG.md`), "there is no CHANGELOG.md");
+  assert.deepEqual(changelogFaults(read("CHANGELOG.md")), []);
+  for (const guide of ["AGENTS.md", "docs/publishing.md", ".github/pull_request_template.md"]) assert.match(read(guide), /CHANGELOG\.md/, guide);
+});
+
+test("two pictures of the same page are the same", () => {
+  // The butterfly takes one of the free places by chance. In the pictures it has to be the same one, or every page looks changed.
+  if (/Math\.random/.test(read("src/components/Butterfly.tsx"))) assert.match(read("scripts/screenshots.mjs"), /addInitScript\(\(\) => \(?Math\.random = /);
 });

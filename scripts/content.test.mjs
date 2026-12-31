@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { allContent } from "./lib/content.mjs";
+import { isAddress } from "./lib/links.mjs";
 import { samePlace, wrongWithPayLink } from "./lib/pay.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -35,12 +36,11 @@ test("nothing is empty", () => {
 });
 
 test("every link looks like one", () => {
-  const good = /^(\/|https:\/\/[\w-]+(\.[\w-]+)+(\/|\?|$)|mailto:[^\s@?]+@[\w-]+(\.[\w-]+)+(\?|$)|(tel|sms):\+\d{8,15}$)/;
   const links = all.filter((one) => !isWaiting(one) && /(^|\.)(link|href|url|path|shop|bookingCalendar)$/.test(one.at));
   assert.ok(links.length > 15);
   none(
     links
-      .filter(({ text }) => !good.test(text) || /\s/.test(text))
+      .filter(({ text }) => !isAddress(text))
       .map(({ file, at, text }) => `${file}: ${at} is "${text}". A page of this site starts with "/", another website with "https://", an email address with "mailto:", a phone number with "tel:+1", or "sms:+1" for a text message; no spaces anywhere.`),
   );
 });

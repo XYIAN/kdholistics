@@ -1,0 +1,18 @@
+# Changelog
+
+What a visitor or Kas notices, in plain words, newest first. "Unreleased" is in the next version of the site and not on the website yet. When it is published, its lines move under that day ([how](docs/publishing.md)).
+
+The kinds are Added, Changed, Fixed and Removed. This list began on December 31, 2026; what went live before is in the [earlier releases](https://github.com/XYIAN/kdholistics/pulls?q=is%3Apr+is%3Amerged+base%3Aproduction).
+
+## Unreleased
+
+## 2026-12-31
+
+### Added
+
+- For Kas: links can be hidden without deleting them, or put in groups under a heading ([how](docs/how-to/links.md)).
+- For Kas: what moves behind the pages is one word to choose, for all pages or for one ([how](docs/how-to/background.md)).
+
+### Changed
+
+- The Links page, <https://holistickas.com/links>, is one list of large buttons with small stars drifting behind it, ready for an Instagram profile. It shows Numerology Readings, Instagram, YouTube and Contact. The other accounts are hidden until Kas says which are in use.

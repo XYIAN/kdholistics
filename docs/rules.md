@@ -17,6 +17,7 @@ A green check means that none of these rules was broken, and no more. It does no
 - **What a package does.** It sees that a package is new in a page, not what is inside one, and `package-lock.json` is too long for it to read.
 - **What a step from somebody else does** in a workflow, such as `uses: name/thing@v1`. It sees only which rights the workflow gives it.
 - **A forbidden thing in disguise,** put together from harmless pieces.
+- **What a pull request says when it is pointed at another branch** after it was opened, until something is pushed again.
 - **Small settings files** it has no rule for, such as `.npmrc`.
 - **Settings outside this repository:** GitHub, Netlify, the web address, her shop.
 
@@ -72,10 +73,12 @@ Then remove the original from the change, and use the new address in `src/conten
 
 The settings that decide what is checked, built and sent to visitors count too:
 - **`netlify.toml`:** anything but another Node version, a new header or a redirect to a page of this site, also when `https://holistickas.com/` is written out. A header that is there stays. Programs in `netlify/` are stopped as well: this site has no server.
-- **`tsconfig.json` and `next.config.js`:** types checked less strictly or in fewer files, and a build that passes with errors.
+- **`tsconfig.json` and `next.config.js`:** types checked less strictly or in fewer files, a build that passes with errors, and an import such as `@/lib/log` that leads somewhere else than `src/`.
+- **`eslint.config.*` in any folder but the first:** the config nearest to a file takes the place of all others.
+- **`eslint.config.mjs` itself:** the guard stops what it can see in its text, such as a rule that is "off". The rest is found by `npm test`: it asks ESLint which rules count for every file, and for files that may come, and compares that with the list in `scripts/lib/lint.mjs`. The guard does not ask ESLint itself, because the settings are a program, and it never runs a program from a pull request.
 - **Every file in `.github/workflows/`, also a new one:** `pull_request_target`, more rights to write, no `permissions:`, a secret that was not used before, or a job with the name of a required check.
 
-**The proper way:** put the check back and fix what it found. When a test is about something the site no longer has, replace it with a test of what it has instead. An undo is not held up: GitHub's **Revert** button names the branch `revert-<number>-...`, and when the checks are then exactly as they were just before pull request `<number>`, they pass. If a check was changed again since then, undo that change first.
+**The proper way:** put the check back and fix what it found. When a test is about something the site no longer has, replace it with a test of what it has instead. An undo is not held up: GitHub's **Revert** button names the branch `revert-<number>-...`, and a check passes when pull request `<number>` changed it, nobody has changed it since, and it is then exactly as it was just before. If it was changed again since then, undo that change first. Everything else in the branch is compared like any other change.
 
 **If the check itself is wrong:** a pull request with only that change, and the reason in it. It stays red, and Kyle, who owns the repository, can merge past a red check on GitHub. That is on purpose the one thing that cannot be done alone.
 
@@ -174,11 +177,19 @@ A plain link to another website is fine and is not stopped.
 
 ### KD-R10
 
-**A check is switched off for one line.**
+**A check is switched off by a comment.**
 
-**Why:** comments such as `eslint-disable` or `@ts-ignore` hide a fault instead of mending it, and the next one behind it.
+**Why:** comments such as `eslint-disable` or `@ts-ignore` hide a fault instead of mending it, and the next one behind it. ESLint does not listen to comments here at all, also not to `/* eslint no-console: "off" */`: `npm run lint` reports the fault and the comment.
 
 **The proper way:** take the comment out and fix what the check says. `npm run lint` and `npm run typecheck` name the place.
+
+### KD-R11
+
+**A page uses code from outside `src/`.**
+
+**Why:** guides and checks, in `docs/` and `scripts/`, may name what is not allowed on a page, so nobody stops it there. A page that uses a file from there would bring it to visitors unread. The same goes for a file that is moved from there into `src/`: only the move is shown, not what is in it.
+
+**The proper way:** what the pages are made of is in `src/`, and pictures are in `public/images/`. Write the file there as a new one, so that it is read like everything else.
 
 ## Retired
 

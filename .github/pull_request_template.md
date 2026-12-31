@@ -16,3 +16,4 @@ Pictures of every page that looks different are added below by themselves, a few
 
 - [ ] Only what was asked has changed
 - [ ] The new words, dates and prices are hers
+- [ ] `CHANGELOG.md` has a line for it, if a visitor or Kas will notice the change

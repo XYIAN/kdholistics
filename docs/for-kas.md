@@ -52,7 +52,7 @@ The page puts events in order by itself. When one is over, it moves to "Past eve
 **Change the colours**
 > Make the whole site feel a little warmer, more like honey and terracotta. Keep the text easy to read.
 
-The site has a light and a dark version. Visitors see the one their phone or computer is set to and can switch at the top of every page, so say which one you mean if it is only one of them. Describe the feeling, or attach a picture you like. Expect to go back and forth once or twice.
+The site has a light and a dark version. Visitors see the one their phone or computer is set to and can switch at the top of every page, so say which one you mean if it is only one of them. Describe the feeling, or attach a picture you like. Expect to go back and forth once or twice. More examples, and how to switch to another set of colors: [the guide for colors](how-to/colors.md).
 
 **Change a price or a reading**
 > The Soul Path Reading is $120 from now on.
@@ -76,6 +76,22 @@ A link for trying out, which takes no real money, does not get onto the website:
 Give it a line for under the title, a paragraph about it, three or four things you offer with a sentence each, the benefits, what the button should say, and one sentence for its card on the Services page. If you like, add a heading and a sentence to go above the button.
 
 The menu at the top is short, like on your own site. Phones show a button with two lines instead. Pages that are not in the menu are found through "Services" at the end of every page.
+
+**Change your links**
+> On my Links page, add "My new moon playlist", https://…, right under the first one, and hide YouTube for now.
+
+Your Links page is <https://holistickas.com/links/>, the one to put in your Instagram profile. It is one list of large buttons. You can add, change, move, hide and remove them: [the guide for links](how-to/links.md).
+
+If you like, there can be more links under the buttons, in groups with a heading. You do not have to. Each group has a look of its own: large buttons (`buttons`), cards with a sentence (`cards`), a short list (`rows`), round buttons (`icons`), one large link with a picture (`featured`), or only the heading, with the links folding open under it (`folded`). [Here is what they look like](components.md#linkgroups). Say:
+
+> Under the buttons on my Links page, make a group called Listen as a short list, with these: …
+
+A private address or phone number does not belong on the page, because everyone can see it.
+
+**Change what moves behind the pages**
+> Put the stars behind my About page.
+
+There are five to choose from, for one page or for all of them: [the guide for the background](how-to/background.md).
 
 **See the next version on your own computer**
 > Show me the next version of the website on this computer.

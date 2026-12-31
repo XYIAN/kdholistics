@@ -44,6 +44,7 @@ A shared part gets its words from the page that uses it: `<Section heading={...}
 
 - No setting, option or helper for a need that nobody has yet. Write it plainly once; share it when the second place needs it.
 - Look at what is there first: [components.md](components.md), then `src/lib/`.
+- Every part in `src/components/` has an entry in [components.md](components.md): what it is for, all its options, an example, and what Kas can change. It comes with the part, in the same pull request, and `npm test` looks for it.
 - What nothing uses any more goes. Git remembers it.
 - A comment says why, not what.
 

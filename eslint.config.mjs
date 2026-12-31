@@ -14,8 +14,12 @@ const layer = (files, ...above) => ({
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
+  // A comment in a file, such as "eslint no-console: off", counts for nothing and is itself reported.
+  { linterOptions: { noInlineConfig: true } },
   { rules: { "import/no-cycle": "error", "import/no-duplicates": "error" } },
-  { files: ["src/**/*.{ts,tsx}"], rules: { ...accessibility, "no-console": "error", "@typescript-eslint/consistent-type-imports": ["error", { fixStyle: "inline-type-imports" }] } },
+  // Everywhere, so that a new folder is no way around it.
+  { files: ["**/*.{ts,tsx}"], rules: { ...accessibility, "no-console": "error", "@typescript-eslint/consistent-type-imports": ["error", { fixStyle: "inline-type-imports" }] } },
+  { files: ["src/**/*.{js,jsx,mjs,cjs}"], rules: { "no-console": "error" } },
   { files: ["src/lib/log.ts"], rules: { "no-console": "off" } },
   layer(["src/content/**"], "**/lib/*", "**/components/*", "**/features/*", "**/app/*"),
   layer(["src/lib/**"], "**/components/*", "**/features/*", "**/app/*"),

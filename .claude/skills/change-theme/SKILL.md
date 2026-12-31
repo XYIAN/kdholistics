@@ -5,7 +5,7 @@ description: Change this site's colors, type sizes, spacing or shapes, or add a 
 
 # Change the look
 
-[docs/theme.md](../../../docs/theme.md) holds the names, a table that turns a feeling into values, and the steps. Read it first. This page adds only how to go about it.
+[docs/how-to/colors.md](../../../docs/how-to/colors.md) has the steps, with an example for a color and for switching to another theme. [docs/theme.md](../../../docs/theme.md) holds the names and a table that turns a feeling into values. Read both first. This page adds only how to go about it.
 
 1. **Which theme?** If the request names none, change `linen-light` and `linen-dark` together. Say so.
 2. **Change few values.** Two or three are usually enough. Leave the rest until a test asks for it.

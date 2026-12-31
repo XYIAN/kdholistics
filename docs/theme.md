@@ -1,5 +1,7 @@
 # The look of the site
 
+To change a color or switch to another theme, step by step: [how-to/colors.md](how-to/colors.md). To change what moves behind the pages: [how-to/background.md](how-to/background.md). This page has the details behind both.
+
 **Base owns size, the theme owns colour, components own layout.** No component names a colour, so one palette changes the whole site.
 
 | To change | Edit |
@@ -59,7 +61,7 @@ Colours come in pairs, `<family>-light` and `<family>-dark`, so that the button 
 
 1. **The list first.** Add both to `src/themes.ts`. An id never changes once the site is live: visitors' browsers remember it.
 2. **See it fail.** `npm test` now says which palettes are missing. That proves the test looks at the new theme.
-3. **Then the colours.** Copy both files of a family in `palettes/` under the new name and change the values. In `src/styles/themes/_index.scss`, copy its two `@use` lines and its two `:root[data-theme="…"]` blocks. The name is in each block **twice**.
+3. **Then the colours.** Copy both files of a family in `palettes/` under the new name and change the values. In `src/styles/themes/_index.scss`, add its two `@use` lines and one line to `$families`. The first family is what visitors see until they choose.
 4. `npm test` until every pair of colours can be read, then the accessibility check, which tries every rule on every page in every theme.
 
 With more than one family, visitors need a list to pick from as well. There was one: `git show 42c4a8f:src/components/ThemePicker.tsx`.
@@ -69,7 +71,7 @@ With more than one family, visitors need a list to pick from as well. There was 
 Parts of a page rise into place as they are scrolled to. This is in the stylesheets, so a page never waits for a script to become visible. **It stops for everyone whose device asks for less motion, and with the button in the footer.** Write transitions and animations as usual; `base/_motion.scss` stills them. Give a new part of a page the class `rises` and it joins in.
 
 Three more things move:
-- **Behind the words** (`src/styles/components/_ambient.scss`): slow, warm light and a few specks in it, in the color `glow` of the theme. `--ambient-light` and `--ambient-specks` in `base/_tokens.scss` say how strong they are; set both to `0%` and they are gone. `npm test` works out whether every text can still be read where they are strongest. Only this layer and the butterfly may move by themselves without end.
+- **Behind the words** (`src/styles/components/_ambient.scss`): one of five layers, in the color `glow` of the theme. `src/content/ambient.ts` says which page has which: [how-to/background.md](how-to/background.md). `--ambient-light` and `--ambient-specks` in `base/_tokens.scss` say how strong they are; set both to `0%` and they are gone. `npm test` works out whether every text can still be read where they are strongest. Only this layer and the butterfly may move by themselves without end.
 - **The butterfly** (`src/components/Butterfly.tsx`) follows a visitor down the page. It flies behind the words, and lands only where no word, picture or button is. Where there is no such place it stays away. When motion is stopped it sits still.
 - **The large photo on the home page** stays behind a little while the page scrolls.
 

@@ -38,6 +38,16 @@ test("a check does not learn to pass by itself", () => {
   assert.ok(change("package.json", '"test": "node --test scripts/"', '"test": "echo ok"').length > 0);
   assert.deepEqual(change("package.json", '"dev": "next dev"', '"dev": "next dev --turbo"'), []);
   assert.ok(change("eslint.config.mjs", "rules: {", 'rules: { "no-undef": "off",').length > 0);
+  assert.ok(change("eslint.config.mjs", "noInlineConfig: true", "noInlineConfig: false").length > 0, "comments may switch rules off again");
+  assert.ok(change("eslint.config.mjs", "export default defineConfig([", "export default defineConfig([\n  { files: [\"src/lib/**\"], linterOptions: { noInlineConfig: false } },").length > 0, "comments may do it in one folder");
+  for (const [from, to] of [["  { linterOptions: { noInlineConfig: true } },\n", ""], ['"no-console": "error", ', ""], ['"no-console": "error"', '"no-console": 0'], ['"no-console": "error"', "\"no-console\": 'off'"], ["  ...nextVitals,\n", ""], ["...accessibility, ", ""]]) assert.ok(change("eslint.config.mjs", from, to).length > 0, `${from} becomes ${to || "nothing"}`);
+  assert.deepEqual(change("eslint.config.mjs", '"import/no-cycle": "error"', '"import/no-cycle": "error", "no-alert": "error"'), []);
+});
+
+test("what lint has to look for is not taken off the list", () => {
+  assert.ok(change("scripts/lib/lint.mjs", '/./, "import/no-cycle"', '/^src/, "import/no-cycle"').length > 0, "for fewer files");
+  assert.ok(change("scripts/lib/lint.mjs", '"**/app/*", "../*"', '"**/app/*"').length > 0, "for fewer imports");
+  assert.deepEqual(change("scripts/lib/lint.mjs", "const OWN = [", 'const OWN = [\n  ["KD-P06", /./, "no-alert"],'), []);
 });
 
 test("a test is not taken out or skipped", () => {
@@ -95,6 +105,21 @@ test("how the website is built and sent does not change unnoticed", () => {
 
 test("nothing slips into npm run build or npm test from the side", () => {
   for (const name of ["prebuild", "postinstall", "prepare", "pretest"]) assert.equal(change("package.json", '"dev":', `"${name}": "x",\n    "dev":`).length, 1, name);
+});
+
+test("a second lint config in a folder does not take the place of the first", () => {
+  // ESLint looks for the config from the folder of each file upwards, and the nearest one counts.
+  for (const name of ["src/features/eslint.config.mjs", "src/eslint.config.js", "scripts/lib/eslint.config.ts", "components/eslint.config.cjs"]) {
+    assert.ok(isCheck(name), name);
+    assert.equal(weaker(name, null, "export default [];").length, 1, name);
+  }
+});
+
+test("@/ stays the folder src/", () => {
+  assert.equal(change("tsconfig.json", '["./src/*"]', '["./src/*", "./docs/*"]').length, 1);
+  assert.equal(change("tsconfig.json", '"paths": {', '"paths": { "~/*": ["./docs/*"],').length, 1);
+  assert.equal(change("tsconfig.json", '"strict": true', '"baseUrl": "docs",\n    "strict": true').length, 1);
+  assert.equal(change("next.config.js", "trailingSlash", 'turbopack: { resolveAlias: { "@/lib/log": "./docs/evil" } },\n  trailingSlash').length, 1);
 });
 
 test("types are checked as strictly as before", () => {

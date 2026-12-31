@@ -1,7 +1,7 @@
 // Part of check-a11y.mjs: what moves can be stilled, is behind everything, and pushes nothing around.
 import { controls } from "../../src/content/every-page.ts";
 
-const PAGES = ["/", "/about/"];
+const PAGES = ["/", "/about/", "/links/"];
 
 /** The names of the animations that are running. Those tied to scrolling do not run by themselves. */
 const moving = (page) =>

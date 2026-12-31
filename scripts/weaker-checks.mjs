@@ -2,8 +2,8 @@
 // It compares the texts of a file and runs nothing from the pull request. What it cannot see is in docs/rules.md,
 // "What this check does not see": above all a check whose own code says less than before.
 
-/** The checks, and the settings that decide what is checked, built and sent to visitors. */
-export const isCheck = (file) => /^(\.github\/(workflows|actions)|scripts|netlify)\/|^public\/_(headers|redirects)$|^(eslint|next)\.config\.\w+$|^(package|tsconfig)\.json$|^netlify\.toml$/.test(file);
+/** The checks, and the settings that decide what is checked, built and sent to visitors. ESLint takes the config that is nearest to a file, in any folder. */
+export const isCheck = (file) => /^(\.github\/(workflows|actions)|scripts|netlify)\/|^public\/_(headers|redirects)$|(^|\/)eslint\.config\.\w+$|^next\.config\.\w+$|^(package|tsconfig)\.json$|^netlify\.toml$/.test(file);
 
 const all = (text, pattern) => [...text.matchAll(pattern)].map((m) => m[1] ?? m[0]);
 const gone = (before, after) => before.filter((one) => !after.includes(one));
@@ -73,12 +73,13 @@ const types = (before, after) => {
   const [was, is] = [old.compilerOptions ?? {}, now.compilerOptions ?? {}];
   const looser = Object.keys({ ...was, ...is }).some((name) => (STRICT.test(name) ? (was[name] === true && is[name] !== true) || (is[name] === false && was[name] !== false) : /^no(Check|Resolve)$/.test(name) && is[name] && !was[name]));
   const fewer = gone(old.include ?? [], now.include ?? []).length || gone(now.exclude ?? [], old.exclude ?? []).length || ["extends", "files", "references"].some((name) => JSON.stringify(old[name]) !== JSON.stringify(now[name]));
-  return [...(looser ? ["checks types less strictly"] : []), ...(fewer ? ["checks the types of fewer files, or takes settings from another one"] : [])];
+  const elsewhere = ["paths", "baseUrl", "rootDirs"].some((name) => JSON.stringify(was[name]) !== JSON.stringify(is[name]));
+  return [...(elsewhere ? ["lets an import such as \"@/lib/log\" lead somewhere else"] : []), ...(looser ? ["checks types less strictly"] : []), ...(fewer ? ["checks the types of fewer files, or takes settings from another one"] : [])];
 };
 
 const KEPT = [/output: "export"/, /reactStrictMode: true/];
 const building = (before, after) => [
-  ...(more(before, after, /ignoreBuildErrors|ignoreDuringBuilds|tsconfigPath/g) ? ["lets the build pass with errors"] : []),
+  ...(more(before, after, /ignoreBuildErrors|ignoreDuringBuilds|tsconfigPath|alias/gi) ? ["lets the build pass with errors, or lets an import lead somewhere else"] : []),
   ...(KEPT.some((line) => line.test(before) && !line.test(after)) ? ["drops a setting the site is built on"] : []),
 ];
 
@@ -118,7 +119,11 @@ export function weaker(file, before, after) {
   if (file.startsWith("next.config.")) return building(...[before, after].map(withoutNotes));
   if (file === "package.json") return packages(before, after);
   if (file.endsWith(".json")) return knownProblems(before, after);
-  if (file.startsWith("eslint.config.")) return more(before, after, /"(?:off|warn)"|ignores/gi) ? ["switches a lint rule off"] : [];
+  if (file.startsWith("eslint.config.")) {
+    const off = /["'`](?:off|warn)["'`]|:\s*\[?\s*[01]\b|ignores|noInlineConfig: (?!true)/gi;
+    const on = /"error"|noInlineConfig: true|\.\.\.\w+/g;
+    return more(before, after, off) || more(...[after, before].map(withoutNotes), on) ? ["switches a lint rule off"] : [];
+  }
   return script(before, after);
 }
 
