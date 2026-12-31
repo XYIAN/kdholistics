@@ -8,7 +8,9 @@ const first = themes[0].id;
 export const themeScript = `try{var t=localStorage.getItem("${KEY}");if(${JSON.stringify(ids)}.indexOf(t)>=0)document.documentElement.dataset.theme=t}catch(e){}`;
 
 /** The chosen one, or else the one the device is set to, as in src/styles/themes/_index.scss. */
-const currentTheme = () => document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? first.replace(/light$/, "dark") : first);
+const currentTheme = () =>
+  document.documentElement.dataset.theme ??
+  (matchMedia("(prefers-color-scheme: dark)").matches ? first.replace(/light$/, "dark") : first);
 
 function chooseTheme(id: string): void {
   document.documentElement.dataset.theme = id;

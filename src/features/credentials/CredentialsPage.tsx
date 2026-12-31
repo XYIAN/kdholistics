@@ -2,7 +2,16 @@ import Card, { Cards } from "@/components/Card";
 import CheckList from "@/components/CheckList";
 import PageTop from "@/components/PageTop";
 import Section from "@/components/Section";
-import { cards, commitment, commitmentHeading, ethicsHeading, ethicsItems, picture, tagline, title } from "@/content/credentials";
+import {
+  cards,
+  commitment,
+  commitmentHeading,
+  ethicsHeading,
+  ethicsItems,
+  picture,
+  tagline,
+  title,
+} from "@/content/credentials";
 
 export default function CredentialsPage() {
   return (

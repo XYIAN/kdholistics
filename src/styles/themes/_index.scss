@@ -6,7 +6,10 @@
 // Each family with its light and its dark colours. The first one is what visitors see until they choose.
 // The same names, in the same order, are in src/themes.ts. How to add one: docs/how-to/colors.md
 $families: (
-  "linen": (linen-light.$palette, linen-dark.$palette),
+  "linen": (
+    linen-light.$palette,
+    linen-dark.$palette,
+  ),
 );
 
 @mixin colours($palette) {

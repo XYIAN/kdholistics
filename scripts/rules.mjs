@@ -34,16 +34,29 @@ const OUTSIDE = ["KD-R11", "uses code from outside src/"];
 
 const KEY = RISKY.find(([code]) => code === "KD-R08");
 
-export const CODES = [PICTURE_NAME[0], TOO_LARGE[0], INCOMPLETE.code, PLACE_IN_PICTURE, WEAKER_CHECK, NEEDS_LICENCE.code, ...RISKY.map(([code]) => code), OUTSIDE[0]];
+export const CODES = [
+  PICTURE_NAME[0],
+  TOO_LARGE[0],
+  INCOMPLETE.code,
+  PLACE_IN_PICTURE,
+  WEAKER_CHECK,
+  NEEDS_LICENCE.code,
+  ...RISKY.map(([code]) => code),
+  OUTSIDE[0],
+];
 
 /** Where the rule is explained, on the branch that everything starts from. */
-export const ruleUrl = (repo, code) => `https://github.com/${repo}/blob/development/docs/rules.md#${code.toLowerCase()}`;
+export const ruleUrl = (repo, code) =>
+  `https://github.com/${repo}/blob/development/docs/rules.md#${code.toLowerCase()}`;
 
 /**
  * Guides, checks and settings: they may name what is not allowed in a page. Everything else can end up at the visitor,
  * also from a folder that is new.
  */
-const isShipped = (file) => !/^(docs|scripts|\.github|\.claude)\/|^[^/]+\.(md|json|toml)$|^\.[^/]+$|^(eslint\.config\.mjs|next\.config\.js|LICENSE)$/.test(file);
+const isShipped = (file) =>
+  !/^(docs|scripts|\.github|\.claude)\/|^[^/]+\.(md|json|toml)$|^\.[^/]+$|^(eslint\.config\.mjs|next\.config\.js|LICENSE)$/.test(
+    file,
+  );
 /** Whether an added line names a file that is not in src/ or public/: "../../docs/x", "@/../x", or a link file, which holds nothing but the way. */
 const leavesSite = (file, line) =>
   [...line.matchAll(/["'`]((?:\.\.?|@)(?:\/[^"'`]*)?)["'`]/g), ...line.matchAll(/^\+(\.\.?\/\S+)$/g)]
@@ -59,7 +72,9 @@ const isGoodPicture = (file) => /^public\/images\/[^/]+\.(jpe?g|png|webp|avif)$/
  * @param pull GitHub's answer for one pull request
  */
 export const isRelease = ({ head, base }) =>
-  head.repo?.full_name === base.repo.full_name && head.ref !== base.ref && [head.ref, base.ref].every((ref) => [base.repo.default_branch, "production"].includes(ref));
+  head.repo?.full_name === base.repo.full_name &&
+  head.ref !== base.ref &&
+  [head.ref, base.ref].every((ref) => [base.repo.default_branch, "production"].includes(ref));
 
 /**
  * @param files entries of GitHub's "list pull request files" answer
@@ -74,7 +89,8 @@ export function findReasons(files) {
     // GitHub leaves out the text of a very large change. The lock file is written by npm, and always long.
     if (patch === undefined && changes > 0 && filename !== "package-lock.json") stop(TOO_LARGE, filename);
     // GitHub shows only what changed on the way, and nobody has read the rest.
-    if (previous_filename && isShipped(filename) && !isShipped(previous_filename) && !isPicture(filename)) stop(OUTSIDE, filename);
+    if (previous_filename && isShipped(filename) && !isShipped(previous_filename) && !isPicture(filename))
+      stop(OUTSIDE, filename);
     const rules = isShipped(filename) ? RISKY : [KEY];
     for (const line of (patch ?? "").split("\n").filter((l) => l.startsWith("+"))) {
       for (const rule of rules) if (rule[2].test(line)) stop(rule, filename);
@@ -86,7 +102,12 @@ export function findReasons(files) {
 
 /** The comment in the pull request. File names come from the pull request, so they are shown as plain text only. */
 export function explain(repo, reasons) {
-  const rows = reasons.slice(0, 30).map(({ code, file, what }) => `| [**${code}**](${ruleUrl(repo, code)}) | ${file ? `\`${file.replace(/[`|\r\n]/g, "?")}\` ` : ""}${what} |`);
+  const rows = reasons
+    .slice(0, 30)
+    .map(
+      ({ code, file, what }) =>
+        `| [**${code}**](${ruleUrl(repo, code)}) | ${file ? `\`${file.replace(/[`|\r\n]/g, "?")}\` ` : ""}${what} |`,
+    );
   const more = reasons.length > rows.length ? `\n\nAnd ${reasons.length - rows.length} more.` : "";
   return `### This change was stopped by a rule\n\nNothing is broken, and nothing is live. Each code leads to what the rule is for and the proper way to do it.\n\n| Rule | What was found |\n|---|---|\n${rows.join("\n")}${more}\n\n**Kas:** tell Claude "A rule stopped this change, please read the comment and fix it".`;
 }

@@ -56,7 +56,14 @@ export default function SiteHeader() {
           <MenuLinks items={menuItems} />
         </nav>
         <ThemeButton />
-        <button ref={button} type="button" className="menu-button needs-script" aria-expanded={open} aria-controls="menu" onClick={() => setOpenOn(open ? undefined : pathname)}>
+        <button
+          ref={button}
+          type="button"
+          className="menu-button needs-script"
+          aria-expanded={open}
+          aria-controls="menu"
+          onClick={() => setOpenOn(open ? undefined : pathname)}
+        >
           <span className="line" />
           <span className="line" />
           <span className="only-heard">{controls.menu}</span>

@@ -11,7 +11,15 @@ export default function ServicesOverviewPage() {
       <Section>
         <Cards layout="pairs">
           {servicesOverview.services.map(({ slug, title, tagline, onServices, icon }) => (
-            <Card key={slug} level={2} title={title} text={onServices ?? tagline} icon={icon} href={`/services/${slug}`} action={servicesOverview.learnMore} />
+            <Card
+              key={slug}
+              level={2}
+              title={title}
+              text={onServices ?? tagline}
+              icon={icon}
+              href={`/services/${slug}`}
+              action={servicesOverview.learnMore}
+            />
           ))}
         </Cards>
         <div className="with-button side-by-side-buttons">

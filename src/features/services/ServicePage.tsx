@@ -11,7 +11,12 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
   return (
     <>
       <PageTop title={content.title} lead={content.tagline} picture={content.picture} />
-      <Section band sideBySide heading={content.aboutHeading} text={[content.description, content.aboutExtra ?? []].flat()} />
+      <Section
+        band
+        sideBySide
+        heading={content.aboutHeading}
+        text={[content.description, content.aboutExtra ?? []].flat()}
+      />
       <Section heading={content.approachesHeading}>
         <Cards layout="fours">
           {content.approaches.map(({ title, description, icon }) => (

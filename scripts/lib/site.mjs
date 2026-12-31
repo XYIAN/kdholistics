@@ -3,16 +3,37 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".gif": "image/gif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".woff": "font/woff", ".woff2": "font/woff2", ".json": "application/json", ".txt": "text/plain" };
+const types = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".avif": "image/avif",
+  ".gif": "image/gif",
+  ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".json": "application/json",
+  ".txt": "text/plain",
+};
 
-export const VIEWPORTS = { desktop: { width: 1280, height: 900 }, tablet: { width: 820, height: 1180 }, phone: { width: 390, height: 844 } };
+export const VIEWPORTS = {
+  desktop: { width: 1280, height: 900 },
+  tablet: { width: 820, height: 1180 },
+  phone: { width: 390, height: 844 },
+};
 
 /** Every page in the build, found by looking, so a new page is covered without editing a list. */
 export function findRoutes(outDir) {
   const found = [];
   const walk = (dir, route) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (e.isDirectory() && !["_next", "404", "_not-found"].includes(e.name)) walk(path.join(dir, e.name), `${route}${e.name}/`);
+      if (e.isDirectory() && !["_next", "404", "_not-found"].includes(e.name))
+        walk(path.join(dir, e.name), `${route}${e.name}/`);
       else if (e.name === "index.html") found.push(route);
     }
   };
@@ -30,7 +51,9 @@ export async function serve(outDir) {
     if (file !== root && !file.startsWith(root + path.sep)) return void res.writeHead(403).end();
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
     if (!fs.existsSync(file)) return void res.writeHead(404).end("not found");
-    res.writeHead(200, { "content-type": types[path.extname(file).toLowerCase()] ?? "application/octet-stream" }).end(fs.readFileSync(file));
+    res
+      .writeHead(200, { "content-type": types[path.extname(file).toLowerCase()] ?? "application/octet-stream" })
+      .end(fs.readFileSync(file));
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   return { url: `http://127.0.0.1:${server.address().port}`, close: () => server.close() };
@@ -46,10 +69,13 @@ export async function openSettled(context, url) {
   await page.goto(url, { waitUntil: "load" });
   const stopsMoving = () =>
     page.evaluate(async () => {
-      const look = () => [...document.querySelectorAll("body *")].map((e) => {
-        const r = e.getBoundingClientRect();
-        return [r.x, r.y, r.width, r.height].map(Math.round).join() + e.style.opacity + e.style.transform;
-      }).join("|");
+      const look = () =>
+        [...document.querySelectorAll("body *")]
+          .map((e) => {
+            const r = e.getBoundingClientRect();
+            return [r.x, r.y, r.width, r.height].map(Math.round).join() + e.style.opacity + e.style.transform;
+          })
+          .join("|");
       let last = look();
       for (let i = 0, same = 0; i < 50 && same < 4; i++) {
         await new Promise((r) => setTimeout(r, 200));
@@ -86,7 +112,9 @@ export async function openSettled(context, url) {
 /** Runs `work` over `items`, a few at a time. */
 export async function pool(items, size, work) {
   const queue = [...items];
-  await Promise.all(Array.from({ length: Math.min(size, queue.length) }, async () => {
-    while (queue.length) await work(queue.shift());
-  }));
+  await Promise.all(
+    Array.from({ length: Math.min(size, queue.length) }, async () => {
+      while (queue.length) await work(queue.shift());
+    }),
+  );
 }

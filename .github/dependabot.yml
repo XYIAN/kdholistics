@@ -20,7 +20,7 @@ updates:
         update-types: ["version-update:semver-major"]
       # Next 16.5 only accepts sass 1.x.
       - dependency-name: sass
-        versions: ['2.x']
+        versions: ["2.x"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -70,7 +70,11 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(ellipse 45% 45% at 62% 43%, color-mix(in srgb, var(--glow) 16%, var(--page)) 97.5%, transparent 100%),
+    radial-gradient(
+      ellipse 45% 45% at 62% 43%,
+      color-mix(in srgb, var(--glow) 16%, var(--page)) 97.5%,
+      transparent 100%
+    ),
     radial-gradient(circle at 20% 70%, var(--glow), color-mix(in srgb, var(--glow) 72%, var(--page)) 75%);
 
   // Browsers from before 2023 cannot mix colours. They show a full moon.

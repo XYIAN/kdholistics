@@ -17,7 +17,13 @@ const LinkCards = ({ links }: { links: ShownLink[] }) => (
   </Cards>
 );
 
-const looks: Record<Exclude<LinkLook, "folded">, React.ComponentType<{ links: ShownLink[] }>> = { buttons: LinkButtons, cards: LinkCards, rows: LinkRows, icons: LinkIcons, featured: LinkFeature };
+const looks: Record<Exclude<LinkLook, "folded">, React.ComponentType<{ links: ShownLink[] }>> = {
+  buttons: LinkButtons,
+  cards: LinkCards,
+  rows: LinkRows,
+  icons: LinkIcons,
+  featured: LinkFeature,
+};
 
 /** Links in groups, each with a look of its own. A group without a link is left out. */
 export default function LinkGroups({ groups }: { groups: LinkGroup[] }) {

@@ -49,7 +49,12 @@ export const readings: Reading[] = [
     title: "Karmic Patterns Reading",
     price: "$55.50",
     text: "A focused reading designed to illuminate karmic patterns and areas calling for healing, balance, and deeper awareness. This offering supports those feeling stuck in recurring themes or seeking clarity around emotional or energetic challenges.",
-    includes: ["Karmic Numbers", "Balance Numbers", "Insight into how you respond to stress and conflict", "Guidance on integrating these lessons with compassion and intention"],
+    includes: [
+      "Karmic Numbers",
+      "Balance Numbers",
+      "Insight into how you respond to stress and conflict",
+      "Guidance on integrating these lessons with compassion and intention",
+    ],
     photo: { src: "/images/twisted-candles.webp", alt: "Three lit candles in glass holders on a mirrored tray" },
     shop: "https://holistic-kas.squarespace.com/services-store/p/advanced-service-xb8a9",
   },

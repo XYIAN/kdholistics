@@ -21,7 +21,11 @@
     position: absolute;
     width: 95vmax;
     height: 95vmax;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) var(--ambient-light), transparent), transparent);
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--glow) var(--ambient-light), transparent),
+      transparent
+    );
     content: "";
   }
 
@@ -44,8 +48,10 @@
     position: absolute;
     inset: 0 0 -26rem;
     background-image:
-      radial-gradient(circle at 12% 18%, var(--speck) 1.5px, transparent 2.5px), radial-gradient(circle at 71% 9%, var(--speck) 1px, transparent 2px),
-      radial-gradient(circle at 44% 47%, var(--speck) 1px, transparent 2px), radial-gradient(circle at 88% 63%, var(--speck) 2px, transparent 3px),
+      radial-gradient(circle at 12% 18%, var(--speck) 1.5px, transparent 2.5px),
+      radial-gradient(circle at 71% 9%, var(--speck) 1px, transparent 2px),
+      radial-gradient(circle at 44% 47%, var(--speck) 1px, transparent 2px),
+      radial-gradient(circle at 88% 63%, var(--speck) 2px, transparent 3px),
       radial-gradient(circle at 27% 82%, var(--speck) 1px, transparent 2px);
     background-size: 26rem 26rem;
     animation: specks-drift 80s linear infinite;
@@ -58,7 +64,11 @@
       left: -60vw;
       width: 220vw;
       height: 60vh;
-      background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) var(--ambient-light), transparent) 30%, transparent);
+      background: radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--glow) var(--ambient-light), transparent) 30%,
+        transparent
+      );
     }
 
     &::before {
@@ -86,9 +96,12 @@
 
     .specks {
       background-image:
-        radial-gradient(circle at 12% 18%, var(--speck) 2px, transparent 3px), radial-gradient(circle at 71% 9%, var(--speck) 1.5px, transparent 2.5px),
-        radial-gradient(circle at 44% 47%, var(--speck) 2px, transparent 3px), radial-gradient(circle at 88% 63%, var(--speck) 2px, transparent 3px),
-        radial-gradient(circle at 27% 82%, var(--speck) 1.5px, transparent 2.5px), radial-gradient(circle at 62% 91%, var(--speck) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 12% 18%, var(--speck) 2px, transparent 3px),
+        radial-gradient(circle at 71% 9%, var(--speck) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 44% 47%, var(--speck) 2px, transparent 3px),
+        radial-gradient(circle at 88% 63%, var(--speck) 2px, transparent 3px),
+        radial-gradient(circle at 27% 82%, var(--speck) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 62% 91%, var(--speck) 1.5px, transparent 2.5px),
         radial-gradient(circle at 6% 56%, var(--speck) 1.5px, transparent 2.5px);
       background-size: 26rem 26rem;
 
@@ -96,9 +109,12 @@
         position: absolute;
         inset: 0 -19rem 0 0;
         background-image:
-          radial-gradient(circle at 8% 12%, var(--speck) 1px, transparent 1.5px), radial-gradient(circle at 34% 28%, var(--speck) 1px, transparent 1.5px),
-          radial-gradient(circle at 81% 21%, var(--speck) 1px, transparent 1.5px), radial-gradient(circle at 57% 52%, var(--speck) 1px, transparent 1.5px),
-          radial-gradient(circle at 19% 69%, var(--speck) 1px, transparent 1.5px), radial-gradient(circle at 92% 77%, var(--speck) 1px, transparent 1.5px),
+          radial-gradient(circle at 8% 12%, var(--speck) 1px, transparent 1.5px),
+          radial-gradient(circle at 34% 28%, var(--speck) 1px, transparent 1.5px),
+          radial-gradient(circle at 81% 21%, var(--speck) 1px, transparent 1.5px),
+          radial-gradient(circle at 57% 52%, var(--speck) 1px, transparent 1.5px),
+          radial-gradient(circle at 19% 69%, var(--speck) 1px, transparent 1.5px),
+          radial-gradient(circle at 92% 77%, var(--speck) 1px, transparent 1.5px),
           radial-gradient(circle at 46% 94%, var(--speck) 1px, transparent 1.5px);
         background-size: 19rem 19rem;
         content: "";

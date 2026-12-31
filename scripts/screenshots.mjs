@@ -30,10 +30,15 @@ await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), 
   // background would be scaled to either size, depending on timing.
   await page.evaluate(async () => {
     const height = `${document.documentElement.scrollHeight}px`;
-    for (const e of document.querySelectorAll(".global-background, .global-overlay")) Object.assign(e.style, { height, backgroundAttachment: "scroll" });
+    for (const e of document.querySelectorAll(".global-background, .global-overlay"))
+      Object.assign(e.style, { height, backgroundAttachment: "scroll" });
     for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
   });
-  await page.screenshot({ animations: "disabled", path: path.join(shotDir, `${routeName(route)}__${view}.png`), fullPage: true });
+  await page.screenshot({
+    animations: "disabled",
+    path: path.join(shotDir, `${routeName(route)}__${view}.png`),
+    fullPage: true,
+  });
   await page.close();
 });
 

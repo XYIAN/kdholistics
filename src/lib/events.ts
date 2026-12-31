@@ -1,8 +1,21 @@
 import type { Event } from "@/content/events";
 
 const inWords = new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" });
-const inCalifornia = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "America/Los_Angeles" });
-const endings = new Map([[1, "st"], [2, "nd"], [3, "rd"], [21, "st"], [22, "nd"], [23, "rd"], [31, "st"]]);
+const inCalifornia = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: "America/Los_Angeles",
+});
+const endings = new Map([
+  [1, "st"],
+  [2, "nd"],
+  [3, "rd"],
+  [21, "st"],
+  [22, "nd"],
+  [23, "rd"],
+  [31, "st"],
+]);
 
 const parts = (date: string) => {
   const day = new Date(date);

@@ -22,7 +22,9 @@ export default function AboutPage() {
               <h2>{heading}</h2>
               {text.map((paragraph, i) => (
                 <Fragment key={paragraph}>
-                  {i === 1 && photo && <Image className="portrait" src={photo.src} alt={photo.alt} width={800} height={1000} />}
+                  {i === 1 && photo && (
+                    <Image className="portrait" src={photo.src} alt={photo.alt} width={800} height={1000} />
+                  )}
                   <p>{withEmphasis(paragraph)}</p>
                 </Fragment>
               ))}

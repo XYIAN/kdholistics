@@ -31,7 +31,8 @@ export function followMotion(): () => void {
     } catch {
       // Storage is blocked: the system decides.
     }
-    document.documentElement.dataset.motion = choice === "still" || choice === "full" ? choice : query.matches ? "still" : "full";
+    document.documentElement.dataset.motion =
+      choice === "still" || choice === "full" ? choice : query.matches ? "still" : "full";
   };
   // The key is null when all storage was cleared.
   const otherTab = ({ key }: StorageEvent) => {

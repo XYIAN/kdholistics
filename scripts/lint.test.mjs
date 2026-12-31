@@ -23,9 +23,15 @@ test("lint that got weaker is found, however it is written", async () => {
     "one rule taken out": change(own, (part) => ({ ...part, rules: without(part.rules, /no-console/) })),
     "rules for one folder only": change(own, (part) => ({ ...part, files: ["src/app/**/*.{ts,tsx}"] })),
     "a rule switched off through a variable": [...config, { files: ["src/lib/**"], rules: { "no-console": OFF } }],
-    "a rule switched off in one file": [...config, { files: ["src/components/Card.tsx"], rules: { "import/no-cycle": 0 } }],
+    "a rule switched off in one file": [
+      ...config,
+      { files: ["src/components/Card.tsx"], rules: { "import/no-cycle": 0 } },
+    ],
     "a rule that only warns": [...config, { rules: { "react-hooks/rules-of-hooks": "warn" } }],
-    "a rule that lets more pass": [...config, { files: ["src/lib/**"], rules: { "no-restricted-imports": ["error", { patterns: ["nothing"] }] } }],
+    "a rule that lets more pass": [
+      ...config,
+      { files: ["src/lib/**"], rules: { "no-restricted-imports": ["error", { patterns: ["nothing"] }] } },
+    ],
     "what Next.js brings taken out": config.filter(({ name }) => name !== "next/core-web-vitals"),
     "files that are not looked at": [...config, { ignores: ["src/features/**"] }],
     "comments that count again": [...config, { files: ["src/lib/**"], linterOptions: { noInlineConfig: false } }],
