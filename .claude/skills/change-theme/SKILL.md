@@ -10,7 +10,7 @@ description: Change this site's colors, type sizes, spacing or shapes, or add a 
 1. **Which theme?** If the request names none, change `linen-light` and `linen-dark` together. Say so.
 2. **Change few values.** Two or three are usually enough. Leave the rest until a test asks for it.
 3. **A color she names** goes into `accent`. If the words on it cannot be read, change `on-accent` before you bend her color. As a link it may need another shade in `link`.
-4. **Check:** `npm run lint && npm test && npm run build`, then `node scripts/check-site.mjs`.
+4. **Check:** `npm run format && npm run lint && npm test && npm run build`, then `node scripts/check-site.mjs`.
 5. **Look,** if you can open a browser: Home, a service page, Events and Contact, on a phone width too, in each theme you changed.
 6. **Tell her** in plain words what changed and what you did not look at. In the pull request, list the old and new values.
 

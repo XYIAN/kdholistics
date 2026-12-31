@@ -33,6 +33,8 @@ jobs:
       - run: npm run build
       - name: Check links, images and page list
         run: node scripts/check-site.mjs
+      - name: Check that npm run format was run # last: what matters to a visitor is said first
+        run: npm run format:check || { npm run format; git diff; exit 1; } # shows the lines as they have to be
       - uses: actions/upload-artifact@v7
         with:
           name: site

@@ -77,6 +77,7 @@ test("what the site has today breaks no rule, but for the two lines that need a 
 });
 
 test("pictures need a name that works everywhere, and to be where the site looks for them", () => {
+  // prettier-ignore
   for (const name of ["public/images/IMG_1234.JPG", "public/images/evil.svg", "public/images/deep/new.webp", "public/photo.png", "public/images/kas.heic"]) assert.deepEqual(codes({ filename: name, status: "added", changes: 0 }), ["KD-P02"], name);
   assert.deepEqual(codes({ filename: "public/images/new.webp", status: "added", changes: 0 }), []);
   assert.deepEqual(codes({ filename: "public/images/IMG_1234.JPG", status: "removed", changes: 0 }), [], "taking a bad one away is fine");

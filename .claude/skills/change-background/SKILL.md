@@ -10,5 +10,5 @@ description: Choose what lies behind the pages of this site, for all of them or 
 1. **One page or all?** If she does not say, take the page she is talking about, and tell her that it can be everywhere.
 2. **"Too much" has two answers:** `still` when it is the movement, a lower `--ambient-light` when it is the color. Ask which, if you cannot tell.
 3. **Never add a second layer to a page,** a picture behind the words, or a video.
-4. **Check:** `npm run lint && npm run typecheck && npm test && npm run build && node scripts/check-site.mjs`.
+4. **Check:** `npm run format && npm run lint && npm run typecheck && npm test && npm run build && node scripts/check-site.mjs`.
 5. **Tell her** that the pictures in the pull request stand still, and what she would see move.

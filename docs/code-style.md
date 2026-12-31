@@ -48,6 +48,12 @@ A shared part gets its words from the page that uses it: `<Section heading={...}
 - What nothing uses any more goes. Git remembers it.
 - A comment says why, not what.
 
+### Nobody lays out code by hand
+
+`npm run format` runs [Prettier](https://prettier.io/) over the whole repository: lines of up to 120 characters, everything else as Prettier comes. The check in a pull request fails when it was not run. What is left out is in [`.prettierignore`](../.prettierignore), with the reason; the guides are, so write those as they are.
+
+`// prettier-ignore` is only for the lists of rules, where each rule has to stay on one line: `protected-files` compares the lines, and would take a rule that was wrapped for one that was changed.
+
 ## When something goes wrong
 
 **While building,** a check says which file, which entry, and what to do: `src/content/events.ts: "New Year Circle" has the date "2027-13-01". Write it as year-month-day, like "2027-01-03".` A message that only says what is wrong is not finished.
@@ -66,6 +72,7 @@ For example `log("page broke", { path: "/about/" })`. The events and their detai
 
 | Rule | Checked by |
 |---|---|
+| The same layout in every file | `npm run format` does it, `npm run format:check` looks |
 | Layers, no two files that need each other, no `console` outside `log.ts` | `npm run lint` |
 | Pictures have a description, and nothing needs a mouse | `npm run lint` finds most of it, the accessibility check in a browser the rest |
 | A list may be empty, and a value may be missing | `npm run typecheck` |

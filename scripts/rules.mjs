@@ -10,9 +10,12 @@ const TOO_LARGE = ["KD-P03", "is too large a change to check"];
 export const PLACE_IN_PICTURE = "KD-P05"; // found by check-site.mjs
 export const INCOMPLETE = { code: "KD-P04", file: "", what: "the list of changed files is incomplete" };
 export const WEAKER_CHECK = "KD-P06"; // found by weaker-checks.mjs
+// prettier-ignore
 export const NEEDS_LICENCE = { code: "KD-P07", file: "package.json", what: "asks for a version of PrimeReact or PrimeIcons that needs a paid licence" };
 
 // Lines that must not be added to what visitors get: outside scripts, tracking, forms that send data, keys.
+// One rule stays one line, however long: the guard compares the lines (weaker-checks.mjs).
+// prettier-ignore
 const RISKY = [
   ["KD-R01", "adds a script to the page", /<script\b|next\/script|dangerouslySetInnerHTML|\beval\(/i],
   ["KD-R02", "adds visitor tracking", /googletagmanager|google-analytics|\bgtag\(|\bfbq\(|hotjar|clarity\.ms|plausible\.io|posthog/i],
