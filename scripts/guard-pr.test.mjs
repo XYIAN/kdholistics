@@ -17,15 +17,37 @@ const repo = { full_name: REPO, default_branch: "development" };
  * `beside` are more open pull requests with the same latest commit.
  * @returns the status that is posted for the commit
  */
-function check({ branch, base = "development", texts = {}, seven = {}, files = [LIMIT], sevenFiles = [LIMIT], beside = [], line = "x" }) {
+function check({
+  branch,
+  base = "development",
+  texts = {},
+  seven = {},
+  files = [LIMIT],
+  sevenFiles = [LIMIT],
+  beside = [],
+  line = "x",
+}) {
   const dir = mkdtempSync(path.join(os.tmpdir(), "guard-"));
-  const pull = (number, ref, into, changed) => ({ number, head: { sha: "head9", ref, repo }, base: { sha: "base9", ref: into, repo }, changed_files: changed.length, html_url: "https://x" });
-  const listed = (names, added) => [names.map((filename) => ({ filename, status: "modified", changes: 2, patch: `@@ -1 +1 @@\n+${added}` }))];
-  const pulls = [pull(9, branch, base, files), ...beside.map((one) => pull(one.number, one.branch, one.base ?? "development", one.files))];
+  const pull = (number, ref, into, changed) => ({
+    number,
+    head: { sha: "head9", ref, repo },
+    base: { sha: "base9", ref: into, repo },
+    changed_files: changed.length,
+    html_url: "https://x",
+  });
+  const listed = (names, added) => [
+    names.map((filename) => ({ filename, status: "modified", changes: 2, patch: `@@ -1 +1 @@\n+${added}` })),
+  ];
+  const pulls = [
+    pull(9, branch, base, files),
+    ...beside.map((one) => pull(one.number, one.branch, one.base ?? "development", one.files)),
+  ];
   const answers = {
     [`repos/${REPO}/pulls?`]: [pulls],
     [`repos/${REPO}/pulls/9/files`]: listed(files, line),
-    ...Object.fromEntries(beside.map((one) => [`repos/${REPO}/pulls/${one.number}/files`, listed(one.files, one.line ?? "x")])),
+    ...Object.fromEntries(
+      beside.map((one) => [`repos/${REPO}/pulls/${one.number}/files`, listed(one.files, one.line ?? "x")]),
+    ),
     [`repos/${REPO}/pulls/7/files`]: listed(sevenFiles, "x"),
     ...Object.fromEntries(pulls.map((one) => [`repos/${REPO}/pulls/${one.number}`, one])),
     [`repos/${REPO}/pulls/7`]: { number: 7, merged: true, merge_commit_sha: "merge7", base: { ref: base }, ...seven },
@@ -47,8 +69,14 @@ if (commit ? commit in texts : found) process.stdout.write(commit ? texts[commit
 else { process.stderr.write("gh: Not Found (HTTP 404)"); process.exit(1); }`,
     { mode: 0o755 },
   );
-  const { stdout, stderr } = spawnSync(process.execPath, [new URL("./guard-pr.mjs", import.meta.url).pathname, REPO, "head9"], { encoding: "utf8", env: { ...process.env, PATH: `${dir}:${process.env.PATH}` } });
-  const posted = existsSync(path.join(dir, "posted")) ? readFileSync(path.join(dir, "posted"), "utf8").trim().split("\n") : [];
+  const { stdout, stderr } = spawnSync(
+    process.execPath,
+    [new URL("./guard-pr.mjs", import.meta.url).pathname, REPO, "head9"],
+    { encoding: "utf8", env: { ...process.env, PATH: `${dir}:${process.env.PATH}` } },
+  );
+  const posted = existsSync(path.join(dir, "posted"))
+    ? readFileSync(path.join(dir, "posted"), "utf8").trim().split("\n")
+    : [];
   rmSync(dir, { recursive: true, force: true });
   assert.equal(posted.length, 1, `one status for the commit, not ${posted.length}\n${stdout}${stderr}`);
   return posted[0].replace("state=", "");
@@ -63,33 +91,65 @@ test("a higher limit is stopped, and a lower one is not", () => {
 });
 
 test("the name of a branch alone does not switch the comparison off", () => {
-  for (const branch of ["revert-anything", "revert-7-content/x", "revert-8-content/x"]) assert.equal(check({ branch, texts: { ...higher, before7: text(700) } }), "failure", branch);
+  for (const branch of ["revert-anything", "revert-7-content/x", "revert-8-content/x"])
+    assert.equal(check({ branch, texts: { ...higher, before7: text(700) } }), "failure", branch);
 });
 
 test("a real undo passes: the checks are as they were just before the pull request that is undone", () => {
   assert.equal(check({ branch: "revert-7-content/x", texts: { ...higher, before7: text(900) } }), "success");
-  assert.equal(check({ branch: "revert-7-development", base: "production", texts: { ...higher, before7: text(900) } }), "success");
+  assert.equal(
+    check({ branch: "revert-7-development", base: "production", texts: { ...higher, before7: text(900) } }),
+    "success",
+  );
 });
 
 test("an undo brings back only what the undone pull request changed", () => {
   // Before pull request 7 this check did not exist. 7 came from somewhere else in the repository.
   const removed = { start9: text(500), base9: text(500), merge7: text(500) };
   assert.equal(check({ branch: "revert-7-x", texts: removed, sevenFiles: ["src/content/home.ts"] }), "failure");
-  assert.equal(check({ branch: "revert-7-x", texts: removed }), "success", "7 brought the check itself, so it may go with 7");
-  assert.equal(check({ branch: "revert-7-x", texts: { ...higher, before7: text(900) }, sevenFiles: ["src/content/home.ts"] }), "failure");
+  assert.equal(
+    check({ branch: "revert-7-x", texts: removed }),
+    "success",
+    "7 brought the check itself, so it may go with 7",
+  );
+  assert.equal(
+    check({ branch: "revert-7-x", texts: { ...higher, before7: text(900) }, sevenFiles: ["src/content/home.ts"] }),
+    "failure",
+  );
 });
 
 test("an undo does not take away what has made a check stricter since", () => {
-  assert.equal(check({ branch: "revert-7-x", texts: { ...higher, start9: text(400), base9: text(400), before7: text(900) } }), "failure");
-  assert.equal(check({ branch: "revert-7-x", texts: { ...higher, base9: text(400), before7: text(900) } }), "failure", "also when the branch started before that");
+  assert.equal(
+    check({ branch: "revert-7-x", texts: { ...higher, start9: text(400), base9: text(400), before7: text(900) } }),
+    "failure",
+  );
+  assert.equal(
+    check({ branch: "revert-7-x", texts: { ...higher, base9: text(400), before7: text(900) } }),
+    "failure",
+    "also when the branch started before that",
+  );
 });
 
 test("one commit in several pull requests is judged in each, and the worst counts", () => {
   const fine = { files: ["src/content/home.ts"] };
   const bad = { number: 10, files: ["src/app/page.tsx"], line: "<iframe>" };
-  assert.equal(check({ branch: "content/x", ...fine, beside: [{ ...bad, files: ["src/content/home.ts"], line: "x", branch: "content/x", base: "production" }] }), "success");
-  assert.equal(check({ branch: "content/x", ...fine, beside: [{ ...bad, branch: "content/x", base: "production" }] }), "failure");
-  assert.equal(check({ branch: "content/x", ...fine, beside: [{ ...bad, branch: "another-name" }] }), "failure", "also under another branch name");
+  assert.equal(
+    check({
+      branch: "content/x",
+      ...fine,
+      beside: [{ ...bad, files: ["src/content/home.ts"], line: "x", branch: "content/x", base: "production" }],
+    }),
+    "success",
+  );
+  assert.equal(
+    check({ branch: "content/x", ...fine, beside: [{ ...bad, branch: "content/x", base: "production" }] }),
+    "failure",
+  );
+  assert.equal(
+    check({ branch: "content/x", ...fine, beside: [{ ...bad, branch: "another-name" }] }),
+    "failure",
+    "also under another branch name",
+  );
 });
 
 test("only a pull request that went into the same branch can be undone", () => {

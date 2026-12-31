@@ -9,11 +9,13 @@ test("her shop, a Stripe link and a Square link are places to pay", () => {
     "https://buy.stripe.com/cN25nr0iZ7bUa7meUY",
     "https://square.link/u/jUjglZiR",
     "https://square.link/u/jUjglZiR?src=sheet",
-  ]) assert.equal(wrongWithPayLink(address), "", address);
+  ])
+    assert.equal(wrongWithPayLink(address), "", address);
 });
 
 test("a link for trying out takes no money, and does not go on the website", () => {
-  for (const address of ["https://buy.stripe.com/test_cN25nr0iZ7bUa7meUY", "https://sandbox.square.link/u/jUjglZiR"]) assert.match(wrongWithPayLink(address), /only for trying out/, address);
+  for (const address of ["https://buy.stripe.com/test_cN25nr0iZ7bUa7meUY", "https://sandbox.square.link/u/jUjglZiR"])
+    assert.match(wrongWithPayLink(address), /only for trying out/, address);
 });
 
 test("any other address is stopped, also one that only looks right", () => {
@@ -29,7 +31,8 @@ test("any other address is stopped, also one that only looks right", () => {
     "https://someone-else.squarespace.com/services-store/p/basic-service-fhhya",
     "https://holistic-kas.squarespace.com/",
     "https://holistic-kas.squarespace.com/config/commerce",
-  ]) assert.match(wrongWithPayLink(address), /is no address where people can pay/, address || "nothing");
+  ])
+    assert.match(wrongWithPayLink(address), /is no address where people can pay/, address || "nothing");
 });
 
 test("two addresses that differ only in what follows the question mark are the same place", () => {

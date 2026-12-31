@@ -7,7 +7,8 @@ export const homeCopy = {
   /** The name of the page in search results and on the browser's tab. */
   pageName: "Holistic Health & Wellness",
   /** Under the name in search results. */
-  pageText: "A space for intentional healing and self-discovery, led by Kasaundra. Personalized numerology readings designed to support self-discovery, reflection, and alignment.",
+  pageText:
+    "A space for intentional healing and self-discovery, led by Kasaundra. Personalized numerology readings designed to support self-discovery, reflection, and alignment.",
   heartHeading: "Heart Behind HolisticKas",
   heartText:
     "Holistic Kas is a space for intentional healing and self-discovery. Led by Kasaundra, a Doctor of Naturopathic Medicine in training, certified Reiki and Craniosacral practitioner, and numerologist, this work blends science, intuition, and ancient wisdom to support authentic self-care and aligned living.",

@@ -16,7 +16,9 @@ const REST = 24000;
 /** Everything a visitor reads, looks at or presses, as it lies on the screen now. */
 function whatIsThere(butterfly: Element): Box[] {
   const shown = (e: Element | null) => e && !butterfly.contains(e) && e.checkVisibility?.({ visibilityProperty: true });
-  const things = [...document.querySelectorAll("img, a, button, .card")].filter(shown).map((e) => e.getBoundingClientRect());
+  const things = [...document.querySelectorAll("img, a, button, .card")]
+    .filter(shown)
+    .map((e) => e.getBoundingClientRect());
   const range = document.createRange();
   const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (texts.nextNode()) {
@@ -24,7 +26,12 @@ function whatIsThere(butterfly: Element): Box[] {
     range.selectNodeContents(texts.currentNode);
     things.push(...range.getClientRects());
   }
-  return things.map(({ left, top, right, bottom }) => ({ left: left - ROOM, top: top - ROOM, right: right + ROOM, bottom: bottom + ROOM }));
+  return things.map(({ left, top, right, bottom }) => ({
+    left: left - ROOM,
+    top: top - ROOM,
+    right: right + ROOM,
+    bottom: bottom + ROOM,
+  }));
 }
 
 /**
@@ -45,8 +52,20 @@ export default function Butterfly({ label, onPress }: { label: string; onPress: 
       timer = window.setTimeout(next, ms);
     };
 
-    const view = () => ({ left: 0, top: document.querySelector(".site-header")!.getBoundingClientRect().bottom, right: document.documentElement.clientWidth, bottom: innerHeight });
-    const isFree = () => at && at.y + SIZE <= document.body.offsetHeight && freeSpots({ left: at.x, right: at.x + SIZE, top: at.y - scrollY, bottom: at.y - scrollY + SIZE }, whatIsThere(it), SIZE).length > 0;
+    const view = () => ({
+      left: 0,
+      top: document.querySelector(".site-header")!.getBoundingClientRect().bottom,
+      right: document.documentElement.clientWidth,
+      bottom: innerHeight,
+    });
+    const isFree = () =>
+      at &&
+      at.y + SIZE <= document.body.offsetHeight &&
+      freeSpots(
+        { left: at.x, right: at.x + SIZE, top: at.y - scrollY, bottom: at.y - scrollY + SIZE },
+        whatIsThere(it),
+        SIZE,
+      ).length > 0;
     const isSeen = () => at && at.y - scrollY >= view().top && at.y - scrollY + SIZE <= innerHeight;
     const isWanted = () => it.matches(":hover, :focus") || document.querySelector("dialog[open]");
 

@@ -5,7 +5,8 @@ export const contactCopy = {
   title: "Connect",
   /** The name of the page in search results and on the browser's tab, and the sentence under it there. */
   pageName: "Contact",
-  summary: "Have a question, curiosity, or interest in working together? Feel free to reach out — I’m always happy to connect.",
+  summary:
+    "Have a question, curiosity, or interest in working together? Feel free to reach out — I’m always happy to connect.",
   text: [
     "Have a question, curiosity, or interest in working together?",
     "Feel free to reach out — I’m always happy to connect.",

@@ -14,4 +14,4 @@ description: Add, change, hide, move, group or remove links on this site's Links
 5. **A link can be on the page only once.** To move a button into a group, take its line out of `pageLinks`. To take one off for a while, write `hidden: true` in its line: it stays in the file for later.
 6. **Open the address yourself** and see that it is hers and that it works. If you cannot, tell her so.
 7. **Tell her** that nothing on the site leads to the Links page yet, if that is still so. She may want its address, `holistickas.com/links`, in her Instagram profile.
-8. **Check:** `npm run lint && npm run typecheck && npm test && npm run build && node scripts/check-site.mjs`.
+8. **Check:** `npm run format && npm run lint && npm run typecheck && npm test && npm run build && node scripts/check-site.mjs`.

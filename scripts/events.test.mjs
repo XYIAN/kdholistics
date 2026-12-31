@@ -5,15 +5,34 @@ import { dayInWords, sortEvents, today } from "../src/lib/events.ts";
 
 test("dates are written out", () => {
   assert.equal(dayInWords("2024-04-23"), "April 23rd, 2024");
-  const days = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 11: "11th", 12: "12th", 13: "13th", 21: "21st", 22: "22nd", 30: "30th", 31: "31st" };
-  for (const [day, written] of Object.entries(days)) assert.equal(dayInWords(`2027-01-${day.padStart(2, "0")}`), `January ${written}, 2027`);
+  const days = {
+    1: "1st",
+    2: "2nd",
+    3: "3rd",
+    4: "4th",
+    11: "11th",
+    12: "12th",
+    13: "13th",
+    21: "21st",
+    22: "22nd",
+    30: "30th",
+    31: "31st",
+  };
+  for (const [day, written] of Object.entries(days))
+    assert.equal(dayInWords(`2027-01-${day.padStart(2, "0")}`), `January ${written}, 2027`);
 });
 
 test("events are split by the day, upcoming soonest first and past latest first", () => {
   const list = ["2027-05-15", "2027-05-08", "2027-06-01", "2027-04-23"].map((date) => ({ date }));
   const { upcoming, past } = sortEvents(list, "2027-05-15");
-  assert.deepEqual(upcoming.map((e) => e.date), ["2027-05-15", "2027-06-01"]);
-  assert.deepEqual(past.map((e) => e.date), ["2027-05-08", "2027-04-23"]);
+  assert.deepEqual(
+    upcoming.map((e) => e.date),
+    ["2027-05-15", "2027-06-01"],
+  );
+  assert.deepEqual(
+    past.map((e) => e.date),
+    ["2027-05-08", "2027-04-23"],
+  );
 });
 
 test("an event of several days is written as one, and is over after its last", () => {

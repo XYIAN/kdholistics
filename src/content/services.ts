@@ -41,8 +41,16 @@ export const energyWork: ServiceContent = {
     "Energy work at HolisticKas focuses on restoring and maintaining your body's natural energy flow. Through various modalities including Reiki, chakra balancing, and energy healing, we help clear blockages and promote harmony in your energetic system.",
   approachesHeading: "Our Approaches",
   approaches: [
-    { title: "Reiki Healing", description: "Traditional Japanese energy healing for balance and wellness", icon: "pi pi-heart" },
-    { title: "Chakra Balancing", description: "Aligning and harmonizing your body's energy centers", icon: "pi pi-circle" },
+    {
+      title: "Reiki Healing",
+      description: "Traditional Japanese energy healing for balance and wellness",
+      icon: "pi pi-heart",
+    },
+    {
+      title: "Chakra Balancing",
+      description: "Aligning and harmonizing your body's energy centers",
+      icon: "pi pi-circle",
+    },
     { title: "Aura Cleansing", description: "Purifying and strengthening your energetic field", icon: "pi pi-star" },
     { title: "Distance Healing", description: "Remote energy work for healing anywhere", icon: "pi pi-globe" },
   ],
@@ -56,15 +64,17 @@ export const energyWork: ServiceContent = {
     "Greater sense of well-being",
   ],
   ctaHeading: "Experience Energy Healing",
-  ctaText:
-    "Ready to restore your energy balance? Book a session to begin your healing journey.",
+  ctaText: "Ready to restore your energy balance? Book a session to begin your healing journey.",
   ctaButton: "Schedule a Session",
 };
 
 export const holisticHealing: ServiceContent = {
   slug: "holistic-healing",
   icon: "pi pi-heart-fill",
-  picture: { src: "/images/twisted-candles.webp", alt: "Three burning candles on a mirrored tray, two of them twisted" },
+  picture: {
+    src: "/images/twisted-candles.webp",
+    alt: "Three burning candles on a mirrored tray, two of them twisted",
+  },
   onServices: "Comprehensive wellness approaches for mind-body balance",
   title: "Holistic Healing",
   tagline: "Experience comprehensive wellness through natural healing practices",
@@ -73,7 +83,11 @@ export const holisticHealing: ServiceContent = {
     "At HolisticKas, we embrace a comprehensive approach to healing that addresses the physical, emotional, mental, and spiritual aspects of well-being. Our holistic healing services are designed to support your body's natural healing abilities while promoting balance and harmony in all areas of your life.",
   approachesHeading: "Our Approaches",
   approaches: [
-    { title: "Natural Remedies", description: "Using nature's healing power for optimal wellness", icon: "pi pi-sparkles" },
+    {
+      title: "Natural Remedies",
+      description: "Using nature's healing power for optimal wellness",
+      icon: "pi pi-sparkles",
+    },
     { title: "Mind-Body Connection", description: "Integrating mental and physical well-being", icon: "pi pi-heart" },
     { title: "Energy Balance", description: "Harmonizing your body's energy systems", icon: "pi pi-sun" },
     { title: "Lifestyle Support", description: "Creating sustainable healthy habits", icon: "pi pi-compass" },
@@ -88,8 +102,7 @@ export const holisticHealing: ServiceContent = {
     "Emotional balance and clarity",
   ],
   ctaHeading: "Begin Your Healing Journey",
-  ctaText:
-    "Ready to experience holistic healing? Schedule a consultation to start your wellness journey.",
+  ctaText: "Ready to experience holistic healing? Schedule a consultation to start your wellness journey.",
   ctaButton: "Schedule a Consultation",
 };
 
@@ -105,10 +118,26 @@ export const wellnessCoaching: ServiceContent = {
     "Wellness coaching at HolisticKas is a collaborative journey that empowers you to achieve your optimal health and well-being. Through personalized guidance and support, we help you develop sustainable lifestyle practices that align with your unique needs and goals.",
   approachesHeading: "Our Approach",
   approaches: [
-    { title: "Holistic Assessment", description: "Comprehensive evaluation of your wellness needs and goals", icon: "pi pi-chart-line" },
-    { title: "Custom Planning", description: "Tailored strategies for your unique wellness journey", icon: "pi pi-pencil" },
-    { title: "Ongoing Support", description: "Regular check-ins and adjustments to your wellness plan", icon: "pi pi-users" },
-    { title: "Progress Tracking", description: "Measuring and celebrating your wellness achievements", icon: "pi pi-chart-bar" },
+    {
+      title: "Holistic Assessment",
+      description: "Comprehensive evaluation of your wellness needs and goals",
+      icon: "pi pi-chart-line",
+    },
+    {
+      title: "Custom Planning",
+      description: "Tailored strategies for your unique wellness journey",
+      icon: "pi pi-pencil",
+    },
+    {
+      title: "Ongoing Support",
+      description: "Regular check-ins and adjustments to your wellness plan",
+      icon: "pi pi-users",
+    },
+    {
+      title: "Progress Tracking",
+      description: "Measuring and celebrating your wellness achievements",
+      icon: "pi pi-chart-bar",
+    },
   ],
   benefits: [
     "Personalized wellness strategy",
@@ -120,8 +149,7 @@ export const wellnessCoaching: ServiceContent = {
     "Greater life satisfaction",
   ],
   ctaHeading: "Start Your Wellness Journey",
-  ctaText:
-    "Ready to transform your life? Schedule a consultation to begin your personalized wellness journey.",
+  ctaText: "Ready to transform your life? Schedule a consultation to begin your personalized wellness journey.",
   ctaButton: "Schedule a Consultation",
 };
 

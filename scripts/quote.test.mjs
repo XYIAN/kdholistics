@@ -24,10 +24,22 @@ test("every quote says who said it and where it was checked, and promises no hea
     assert.ok(text.trim() && text.length <= 200, `${where} is empty or longer than 200 letters`);
     assert.ok(by.trim(), `${where} needs "by": who said it`);
     // Her own words need no source. Other people's do.
-    if (by !== "Kas") assert.ok(/^https:\/\//.test(checked ?? "") && from, `${where} needs "from", the book, and "checked", the address where the words can be read`);
-    assert.doesNotMatch(text, /\b(heal|cure|disease|illness|remedy|medicine)/i, `${where} sounds like a promise about health`);
+    if (by !== "Kas")
+      assert.ok(
+        /^https:\/\//.test(checked ?? "") && from,
+        `${where} needs "from", the book, and "checked", the address where the words can be read`,
+      );
+    assert.doesNotMatch(
+      text,
+      /\b(heal|cure|disease|illness|remedy|medicine)/i,
+      `${where} sounds like a promise about health`,
+    );
   }
-  assert.equal(new Set(quotes.map(({ text }) => text)).size, quotes.length, "src/content/quotes.ts: a quote is in the list twice");
+  assert.equal(
+    new Set(quotes.map(({ text }) => text)).size,
+    quotes.length,
+    "src/content/quotes.ts: a quote is in the list twice",
+  );
 });
 
 test("the butterfly finds only places where nothing is", () => {

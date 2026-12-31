@@ -5,7 +5,8 @@ export const aboutCopy = {
   title: "Heart of HolisticKas",
   /** The name of the page in search results and on the browser's tab, and the sentence under it there. */
   pageName: "About",
-  summary: "My mission is to empower others to embrace their authentic selves through holistic healing, education, and community.",
+  summary:
+    "My mission is to empower others to embrace their authentic selves through holistic healing, education, and community.",
 };
 
 /** The photo beside the words. `alt` says what is in it, for people who cannot see it. */
@@ -24,7 +25,10 @@ interface AboutPart {
 export const aboutParts: AboutPart[] = [
   {
     heading: "Who I Am",
-    photo: { src: "/images/kas-white-coat.webp", alt: "Kas smiling, in a white coat with a stethoscope around her neck" },
+    photo: {
+      src: "/images/kas-white-coat.webp",
+      alt: "Kas smiling, in a white coat with a stethoscope around her neck",
+    },
     text: [
       "I’m Kasaundra, a Doctor of Naturopathic Medicine in training, holistic practitioner, and intuitive guide devoted to empowering authentic self-care.",
       "My work bridges modern medical education with ancient healing wisdom, blending science, energetics, and self-reflection. I’m certified in Craniosacral Therapy (CST) and Reiki, and I’m a trained numerologist, having completed multiple courses in numerology and cyclical timing.",

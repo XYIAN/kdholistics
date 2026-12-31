@@ -7,10 +7,27 @@ import nextTs from "eslint-config-next/typescript";
 const root = new URL("../..", import.meta.url).pathname;
 
 /** Every file the site is made of, and some that may come: a page, a part in a folder of its own, a new folder at the top. */
-const files = [...globSync("src/**/*.{ts,tsx}", { cwd: root }), "src/app/new/page.tsx", "src/components/new/New.tsx", "src/features/new/New.tsx", "src/lib/new.ts", "src/content/new.ts", "src/new/new.ts", "src/lib/new.js", "new/New.tsx"];
+const files = [
+  ...globSync("src/**/*.{ts,tsx}", { cwd: root }),
+  "src/app/new/page.tsx",
+  "src/components/new/New.tsx",
+  "src/features/new/New.tsx",
+  "src/lib/new.ts",
+  "src/content/new.ts",
+  "src/new/new.ts",
+  "src/lib/new.js",
+  "new/New.tsx",
+];
 
 /** What Next.js and jsx-a11y bring along. Another version may bring other rules, and then those count. */
-const brought = [...nextVitals, ...nextTs, { files: ["**/*.{ts,tsx}"], rules: nextVitals.find(({ plugins }) => plugins?.["jsx-a11y"]).plugins["jsx-a11y"].configs.recommended.rules }];
+const brought = [
+  ...nextVitals,
+  ...nextTs,
+  {
+    files: ["**/*.{ts,tsx}"],
+    rules: nextVitals.find(({ plugins }) => plugins?.["jsx-a11y"]).plugins["jsx-a11y"].configs.recommended.rules,
+  },
+];
 
 // What the site adds: in which files, which rule, and what may not be imported there.
 // The guard keeps each of these lines as it is, because of the code in it. More lines are fine.

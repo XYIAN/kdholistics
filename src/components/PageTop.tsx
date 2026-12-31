@@ -37,7 +37,11 @@ export default function PageTop({ title, lead, picture, round, back, children }:
         </div>
         {picture && (
           <div className={picture === "moon" || round ? "moon" : "photo"}>
-            {picture === "moon" ? <div className="drawn-moon" /> : <Image src={picture.src} alt={picture.alt} width={860} height={860} priority />}
+            {picture === "moon" ? (
+              <div className="drawn-moon" />
+            ) : (
+              <Image src={picture.src} alt={picture.alt} width={860} height={860} priority />
+            )}
           </div>
         )}
       </div>

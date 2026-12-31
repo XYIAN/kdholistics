@@ -11,7 +11,7 @@ The recipe is "Add a page like the service pages" in [AGENTS.md](../../../AGENTS
 2. **One block and two lists** make a service page: the block and `servicePages` in `src/content/services.ts`, and a list of cards that leads to it. If you are writing a page file or layout, stop: both exist.
 3. **The address is its `slug`:** small letters, numbers and dashes. Do not change the slug of a page that is live: links to it from outside would break.
 4. **A page of another kind** is put together from the parts in [docs/components.md](../../../docs/components.md), with its words in a new file in `src/content/` and its own `page.tsx`. There the address appears twice, in the name of the folder and in `pageMetadata(...)`; `check-site.mjs` fails when they differ. Look at `src/features/credentials/CredentialsPage.tsx` for a small example.
-5. **Check:** `npm run lint && npm run typecheck && npm test && npm run build && node scripts/check-site.mjs`.
+5. **Check:** `npm run format && npm run lint && npm run typecheck && npm test && npm run build && node scripts/check-site.mjs`.
 6. **Add its address** to `requiredPages` in `scripts/known-issues.json`: the list of pages that must exist.
 7. **To remove a page,** take away its cards and its menu entry. The page itself stays for those who have its address. The recipe "Remove a page" says how to remove it for good.
 

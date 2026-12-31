@@ -9,4 +9,8 @@ export const menuItems = [
   { label: "Contact", path: "/contact" },
 ];
 
-export const footerItems = [...menuItems, { label: "Services", path: "/services" }, { label: channels.instagram.name, path: channels.instagram.link }].filter(({ path }) => path);
+export const footerItems = [
+  ...menuItems,
+  { label: "Services", path: "/services" },
+  { label: channels.instagram.name, path: channels.instagram.link },
+].filter(({ path }) => path);

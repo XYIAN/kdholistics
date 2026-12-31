@@ -7,7 +7,12 @@ const litPart = (lit: number) => {
 };
 
 // Bigger towards the full moon in the middle.
-const PHASES = [0.16, 0.5, 0.82, 1, 0.82, 0.5, 0.16].map((lit, i) => ({ lit, x: [16, 56, 104, 160, 216, 264, 304][i], size: 0.62 + lit * 0.5, shrinking: i > 3 }));
+const PHASES = [0.16, 0.5, 0.82, 1, 0.82, 0.5, 0.16].map((lit, i) => ({
+  lit,
+  x: [16, 56, 104, 160, 216, 264, 304][i],
+  size: 0.62 + lit * 0.5,
+  shrinking: i > 3,
+}));
 
 /** An ornament: the moon from new to full and back, in the colours of the theme. Says nothing, so it is not read out. */
 export default function MoonPhases() {

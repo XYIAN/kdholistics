@@ -15,10 +15,20 @@ export const linksCopy = {
  * An account that is in contact-details.ts is written by its name: { channel: "youtube" }.
  */
 export const pageLinks: OwnLink[] = [
-  { label: "Numerology Readings", link: "https://holistic-kas.squarespace.com/services-store", text: "Designed to support self-discovery, reflection, and alignment", icon: "pi pi-sparkles" },
+  {
+    label: "Numerology Readings",
+    link: "https://holistic-kas.squarespace.com/services-store",
+    text: "Designed to support self-discovery, reflection, and alignment",
+    icon: "pi pi-sparkles",
+  },
   { channel: "instagram", text: "Follow Kas for daily wellness tips and updates" },
   { channel: "youtube", text: "Watch Kas's wellness and meditation videos" },
-  { label: "Contact", link: "/contact", text: "Have a question, curiosity, or interest in working together?", icon: "pi pi-envelope" },
+  {
+    label: "Contact",
+    link: "/contact",
+    text: "Have a question, curiosity, or interest in working together?",
+    icon: "pi pi-envelope",
+  },
 
   // QUESTIONS FOR KAS (issue #152): is each of these yours, and in use? Until she says so they are hidden. Do not guess.
   { label: "Schedule a Session", link: bookingCalendar, icon: "pi pi-calendar", hidden: true },
@@ -41,7 +51,11 @@ export const linkLooks = {
 export type LinkLook = keyof typeof linkLooks;
 
 /** Any link: words and an address. An account that is in contact-details.ts is written by its name instead. */
-export type OwnLink = ({ label: string; link: string; icon?: string } | { channel: ChannelName }) & { text?: string; picture?: { src: string; alt: string }; hidden?: boolean };
+export type OwnLink = ({ label: string; link: string; icon?: string } | { channel: ChannelName }) & {
+  text?: string;
+  picture?: { src: string; alt: string };
+  hidden?: boolean;
+};
 
 export interface LinkGroup {
   heading: string;

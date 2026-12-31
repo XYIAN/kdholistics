@@ -27,7 +27,10 @@ const nameElement = (page, selector) =>
     const e = document.querySelector(selector);
     if (!e || e === document.documentElement) return "page";
     const holder = e.closest("[class]") ?? e;
-    const classes = [...holder.classList].map((c) => c.replace(/^[A-Za-z0-9]{6}_(?=[a-z])/, "")).sort().join(".");
+    const classes = [...holder.classList]
+      .map((c) => c.replace(/^[A-Za-z0-9]{6}_(?=[a-z])/, ""))
+      .sort()
+      .join(".");
     return `${classes || holder.tagName.toLowerCase()}${holder === e ? "" : ` ${e.tagName.toLowerCase()}`}`;
   }, selector);
 
@@ -50,13 +53,28 @@ const findCovered = (page) =>
         range.selectNodeContents(texts.currentNode);
         lines.push(...[...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1));
       }
-      const points = lines.flatMap((r) => Array.from({ length: Math.ceil(r.width / 20) }, (_, i) => [r.x + (i + 0.5) * (r.width / Math.ceil(r.width / 20)), r.y + r.height / 2]));
-      const top = points.map(([x, y]) => document.elementFromPoint(x, y)).find((top) =>
-        top && !e.contains(top) && !top.contains(e)
-        && !(top.closest(".card-link") && e.closest(".card")?.contains(top))); // the link of a card lies over the whole card on purpose
+      const points = lines.flatMap((r) =>
+        Array.from({ length: Math.ceil(r.width / 20) }, (_, i) => [
+          r.x + (i + 0.5) * (r.width / Math.ceil(r.width / 20)),
+          r.y + r.height / 2,
+        ]),
+      );
+      const top = points
+        .map(([x, y]) => document.elementFromPoint(x, y))
+        .find(
+          (top) =>
+            top &&
+            !e.contains(top) &&
+            !top.contains(e) &&
+            !(top.closest(".card-link") && e.closest(".card")?.contains(top)),
+        ); // the link of a card lies over the whole card on purpose
       if (!top) continue;
       e.setAttribute("data-covered", i);
-      covered.push({ selector: `[data-covered="${i}"]`, text: e.textContent.trim().slice(0, 60), by: `<${top.tagName.toLowerCase()} class="${top.getAttribute("class") ?? ""}">` });
+      covered.push({
+        selector: `[data-covered="${i}"]`,
+        text: e.textContent.trim().slice(0, 60),
+        by: `<${top.tagName.toLowerCase()} class="${top.getAttribute("class") ?? ""}">`,
+      });
     }
     window.scrollTo(0, 0);
     return covered;
@@ -75,7 +93,8 @@ await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), 
     for (const v of violations)
       for (const n of v.nodes) {
         const problem = `${v.id}: ${await nameElement(page, String(n.target[0]))}`;
-        if (!found.has(problem)) found.set(problem, `${where}: ${v.help}. ${n.any[0]?.message ?? ""}\n          ${n.html.slice(0, 160)}`);
+        if (!found.has(problem))
+          found.set(problem, `${where}: ${v.help}. ${n.any[0]?.message ?? ""}\n          ${n.html.slice(0, 160)}`);
       }
   };
   await tryAxe(`${route} (${view})`);
@@ -87,12 +106,19 @@ await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), 
     }
   for (const { selector, text, by } of await findCovered(page)) {
     const problem = `covered: ${await nameElement(page, selector)}`;
-    if (!found.has(problem)) found.set(problem, `${route} (${view}): visitors cannot see or press "${text}", because ${by} lies on top of it.`);
+    if (!found.has(problem))
+      found.set(
+        problem,
+        `${route} (${view}): visitors cannot see or press "${text}", because ${by} lies on top of it.`,
+      );
   }
   await context.close();
 });
 const keyboard = await checkKeyboard(browser, site.url, findRoutes("out"));
-const movement = [...(await checkMovement(browser, site.url)), ...(await checkButterfly(browser, site.url, findRoutes("out")))];
+const movement = [
+  ...(await checkMovement(browser, site.url)),
+  ...(await checkButterfly(browser, site.url, findRoutes("out"))),
+];
 await browser.close();
 site.close();
 
@@ -105,10 +131,13 @@ if (process.argv.includes("--update")) {
   fs.writeFileSync(knownFile, JSON.stringify([...found.keys()].sort(), null, 2) + "\n");
   console.log(`Wrote ${found.size} known problems to ${knownFile}`);
 } else {
-  for (const p of [...known].filter((k) => !found.has(k)).sort()) console.log(`fixed?  ${p} is in scripts/known-a11y.json but was not seen; remove it if it is fixed`);
+  for (const p of [...known].filter((k) => !found.has(k)).sort())
+    console.log(`fixed?  ${p} is in scripts/known-a11y.json but was not seen; remove it if it is fixed`);
   for (const p of fresh) console.log(`ERROR   ${p}\n          ${found.get(p)}`);
   if (fresh.length) {
-    console.error(`\n${fresh.length} new problem(s) that make the site harder to read or use for some visitors. For colours, see docs/theme.md.`);
+    console.error(
+      `\n${fresh.length} new problem(s) that make the site harder to read or use for some visitors. For colours, see docs/theme.md.`,
+    );
     process.exitCode = 1;
   } else console.log(`Checked ${jobs.length} page views. Nothing worse than before.`);
 }

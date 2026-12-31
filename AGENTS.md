@@ -49,6 +49,7 @@ Ideas and work live in issues, so that anyone can pick them up later. The whole 
 
 ```bash
 npm ci               # first time only
+npm run format       # puts every file in the same layout; commit what it changes
 npm run lint         # no errors
 npm run typecheck
 npm test             # says in plain words what is wrong with the content
@@ -56,7 +57,7 @@ npm run build
 node scripts/check-site.mjs   # dead links, missing or oversized pictures, missing or heavy pages
 ```
 
-The site is built with Node 26 (`nvm install 26`; 24 also works). If you cannot run commands, open the pull request anyway and say so in it: GitHub runs the same checks, plus an accessibility check and pictures of every page. You do not need to run those two yourself, but after a change to styles look at the pictures in the pull request, or tell her what to look for in them.
+The site is built with Node 26 (`nvm install 26`; 24 also works). If you cannot run commands, open the pull request anyway and say so in it: GitHub runs the same checks, plus an accessibility check and pictures of every page. You do not need to run those two yourself, but after a change to styles look at the pictures in the pull request, or tell her what to look for in them. When the check says that `npm run format` was not run, its log shows the lines as they have to be.
 
 If a check fails, fix your change. Never edit a check, or the lists of known problems in `scripts/`, to make it pass: `protected-files` sees that ([KD-P06](docs/rules.md#kd-p06)).
 

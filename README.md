@@ -23,7 +23,7 @@ Live: <https://holistickas.com>
 | Animation | CSS, tied to scrolling by the browser |
 | Booking | Calendly embed on `/contact` |
 | Hosting | Netlify, deployed from `production` |
-| Tooling | TypeScript 6, ESLint 10 (flat config), GitHub Actions, Dependabot |
+| Tooling | TypeScript 6, ESLint 10 (flat config), Prettier 3, GitHub Actions, Dependabot |
 
 There is no server, database or API. Every route is prerendered to HTML at build time.
 
@@ -45,6 +45,7 @@ Then open <http://localhost:3000>.
 |---|---|
 | `npm run dev` | Development server |
 | `npm run build` | Static export to `out/` |
+| `npm run format` | Prettier, over every file; `npm run format:check` only looks |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generates Next types, then `tsc --noEmit` |
 | `npm test` | Slips in `src/content`, the contrast of every theme, and tests of the checks |
@@ -73,7 +74,7 @@ public           images
 
 Changes go into `development`, the default branch, through pull requests. A release is a pull request from `development` to `production`; Netlify builds only `production`, with `npm run build` ([`docs/publishing.md`](docs/publishing.md)). `netlify.toml` pins the Node version; the build command and publish directory are set in the Netlify UI. Pull requests are not deployed; CI takes before and after pictures of them instead.
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and picture checks and an accessibility check on every pull request.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the build, link and picture checks, a check of the layout and an accessibility check on every pull request.
 
 ## Changing the site
 
