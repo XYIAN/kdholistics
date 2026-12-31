@@ -6,6 +6,10 @@ The kinds are Added, Changed, Fixed and Removed. This list began on December 31,
 
 ## Unreleased
 
+### Fixed
+
+- For Kas: the note under the pictures of a release says that merging it puts everything on the website. It said that nothing goes live yet.
+
 ## 2026-12-31
 
 ### Added
