@@ -45,7 +45,7 @@ Do not use PrimeReact's Card, Button, Menubar or Divider for these: two kinds of
 **Example:**
 
 ```tsx
-<PageTop title="Our Services" lead="What I offer" picture={{ src: "/images/hands-with-rings.webp", alt: "Two open hands with rings, almost touching" }} />
+<PageTop title="My Services" lead="What I offer" picture={{ src: "/images/hands-with-rings.webp", alt: "Two open hands with rings, almost touching" }} />
 ```
 
 **Kas can change:** the words and the photo, or have no photo.

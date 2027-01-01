@@ -19,7 +19,7 @@ export const events: Event[] = [
     date: "2024-04-23",
     time: "7:00 PM - 9:30 PM PST",
     description:
-      "Join us for a sacred gathering under the full moon. Experience deep connection, healing, and transformation through guided meditation, journaling, and sharing.",
+      "Join me for a sacred gathering under the full moon. Experience deep connection, healing, and transformation through guided meditation, journaling, and sharing.",
   },
   {
     title: "Sound Healing Journey",
@@ -47,7 +47,7 @@ export const events: Event[] = [
 export const eventsCopy = {
   title: "Upcoming Events",
   button: "Reserve Your Space",
-  tagline: "Join our transformative gatherings and ceremonies",
+  tagline: "Join my transformative gatherings and ceremonies",
   /** Shown while no event is planned. */
   noneTitle: "Nothing is planned just now",
   noneText: "New gatherings will appear here as soon as they have a date.",

@@ -5,7 +5,7 @@ export const moonCircleEvent = {
   back: "Back to Events",
   title: "Moon Circle Ceremonies",
   intro:
-    "Join us for a sacred gathering where we honor the lunar cycles, connect with our inner wisdom, and share in the collective energy of community healing and transformation.",
+    "Join me for a sacred gathering where we honor the lunar cycles, connect with our inner wisdom, and share in the collective energy of community healing and transformation.",
   button: "Reserve Your Space",
 
   details: [

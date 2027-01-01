@@ -10,6 +10,10 @@ The kinds are Added, Changed, Fixed and Removed. This list began on December 31,
 
 - For Kas's assistant: `npm run format` puts every file in the same layout, and a check in each pull request looks that it was run ([how](docs/code-style.md#nobody-lays-out-code-by-hand)). No page changes.
 
+### Changed
+
+- The service pages, Services, Events, Links and Get in Touch speak as Kas, "I" and "my" instead of "we", "our" and "Kas". "We" stays where it means everyone in a circle.
+
 ### Fixed
 
 - For Kas: the note under the pictures of a release says that merging it puts everything on the website. It said that nothing goes live yet.

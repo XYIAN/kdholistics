@@ -5,7 +5,7 @@ import { siteName } from "@/content/every-page";
 
 export const linksCopy = {
   title: siteName,
-  tagline: "Connect with Kas across all platforms",
+  tagline: "Connect with me across all platforms",
 };
 
 /**
@@ -21,8 +21,8 @@ export const pageLinks: OwnLink[] = [
     text: "Designed to support self-discovery, reflection, and alignment",
     icon: "pi pi-sparkles",
   },
-  { channel: "instagram", text: "Follow Kas for daily wellness tips and updates" },
-  { channel: "youtube", text: "Watch Kas's wellness and meditation videos" },
+  { channel: "instagram", text: "Follow me for daily wellness tips and updates" },
+  { channel: "youtube", text: "Watch my wellness and meditation videos" },
   {
     label: "Contact",
     link: "/contact",
@@ -32,10 +32,10 @@ export const pageLinks: OwnLink[] = [
 
   // QUESTIONS FOR KAS (issue #152): is each of these yours, and in use? Until she says so they are hidden. Do not guess.
   { label: "Schedule a Session", link: bookingCalendar, icon: "pi pi-calendar", hidden: true },
-  { channel: "etsyOnSocial", text: "Browse Kas's collection of holistic wellness products", hidden: true },
-  { channel: "linkedin", text: "Connect with Kas professionally and follow her career journey", hidden: true },
-  { channel: "facebook", text: "Join Kas's wellness community", hidden: true },
-  { channel: "spotify", text: "Listen to Kas's wellness playlists and podcasts", hidden: true },
+  { channel: "etsyOnSocial", text: "Browse my collection of holistic wellness products", hidden: true },
+  { channel: "linkedin", text: "Connect with me professionally and follow my career journey", hidden: true },
+  { channel: "facebook", text: "Join my wellness community", hidden: true },
+  { channel: "spotify", text: "Listen to my wellness playlists and podcasts", hidden: true },
 ];
 
 /** The looks a group can have, and what each shows beside the words of a link. Pictures of them: docs/components.md, "LinkGroups". */

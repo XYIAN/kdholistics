@@ -163,7 +163,7 @@ The order in the file is the order on the page. `text` under a heading and `band
 **Change the menu.** `src/content/menu.ts`. `menuItems` is the menu, `footerItems` the end of every page, which also leads to what is not in the menu. The menu is short on purpose, like on her own site; up to five short entries fit. Phones show a button with two lines instead, which turn into an X.
 
 **Add a page like the service pages.** You need: a name; one line under the title; a paragraph; the things she offers, with a sentence each; the benefits; the words on the button; and a sentence for its card on the Services page. A heading and sentence above the button are optional.
-1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. `slug` becomes its address, `/services/<slug>`: small letters, numbers and dashes. Leave out `ctaHeading` and `ctaText` if she gave none, and `onServices` if she gave no sentence for that card: it then shows the line under the title. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "Our Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file. `picture` is the photo beside the title: take hers, or leave it out.
+1. Add its words to `src/content/services.ts`: copy the whole `energyWork` block under a new name. `slug` becomes its address, `/services/<slug>`: small letters, numbers and dashes. Leave out `ctaHeading` and `ctaText` if she gave none, and `onServices` if she gave no sentence for that card: it then shows the line under the title. Head the paragraph "About <page name>". The things she offers need a heading (`approachesHeading`): use "My Approaches", like the other pages, unless she gives one, and tell her. Pick `icon` names already used in the file. `picture` is the photo beside the title: take hers, or leave it out.
 2. Add the new name to `servicePages` at the end of that file. That makes the page. There is no page file to write.
 3. Link to it, or nobody will find it: add the name to `services` in `src/content/services-overview.ts`, or add an entry to `footerItems` or `menuItems` in `src/content/menu.ts`. Put it last unless she says otherwise. Ask her which if she did not say. `npm test` fails when nothing leads to it.
 4. Add its address to `requiredPages` in `scripts/known-issues.json`, so that it cannot disappear unnoticed.
@@ -181,6 +181,7 @@ The order in the file is the order on the page. `text` under a heading and `band
 
 ## Traps
 
+- The site speaks as Kas: "I" and "my". "We" and "our" are for everyone in a circle together, not for the business. Use her words as she gives them, and mention it if they mix the two.
 - `/services/moon-circles` (no page leads to it at the moment) and `/services/mooncircles` (linked from Services) are two different pages. Ask which one she means.
 - `public/images/2.png` and `3.png` are Holistic Kas logos no page uses, and `hk-icon.webp`, `hk-bg-lg.webp`, `hk-bg-lg2.webp` and `lotus-round.webp` are the originals of pictures in use or used before; keep them all.
 - `npm test` reads everything in `src/content/` and says in plain words what is wrong: an empty text, a link that is none, a made-up number, a date that does not exist, a service without a card.

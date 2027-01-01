@@ -33,8 +33,8 @@ export const moonCircles: ServiceContent = {
     "Sacred space experience",
     "Personal transformation",
   ],
-  ctaHeading: "Join Our Next Circle",
-  ctaText: "Ready to experience the magic of Moon Circles? Reserve your space for our next gathering.",
+  ctaHeading: "Join My Next Circle",
+  ctaText: "Ready to experience the magic of Moon Circles? Reserve your space for my next gathering.",
   ctaButton: "Reserve Your Space",
 };
 
@@ -42,8 +42,8 @@ export const moonCircles: ServiceContent = {
 export const olderMoonCircles = {
   slug: "mooncircles",
   icon: "pi pi-moon",
-  onServices: "Join our sacred moon circles for spiritual growth and connection",
-  back: "Back to Our Services",
+  onServices: "Join my sacred moon circles for spiritual growth and connection",
+  back: "Back to My Services",
   title: "Moon Circles",
   tagline: "Connect with the lunar energy",
   aboutHeading: "About Moon Circles",
@@ -65,8 +65,8 @@ export const olderMoonCircles = {
     "Connection with like-minded individuals",
     "Regular practice for personal transformation",
   ],
-  ctaHeading: "Join Our Next Circle",
+  ctaHeading: "Join My Next Circle",
   ctaText:
-    "Experience the transformative power of Moon Circles. Our gatherings are held monthly, aligned with the lunar cycles.",
+    "Experience the transformative power of Moon Circles. My gatherings are held monthly, aligned with the lunar cycles.",
   ctaButton: "Reserve Your Space",
 };
