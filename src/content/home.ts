@@ -1,24 +1,26 @@
 // Text for the home page. Layout lives in src/features/home/HomePage.tsx.
-// The words of the services are in services.ts and moon-circles.ts.
-import { siteLine, siteName } from "@/content/every-page";
-import { moonCircles } from "@/content/moon-circles";
-import { energyWork, holisticHealing, wellnessCoaching } from "@/content/services";
+// The readings and their prices are in readings.ts.
 
 export const homeCopy = {
-  title: siteName,
-  line1: "Holistic Health & Wellness",
-  line2: siteLine,
-  heroButton: "Schedule a Session",
-  servicesHeading: "My Services",
-  learnMore: "Learn More",
-  aboutHeading: "About Me",
-  aboutText:
-    "I am dedicated to providing holistic wellness solutions that nurture your complete well-being. My approach combines traditional wisdom with modern practices.",
-  aboutButton: "Read More",
-  connectHeading: "Connect with Me",
-  connectText: "Begin your wellness journey today",
-  connectButton: "Contact Me",
+  /** On the photo. */
+  title: "Reconnect With the Wisdom Within You.",
+  /** The name of the page in search results and on the browser's tab. */
+  pageName: "Holistic Health & Wellness",
+  /** Under the name in search results. */
+  pageText:
+    "A space for intentional healing and self-discovery, led by Kasaundra. Personalized numerology readings designed to support self-discovery, reflection, and alignment.",
+  heartHeading: "Heart Behind HolisticKas",
+  heartText:
+    "Holistic Kas is a space for intentional healing and self-discovery. Led by Kasaundra, a Doctor of Naturopathic Medicine in training, certified Reiki and Craniosacral practitioner, and numerologist, this work blends science, intuition, and ancient wisdom to support authentic self-care and aligned living.",
+  heartButton: "Learn more",
+  socialHeading: "Follow on social",
+  /** Leads to her Instagram. */
+  socialButton: "Social",
+  connectHeading: "Connect",
+  connectText: [
+    "Have a question, curiosity, or interest in working together?",
+    "Feel free to reach out — I’m always happy to connect.",
+    "Whether you’re looking for guidance, learning more about numerology, or exploring holistic offerings, this space is open.",
+  ],
+  connectButton: "Contact",
 };
-
-/** The cards on the home page, in this order. Four fill a row. */
-export const homeServices = [holisticHealing, energyWork, moonCircles, wellnessCoaching];

@@ -9,7 +9,7 @@
   padding: 0.5rem var(--space-3);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
-  font: 600 var(--text-body) / 1.25 var(--font);
+  font: 400 var(--text-body) / 1.25 var(--font);
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -46,7 +46,7 @@
 
 footer .button-quiet {
   font-size: var(--text-small);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .button-icon {

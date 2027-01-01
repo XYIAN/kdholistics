@@ -1,8 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { menuItems } from "@/content/menu";
+import SiteLink from "@/components/SiteLink";
+
+interface MenuLinksProps {
+  items: { label: string; path: string }[];
+  onFollow?: () => void;
+}
 
 const trimSlash = (path: string) => path.replace(/\/$/, "");
 
@@ -12,15 +16,15 @@ const currentFor = (path: string, pathname: string) => {
   return pathname.startsWith(`${path}/`) ? ("true" as const) : undefined;
 };
 
-export default function MenuLinks({ onFollow }: { onFollow?: () => void }) {
+export default function MenuLinks({ items, onFollow }: MenuLinksProps) {
   const pathname = usePathname();
   return (
     <ul className="menu-links">
-      {menuItems.map(({ label, path }) => (
+      {items.map(({ label, path }) => (
         <li key={path}>
-          <Link href={path} aria-current={currentFor(path, pathname)} onClick={onFollow}>
+          <SiteLink href={path} aria-current={currentFor(path, pathname)} onClick={onFollow}>
             {label}
-          </Link>
+          </SiteLink>
         </li>
       ))}
     </ul>

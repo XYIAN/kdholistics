@@ -21,6 +21,11 @@ body {
   font: var(--text-body) / 1.6 var(--font);
 }
 
+// While the menu fills the screen.
+.menu-open {
+  overflow: hidden;
+}
+
 main {
   flex: 1;
 
@@ -35,8 +40,9 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.15;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -94,6 +100,17 @@ a {
   max-width: calc(var(--page-width) + 2 * var(--page-edge));
   margin-inline: auto;
   padding-inline: var(--page-edge);
+}
+
+// The mark on a link to another website, in the size of the words beside it.
+.leaves {
+  margin-left: 0.4em;
+  font-size: 0.75em;
+
+  .button &,
+  .button-quiet & {
+    margin-left: 0;
+  }
 }
 
 .only-heard {

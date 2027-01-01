@@ -17,24 +17,27 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  border-bottom: 1px solid var(--edge);
   background: var(--page);
 
+  // Above the open menu, so that the name and the button stay where they are.
   > .inside {
+    position: relative;
+    z-index: 1;
     display: flex;
     gap: var(--space-2);
     align-items: center;
     min-height: 4.5rem;
   }
 
-  // Seven entries fit from here on. Below it, the menu button takes over. The same width is in SiteHeader.tsx.
-  @media (min-width: 60rem) {
-    .menu-button {
+  // From here on the entries stand in the header. The same width is in SiteHeader.tsx.
+  @media (min-width: 50rem) {
+    .menu-button,
+    .full-menu {
       display: none;
     }
   }
 
-  @media (max-width: 59.99rem) {
+  @media (max-width: 49.99rem) {
     .wide-menu {
       display: none;
     }
@@ -44,7 +47,7 @@
 .site-name {
   margin-inline-end: auto;
   color: var(--text);
-  font: 600 1.5rem / 1.2 var(--font-heading);
+  font: 400 1.5rem / 1.2 var(--font-heading);
   text-decoration: none;
 }
 
@@ -53,7 +56,7 @@
   align-items: center;
   min-height: var(--control-size);
   color: var(--text-soft);
-  font-weight: 500;
+  font-weight: 400;
   text-decoration: none;
 
   &:hover {
@@ -71,69 +74,78 @@
 
 .wide-menu .menu-links {
   display: flex;
-  gap: clamp(1rem, 2vw, 1.75rem);
+  gap: 1.75rem;
+  margin-inline-end: var(--space-1);
 }
 
-.sheet {
-  width: min(100vw, 25rem);
-  max-width: none;
-  height: 100vh;
-  height: 100dvh;
-  max-height: none;
-  margin: 0 0 0 auto;
+// Two thin lines that turn into an X.
+.menu-button {
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  margin-inline-end: -0.4rem;
   padding: 0;
   border: 0;
-  border-left: 1px solid var(--edge);
-  background: var(--page);
+  background: none;
   color: var(--text);
+  cursor: pointer;
 
-  // Fills the panel, so that a tap outside this box is always a tap beside the menu.
-  > div {
-    min-height: 100%;
-    padding: 0.875rem var(--page-edge) var(--space-4);
+  .line {
+    position: absolute;
+    top: calc(50% - 0.5px);
+    left: calc(50% - 17.5px);
+    width: 35px;
+    border-top: 1px solid; // not a background, which high contrast on Windows takes away
+    transform: translate(0, -5.5px) rotate(0deg);
+    transition:
+      transform 250ms cubic-bezier(0.2, 0.6, 0.3, 1),
+      width 250ms cubic-bezier(0.2, 0.6, 0.3, 1);
+
+    + .line {
+      transform: translate(0, 5.5px) rotate(0deg);
+    }
   }
 
-  &[open] {
-    animation: slide-in 260ms ease-out;
+  &[aria-expanded="true"] .line {
+    width: 28px;
+    transform: translate(3.5px, 0) rotate(-135deg);
+
+    + .line {
+      transform: translate(3.5px, 0) rotate(135deg);
+    }
+  }
+}
+
+.full-menu {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  background: var(--page);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s 400ms;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  // Browsers that do not know <dialog> would show it all the time.
-  &:not([open]) {
-    display: none;
-  }
-
-  &::backdrop {
-    background: color-mix(in srgb, var(--on-accent) 60%, transparent);
-    animation: fade-in 260ms ease-out;
-  }
-
-  p {
-    margin: 0 0 var(--space-3);
-    color: var(--text-soft);
+  .menu-links {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: 5rem;
+    text-align: center;
   }
 
   .menu-links a {
-    width: 100%;
     min-height: 3.5rem;
-    border-bottom: 1px solid var(--edge);
-    font: 600 1.5rem / 1.2 var(--font-heading);
-  }
-}
-
-.sheet-top {
-  display: flex;
-  align-items: center;
-}
-
-@keyframes slide-in {
-  from {
-    transform: translateX(4rem);
-    opacity: 0;
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
+    padding-inline: var(--space-2);
+    color: var(--text);
+    font-size: 2.25rem;
   }
 }

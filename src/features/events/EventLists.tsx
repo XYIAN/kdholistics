@@ -25,7 +25,11 @@ const Facts = ({ date, lastDay, time }: Event) => (
 
 /** The page is built once and visited for months, so the visitor's browser looks at the date again. */
 export default function EventLists({ builtOn }: { builtOn: string }) {
-  const now = useSyncExternalStore(never, () => today(new Date()), () => builtOn);
+  const now = useSyncExternalStore(
+    never,
+    () => today(new Date()),
+    () => builtOn,
+  );
   const { upcoming, past } = sortEvents(events, now);
   return (
     <>
@@ -36,7 +40,12 @@ export default function EventLists({ builtOn }: { builtOn: string }) {
               <Card key={event.date + event.title} level={2} title={event.title}>
                 <Facts {...event} />
                 <p>{event.description}</p>
-                <ButtonLink label={eventsCopy.button} about={event.title} icon="pi pi-calendar-plus" href={event.link ?? "/contact"} />
+                <ButtonLink
+                  label={eventsCopy.button}
+                  about={event.title}
+                  icon="pi pi-calendar-plus"
+                  href={event.link ?? "/contact"}
+                />
               </Card>
             ))}
           </Cards>

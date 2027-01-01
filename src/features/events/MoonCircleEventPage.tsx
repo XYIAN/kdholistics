@@ -21,7 +21,12 @@ export default function MoonCircleEventPage() {
   const { opening, checkIn, journaling, sharing, closing, after } = content;
   return (
     <>
-      <PageTop title={content.title} lead={content.intro} picture="moon" back={{ href: "/events", label: content.back }}>
+      <PageTop
+        title={content.title}
+        lead={content.intro}
+        picture="moon"
+        back={{ href: "/events", label: content.back }}
+      >
         <ButtonLink label={content.button} icon="pi pi-calendar-plus" href="/contact" />
       </PageTop>
       <Section>

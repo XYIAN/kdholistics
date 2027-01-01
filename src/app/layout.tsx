@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Ambient from "@/components/Ambient";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import SkipLink from "@/components/SkipLink";
 import { siteName } from "@/content/every-page";
 import { SITE_URL } from "@/lib/metadata";
 import { motionScript } from "@/lib/motion";
@@ -20,9 +22,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: `${themeScript};${motionScript}` }} />
       </head>
       <body>
-        <a className="skip-link" href="#content">
-          Skip to content
-        </a>
+        <Ambient />
+        <SkipLink />
         <SiteHeader />
         <main id="content" tabIndex={-1}>
           {children}

@@ -1,0 +1,7 @@
+# Prettier also leaves out what is in .gitignore.
+
+# Guides. Prettier breaks an example in docs/how-to/colors.md, and fills up every row of a table when one cell grows.
+*.md
+
+# Other checkouts of this repository, which have their own check.
+.claude/worktrees/

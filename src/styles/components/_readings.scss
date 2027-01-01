@@ -1,0 +1,101 @@
+.readings {
+  display: grid;
+  gap: var(--space-4) var(--space-2);
+  max-width: 30rem;
+  margin: var(--space-4) auto 0;
+  text-align: start;
+
+  @media (min-width: 48rem) {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    max-width: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .photo {
+    display: block;
+    width: 100%;
+    margin-bottom: var(--space-2);
+    overflow: hidden;
+  }
+
+  img {
+    transition: transform var(--slow) ease-out;
+  }
+
+  .photo:hover img {
+    transform: scale(1.04);
+  }
+
+  // Pushes the buttons to one line, however long the texts are.
+  .details {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-size);
+    margin-block: auto var(--space-1);
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  li p {
+    margin-inline: 0;
+  }
+}
+
+.price {
+  margin-top: var(--space-1);
+  font-size: var(--text-lead);
+}
+
+// Square, whatever shape the photo has.
+.readings img,
+.reading-page img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.reading-page {
+  display: grid;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-2) var(--space-5);
+
+  h2 {
+    margin-top: var(--space-4);
+    font-size: var(--text-h3);
+  }
+
+  .checks {
+    grid-template-columns: 1fr;
+    margin-top: var(--space-2);
+  }
+
+  .delivery {
+    margin-top: var(--space-4);
+    padding-top: var(--space-1);
+    border-top: 1px solid var(--edge);
+    color: var(--text-soft);
+  }
+
+  @media (min-width: 56rem) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+
+    .back {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    // Stays beside the words while they are read.
+    img {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+}

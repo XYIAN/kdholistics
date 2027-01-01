@@ -12,9 +12,13 @@ import { fileURLToPath } from "node:url";
 
 const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "check-site.mjs");
 
-const filled = '<html><head><title>T</title><meta name="description" content="D"/></head><body><h1 class="x">H</h1></body></html>';
+const filled =
+  '<html><head><title>T</title><meta name="description" content="D"/></head><body><h1 class="x">H</h1></body></html>';
 
-function run(source, { home = filled, event = filled, big = 1, menuPath = "/events/moonCircles", photo } = {}) {
+function run(
+  source,
+  { home = filled, event = filled, big = 1, menuPath = "/events/moonCircles", photo, sitemap } = {},
+) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-site-"));
   const write = (file, text) => {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -27,6 +31,8 @@ function run(source, { home = filled, event = filled, big = 1, menuPath = "/even
   write("out/events/moonCircles/index.html", event);
   write("public/images/Logo.png", "x");
   for (const n of [1, 2]) write(`out/images/big-${n}.webp`, "x".repeat(big));
+  if (sitemap)
+    write("out/sitemap.xml", sitemap.map((route) => `<url><loc>https://example.com${route}</loc></url>`).join(""));
   if (photo) write("public/images/photo.webp", photo);
   const result = spawnSync(process.execPath, [script], { cwd: dir, encoding: "utf8" });
   fs.rmSync(dir, { recursive: true, force: true });
@@ -65,34 +71,57 @@ test("a menu entry that leads nowhere fails", () => {
 test("a page without its words in the HTML fails, also when only a script holds them", () => {
   const r = run("", { home: '<html><body><p>Loading</p><script>"<h1>H</h1><title>T</title>"</script></body></html>' });
   assert.equal(r.status, 1, r.stdout + r.stderr);
-  for (const what of ["title", "description", "heading"]) assert.match(r.stdout, new RegExp(`ERROR\\s+page / has no ${what}`));
+  for (const what of ["title", "description", "heading"])
+    assert.match(r.stdout, new RegExp(`ERROR\\s+page / has no ${what}`));
 });
 
 test("a page that names another page as its own address fails, a difference in capitals does not", () => {
-  const at = (address) => filled.replace("</head>", `<link rel="canonical" href="https://example.com${address}"/></head>`);
+  const at = (address) =>
+    filled.replace("</head>", `<link rel="canonical" href="https://example.com${address}"/></head>`);
   assert.equal(run("", { home: at("/") }).status, 0);
   assert.match(run("", { home: at("/about/") }).stdout, /ERROR\s+page \/ says its address is \/about\//);
   assert.equal(run("", { event: at("/events/mooncircles/") }).status, 0);
 });
 
 test("a page that only has the name of the site as its title fails", () => {
-  assert.match(run("", { home: filled.replace(">T<", `>${siteName}<`) }).stdout, /ERROR\s+page \/ has no title of its own/);
+  assert.match(
+    run("", { home: filled.replace(">T<", `>${siteName}<`) }).stdout,
+    /ERROR\s+page \/ has no title of its own/,
+  );
 });
 
 test("a link in a built page that leads nowhere fails, wherever its address came from", () => {
-  assert.match(run("", { home: filled.replace("</body>", '<a class="b" href="/contcat/">x</a></body>') }).stdout, /ERROR\s+link \/contcat\/ \(on page \/\)/);
+  assert.match(
+    run("", { home: filled.replace("</body>", '<a class="b" href="/contcat/">x</a></body>') }).stdout,
+    /ERROR\s+link \/contcat\/ \(on page \/\)/,
+  );
 });
 
 test("a link without an address fails", () => {
-  for (const nowhere of ["", "#"]) assert.match(run("", { home: filled.replace("</body>", `<a class="b" href="${nowhere}">x</a></body>`) }).stdout, /ERROR\s+page \/ has a link that goes nowhere/, `"${nowhere}"`);
+  for (const nowhere of ["", "#"])
+    assert.match(
+      run("", { home: filled.replace("</body>", `<a class="b" href="${nowhere}">x</a></body>`) }).stdout,
+      /ERROR\s+page \/ has a link that goes nowhere/,
+      `"${nowhere}"`,
+    );
   assert.equal(run("", { home: filled.replace("</body>", '<a href="#content">x</a></body>') }).status, 0);
 });
 
 test("a page that is heavy to load fails, although no single picture is too big", () => {
   const pictures = [1, 2].map((n) => `<img alt="" src="/images/big-${n}.webp"/>`).join("");
-  const r = run("", { home: filled.replace("</body>", `${pictures}</body>`), big: 300 * 1024 });
+  const r = run("", { home: filled.replace("</body>", `${pictures}</body>`), big: 450 * 1024 });
   assert.equal(r.status, 1, r.stdout + r.stderr);
-  assert.match(r.stdout, /ERROR\s+page \/ is 60\d KB to load/);
+  assert.match(r.stdout, /ERROR\s+page \/ is 90\d KB to load/);
+});
+
+test("a photo in two cuts weighs as much as the heavier one", () => {
+  const cuts =
+    '<picture><source media="(min-width: 48rem)" srcSet="/images/big-1.webp"/><img alt="" src="/images/small.webp"/></picture>';
+  const pictures = `${cuts}<img alt="" src="/images/big-2.webp"/>`;
+  assert.match(
+    run("", { home: filled.replace("</body>", `${pictures}</body>`), big: 450 * 1024 }).stdout,
+    /ERROR\s+page \/ is 90\d KB to load/,
+  );
 });
 
 test("a photo that says where it was taken fails, also in another format, and one without passes", async () => {
@@ -103,5 +132,25 @@ test("a photo that says where it was taken fails, also in another format, and on
     assert.equal(status, 1, stdout);
     assert.match(stdout, /ERROR\s+public\/images\/photo\.webp says where it was taken \(KD-P05/);
   }
-  assert.equal(run("", { photo: await plain().jpeg().withExif({ IFD0: { Make: "Phone" } }).toBuffer() }).status, 0);
+  assert.equal(
+    run("", {
+      photo: await plain()
+        .jpeg()
+        .withExif({ IFD0: { Make: "Phone" } })
+        .toBuffer(),
+    }).status,
+    0,
+  );
+});
+
+test("the list for search engines names every page, and nothing else", () => {
+  assert.equal(run("", { sitemap: ["/", "/events/mooncircles/"] }).status, 0);
+  assert.match(
+    run("", { sitemap: ["/"] }).stdout,
+    /ERROR\s+the list for search engines .* leaves out \/events\/mooncircles/,
+  );
+  assert.match(
+    run("", { sitemap: ["/", "/events/mooncircles/", "/readings/[slug]/"] }).stdout,
+    /ERROR\s+the list for search engines .* names \/readings\/\[slug\]/,
+  );
 });

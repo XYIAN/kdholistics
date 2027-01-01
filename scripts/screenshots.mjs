@@ -16,6 +16,8 @@ const browser = await chromium.launch();
 const contexts = {};
 for (const [name, viewport] of Object.entries(VIEWPORTS)) {
   contexts[name] = await browser.newContext({ viewport, reducedMotion: "reduce" });
+  // The butterfly takes one of the free places by chance. Here it is always the same one, or every page would look changed.
+  await contexts[name].addInitScript(() => (Math.random = () => 0.5));
   // The booking calendar is another company's page. It changes by itself, which would look like a change to the site.
   await contexts[name].route(/^https:\/\/([\w-]+\.)*calendly\.com\//, (request) => request.abort());
 }
@@ -28,10 +30,15 @@ await pool(jobs, Number(process.env.PAGES_AT_ONCE ?? (process.env.CI ? 4 : 2)), 
   // background would be scaled to either size, depending on timing.
   await page.evaluate(async () => {
     const height = `${document.documentElement.scrollHeight}px`;
-    for (const e of document.querySelectorAll(".global-background, .global-overlay")) Object.assign(e.style, { height, backgroundAttachment: "scroll" });
+    for (const e of document.querySelectorAll(".global-background, .global-overlay"))
+      Object.assign(e.style, { height, backgroundAttachment: "scroll" });
     for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
   });
-  await page.screenshot({ animations: "disabled", path: path.join(shotDir, `${routeName(route)}__${view}.png`), fullPage: true });
+  await page.screenshot({
+    animations: "disabled",
+    path: path.join(shotDir, `${routeName(route)}__${view}.png`),
+    fullPage: true,
+  });
   await page.close();
 });
 

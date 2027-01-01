@@ -9,7 +9,7 @@ const reduced = "(prefers-reduced-motion: reduce)";
 export const motionScript = `(function(){var m;try{m=localStorage.getItem("${KEY}")}catch(e){}document.documentElement.dataset.motion=m==="still"||m==="full"?m:matchMedia("${reduced}").matches?"still":"full"})()`;
 
 /** Ask this before a script moves anything. */
-const motionAllowed = () => document.documentElement.dataset.motion === "full";
+export const motionAllowed = () => document.documentElement.dataset.motion === "full";
 
 export function toggleMotion(): void {
   const next = motionAllowed() ? "still" : "full";
@@ -31,7 +31,8 @@ export function followMotion(): () => void {
     } catch {
       // Storage is blocked: the system decides.
     }
-    document.documentElement.dataset.motion = choice === "still" || choice === "full" ? choice : query.matches ? "still" : "full";
+    document.documentElement.dataset.motion =
+      choice === "still" || choice === "full" ? choice : query.matches ? "still" : "full";
   };
   // The key is null when all storage was cleared.
   const otherTab = ({ key }: StorageEvent) => {

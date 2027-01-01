@@ -18,11 +18,15 @@
   --space-5: clamp(3rem, 2rem + 4vw, 5.5rem);
 
   --measure: 40rem;
-  --page-width: 70rem;
+  --page-width: 85rem;
   --page-edge: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);
-  --radius: 1.25rem;
-  --radius-control: 1.5rem;
+  --radius: 0.125rem;
+  --radius-control: 2rem;
   --control-size: 2.75rem;
+
+  // The light behind the page, and the specks in it: docs/theme.md, "Movement".
+  --ambient-light: 10%;
+  --ambient-specks: 22%;
 
   --quick: 180ms;
   --slow: 700ms;

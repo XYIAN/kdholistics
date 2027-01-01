@@ -1,22 +1,24 @@
 ---
 name: what-is-allowed
-description: What an assistant working for the owner of this site may change alone, what needs Kyle, and what to say when a request crosses that line. Use before touching any file outside src/content, src/styles, src/features, src/components, page files and public/images, when the "protected-files" check fails, or for requests about forms, newsletters, payments, tracking, packages, the domain, email, or how a change goes live.
+description: What an assistant working for the owner of this site may change, what the checks stop and why, and what to say then. Use before touching any file outside src/content, src/styles, src/features, src/components, page files and public/images, when the "protected-files" check fails, or for requests about forms, newsletters, payments, tracking, packages, the domain or email.
 ---
 
 # What you may change
 
-The list is in [AGENTS.md](../../../AGENTS.md), "What you may change". `scripts/protected-paths.mjs` enforces it. In short:
+Everything she asks for, as long as the checks are green. Nobody has to approve it. [AGENTS.md](../../../AGENTS.md), "What you may change", says where her wishes usually belong; `scripts/rules.mjs` and `scripts/weaker-checks.mjs` hold what is stopped. In short:
 
-| Alone | Needs Kyle |
+| Fine | Stopped by a rule |
 |---|---|
-| words, events, links, the menu | packages, settings, checks, guides, these skills |
-| pictures in `public/images/` | the list of themes and which comes first (`src/themes.ts`, `src/styles/themes/_index.scss`), the frame around all pages (`src/app/layout.tsx`) |
-| colors, sizes, spacing | forms, the newsletter, payments, anything that collects or sends details |
-| pages, and how they are laid out | visitor statistics, outside scripts, other websites inside a page |
-| | the web address, email and hosting |
+| words, events, links, the menu | forms, a newsletter, payments, anything that collects or sends details |
+| pictures in `public/images/` | outside scripts, visitor statistics, other websites inside a page |
+| colors, sizes, spacing, themes | a new package in the pages, PrimeReact 11, PrimeIcons 8 |
+| pages, and how they are laid out | keys and passwords, pictures that say where they were taken |
+| guides and tests that are no longer true | removing a check, or making it easier to pass |
 
-**When a request needs Kyle:** do the part that does not, leave the rest alone, and say: "That one needs Kyle. Shall I write it down for him?" On a yes, open an issue with her words. Do not build it and hope.
+**When a rule stops a wish:** do the part that is fine, leave the rest out, and tell her why in one sentence. [docs/rules.md](../../../docs/rules.md) often has another way to the same thing. If not, offer to write it down as an idea. Do not build it and hope.
 
-**When `protected-files` fails:** look at which file it names. If you did not need to touch it, put it back. If the change cannot work without it, leave the check red and explain in the pull request what Kyle has to look at. Never add the label, never edit the check.
+**When `protected-files` fails:** read the section with its code, then change your work. Never look for a spelling that the check does not notice, and never change the check.
 
-**Always:** a branch and a pull request, never `main`. Putting it live is her decision, not Kyle's: she presses the button, or says that this change may go live by itself. How: "Going live by itself" in [AGENTS.md](../../../AGENTS.md). Never merge in any other way, never approve, and never change a setting on GitHub. The repository is public: no client names, private addresses, numbers, passwords or keys.
+**When she wants help,** or it is about the web address, email or hosting: that is Kyle. Offer to write an issue with her words.
+
+**Always:** a branch and a pull request into `development`, never a push to `development` or `production`. Going live is her decision: "Going live" in [AGENTS.md](../../../AGENTS.md), and the skill `publish`. Never merge in any other way, never approve, and never change a setting on GitHub. The repository is public: no client names, private addresses, numbers, passwords or keys.

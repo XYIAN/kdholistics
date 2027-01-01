@@ -5,19 +5,22 @@ import type { ServiceContent } from "@/content/services";
 export const moonCircles: ServiceContent = {
   slug: "moon-circles",
   icon: "pi pi-moon",
-  onHome: "Sacred gatherings for spiritual growth and connection",
   picture: "moon",
   title: "Moon Circles",
   tagline: "Connect with lunar wisdom and community in sacred gathering spaces",
   aboutHeading: "About Moon Circles",
   description:
-    "Moon Circles at Holistic Kas are sacred gatherings that honor the lunar cycles and their influence on our lives. These intimate ceremonies provide a space for connection, reflection, and intentional manifestation work.",
+    "Moon Circles at HolisticKas are sacred gatherings that honor the lunar cycles and their influence on our lives. These intimate ceremonies provide a space for connection, reflection, and intentional manifestation work.",
   aboutExtra:
     "Each circle combines meditation, ritual, sharing, and energy work to create a powerful container for transformation and community connection.",
   approachesHeading: "Circle Elements",
   approaches: [
     { title: "Lunar Meditation", description: "Guided meditations aligned with moon phases", icon: "pi pi-moon" },
-    { title: "Sacred Rituals", description: "Traditional ceremonies for healing and manifestation", icon: "pi pi-star" },
+    {
+      title: "Sacred Rituals",
+      description: "Traditional ceremonies for healing and manifestation",
+      icon: "pi pi-star",
+    },
     { title: "Group Sharing", description: "Safe space for community connection and support", icon: "pi pi-users" },
     { title: "Energy Work", description: "Collective healing amplified by lunar energy", icon: "pi pi-heart" },
   ],
@@ -31,8 +34,7 @@ export const moonCircles: ServiceContent = {
     "Personal transformation",
   ],
   ctaHeading: "Join My Next Circle",
-  ctaText:
-    "Ready to experience the magic of Moon Circles? Reserve your space for my next gathering.",
+  ctaText: "Ready to experience the magic of Moon Circles? Reserve your space for my next gathering.",
   ctaButton: "Reserve Your Space",
 };
 

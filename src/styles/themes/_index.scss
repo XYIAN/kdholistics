@@ -1,9 +1,16 @@
-@use "palettes/moonlit-dark";
-@use "palettes/moonlit-light";
-@use "palettes/honey-light";
-@use "palettes/honey-dark";
-@use "palettes/sage-light";
-@use "palettes/sage-dark";
+@use "sass:list";
+@use "sass:map";
+@use "palettes/linen-light";
+@use "palettes/linen-dark";
+
+// Each family with its light and its dark colours. The first one is what visitors see until they choose.
+// The same names, in the same order, are in src/themes.ts. How to add one: docs/how-to/colors.md
+$families: (
+  "linen": (
+    linen-light.$palette,
+    linen-dark.$palette,
+  ),
+);
 
 @mixin colours($palette) {
   @each $name, $value in $palette {
@@ -16,7 +23,6 @@
   @include colours($palette);
   --if-dark: inline;
   --if-light: none;
-  --stars: 0.55;
 }
 
 @mixin light($palette) {
@@ -24,36 +30,29 @@
   @include colours($palette);
   --if-dark: none;
   --if-light: inline;
-  --stars: 0;
 }
 
-// What a visitor sees who has not picked a theme.
+// Until someone chooses, the site goes by the device.
+$first: list.nth(map.values($families), 1);
+
 :root {
-  @include dark(moonlit-dark.$palette);
+  @include light(list.nth($first, 1));
 }
 
-:root[data-theme="moonlit-dark"] {
-  @include dark(moonlit-dark.$palette);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark(list.nth($first, 2));
+  }
 }
 
-:root[data-theme="moonlit-light"] {
-  @include light(moonlit-light.$palette);
-}
+@each $family, $pair in $families {
+  :root[data-theme="#{$family}-light"] {
+    @include light(list.nth($pair, 1));
+  }
 
-:root[data-theme="honey-light"] {
-  @include light(honey-light.$palette);
-}
-
-:root[data-theme="honey-dark"] {
-  @include dark(honey-dark.$palette);
-}
-
-:root[data-theme="sage-light"] {
-  @include light(sage-light.$palette);
-}
-
-:root[data-theme="sage-dark"] {
-  @include dark(sage-dark.$palette);
+  :root[data-theme="#{$family}-dark"] {
+    @include dark(list.nth($pair, 2));
+  }
 }
 
 .when-dark {

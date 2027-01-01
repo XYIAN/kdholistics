@@ -82,10 +82,26 @@ export const moonCircleEvent = {
     heading: "Community Sharing",
     text: "The sharing circle is a sacred space where we come together to witness and support one another. Through mindful sharing and listening, we strengthen our connections and honor our collective wisdom.",
     guidelines: [
-      { title: "Speak from the Heart", text: "Share authentically and vulnerably, allowing your truth to emerge naturally.", icon: "pi pi-heart-fill" },
-      { title: "Listen with Presence", text: "Offer your full attention and hold space without judgment or advice-giving.", icon: "pi pi-volume-up" },
-      { title: "Honor Confidentiality", text: "What is shared in the circle stays in the circle, creating a safe container for all.", icon: "pi pi-lock" },
-      { title: "Practice Compassion", text: "Approach yourself and others with gentleness, understanding, and acceptance.", icon: "pi pi-heart" },
+      {
+        title: "Speak from the Heart",
+        text: "Share authentically and vulnerably, allowing your truth to emerge naturally.",
+        icon: "pi pi-heart-fill",
+      },
+      {
+        title: "Listen with Presence",
+        text: "Offer your full attention and hold space without judgment or advice-giving.",
+        icon: "pi pi-volume-up",
+      },
+      {
+        title: "Honor Confidentiality",
+        text: "What is shared in the circle stays in the circle, creating a safe container for all.",
+        icon: "pi pi-lock",
+      },
+      {
+        title: "Practice Compassion",
+        text: "Approach yourself and others with gentleness, understanding, and acceptance.",
+        icon: "pi pi-heart",
+      },
     ],
     formatHeading: "Sharing Format",
     format:
@@ -95,7 +111,12 @@ export const moonCircleEvent = {
   closing: {
     heading: "Closing Ritual",
     text: "As we prepare to close our sacred circle, we take time to integrate our experiences and anchor the wisdom we've gathered. This closing ritual helps us transition mindfully back into our daily lives while carrying forward the insights and connections we've made.",
-    steps: [{ title: "Gratitude Circle" }, { title: "Integration" }, { title: "Blessing" }, { title: "Closing Prayer" }],
+    steps: [
+      { title: "Gratitude Circle" },
+      { title: "Integration" },
+      { title: "Blessing" },
+      { title: "Closing Prayer" },
+    ],
     parts: [
       {
         title: "Sacred Integration",
@@ -114,10 +135,27 @@ export const moonCircleEvent = {
     action: "Explore",
     /** Leave `link` out while the page does not exist: the words show, without a link that goes nowhere (issue #52). */
     resources: [
-      { title: "Moon Phase Calendar", text: "Stay aligned with lunar cycles and plan your personal rituals.", icon: "pi pi-calendar" },
-      { title: "Journaling Prompts", text: "Continue your reflection journey with daily prompts and guidance.", icon: "pi pi-book" },
-      { title: "Community Forum", text: "Connect with fellow participants and share your ongoing journey.", icon: "pi pi-users" },
-      { title: "Upcoming Events", text: "Discover and register for future ceremonies and workshops.", icon: "pi pi-calendar-plus", link: "/events" },
+      {
+        title: "Moon Phase Calendar",
+        text: "Stay aligned with lunar cycles and plan your personal rituals.",
+        icon: "pi pi-calendar",
+      },
+      {
+        title: "Journaling Prompts",
+        text: "Continue your reflection journey with daily prompts and guidance.",
+        icon: "pi pi-book",
+      },
+      {
+        title: "Community Forum",
+        text: "Connect with fellow participants and share your ongoing journey.",
+        icon: "pi pi-users",
+      },
+      {
+        title: "Upcoming Events",
+        text: "Discover and register for future ceremonies and workshops.",
+        icon: "pi pi-calendar-plus",
+        link: "/events",
+      },
     ] as { title: string; text: string; icon: string; link?: string }[],
   },
 };

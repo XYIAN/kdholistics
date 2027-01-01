@@ -7,7 +7,12 @@ import { olderMoonCircles as content } from "@/content/moon-circles";
 export default function OlderMoonCirclesPage() {
   return (
     <>
-      <PageTop title={content.title} lead={content.tagline} picture="moon" back={{ href: "/services", label: content.back }} />
+      <PageTop
+        title={content.title}
+        lead={content.tagline}
+        picture="moon"
+        back={{ href: "/services", label: content.back }}
+      />
       <Section band sideBySide heading={content.aboutHeading} text={content.about} />
       <Section sideBySide heading={content.expectHeading}>
         <CheckList items={content.expect} />

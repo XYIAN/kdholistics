@@ -10,5 +10,5 @@ export const socialCopy = {
 export const socialCards: { channel: ChannelName; text: string }[] = [
   { channel: "etsyOnSocial", text: "Shop for Holistic Goods" },
   { channel: "instagram", text: "Follow for Holistic Health & Healing" },
-  { channel: "emailOnSocial", text: "Send me an email" },
+  { channel: "email", text: "Send me an email" },
 ];
